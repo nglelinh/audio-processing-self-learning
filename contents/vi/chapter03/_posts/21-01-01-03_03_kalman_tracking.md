@@ -109,7 +109,9 @@ Các **bộ lọc thích nghi** (NLMS, RLS) trong AEC là họ hàng gần của
 
 Các mốc tham khảo tiêu biểu trong nghiên cứu gồm Align-ULCNet, kiến trúc lai ULCNet + bộ lọc thích nghi, và GSC + DeepFilterNet2 cho bài toán nhiễu có hướng (ego-noise).
 
+<div class="textbook-statement" markdown="1">
 **Bài học kỹ thuật:** Đừng ép mạng nơ-ron phải tự học hủy tiếng vọng tuyến tính thuần túy khi đã có sẵn tín hiệu tham chiếu — hãy để bộ lọc thích nghi xử lý phần tuyến tính rồi đưa tín hiệu dư sạch hơn vào mạng.
+</div>
 
 ## Danh mục kiểm tra: khi nào nên dùng tư duy Kalman
 

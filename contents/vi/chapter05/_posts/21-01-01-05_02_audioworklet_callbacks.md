@@ -127,7 +127,9 @@ $$ \operatorname{LCM}(128, 480) = 2^7 \cdot 3 \cdot 5 = \mathbf{1920\text{ mẫu
 | 13, 14 | $$224 \to 352$$ | Chưa | $$352$$ |
 | **15** | $$352 + 128 = 480$$ | **Có (Hop #4)** | $$480 - 480 = \mathbf{0}$$ |
 
+<div class="textbook-statement" markdown="1">
 **Bài học rút ra từ bảng trên:** Hop #1, #2, #3 chạy sau mỗi **4 callback**, nhưng Hop #4 lại rơi vào đúng **3 callback** sau Hop #3 (tại callback 15)! Nếu một lập trình viên ngây thơ viết `if (callbackCount % 4 === 0) runHop()`, mỗi chu kỳ 40 ms sẽ bị rò rỉ đúng 128 mẫu — chỉ sau 1 giây đã trượt mất 3.200 mẫu (66,7 ms âm thanh)! Ring buffer ở bài 05-03 chính là cấu trúc loại bỏ hoàn toàn kiểu đếm tay sai lầm này.
+</div>
 
 ## Bẫy thường gặp
 
