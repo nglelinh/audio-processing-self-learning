@@ -1,0 +1,4 @@
+# Cloudflare Pages static redirects (served by the CDN, no Pages Function runs).
+# Old GitHub Pages address https://nglelinh.github.io/audio-processing-self-learning/ -> same page at the domain root.
+/audio-processing-self-learning/*  /:splat  301
+/audio-processing-self-learning  /  301
