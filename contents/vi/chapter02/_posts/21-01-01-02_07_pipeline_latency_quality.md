@@ -215,5 +215,5 @@ print("RTF if process() takes 12 ms", rtf(12.0, hop_ms))
 ## Video tham khảo
 
 - [DeepFilterNet: A Low Complexity Speech Enhancement Framework for Full-Band Audio (ICASSP 2022)](https://www.youtube.com/watch?v=it90gBqkY6k) — Hendrik Schröter, tiếng Anh. **Xem trước.** Quan sát thông số độ trễ đặt cạnh kiến trúc hai tầng: độ trễ thuật toán cho biết tín hiệu đến muộn bao lâu, còn số phép tính cho biết CPU có theo kịp nhịp thời gian thực hay không.
-- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype | Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. Phần bàn về độ phức tạp thể hiện nửa còn lại của sự đánh đổi: mô hình nặng hơn có thể thắng điểm đánh giá nhưng vẫn trượt hạn hop.
+- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype &#124; Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. Phần bàn về độ phức tạp thể hiện nửa còn lại của sự đánh đổi: mô hình nặng hơn có thể thắng điểm đánh giá nhưng vẫn trượt hạn hop.
 - [Sonic Boom! Audio Programming on Android and Chrome (Google I/O'19)](https://www.youtube.com/watch?v=EeQr0zfvF04) — Google for Developers, tiếng Anh. Số đo độ trễ callback thực tế xác định giới hạn ngân sách mà hop STFT bắt buộc phải tuân theo.

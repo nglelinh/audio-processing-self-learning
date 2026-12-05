@@ -186,4 +186,4 @@ Look at how a Bark band gain works on one band (say Band 5 covering bins $$k=12\
 
 - [RNNoise, Neural Speech Enhancement, and the Browser](https://www.youtube.com/watch?v=nsscrYdrGRE) — W3C, English. **xem trước.** This is the teaching bridge: DSP features, a small GRU, and gains, running in a browser with almost no look-ahead.
 - [DeepFilterNet: A Low Complexity Speech Enhancement Framework for Full-Band Audio (ICASSP 2022)](https://www.youtube.com/watch?v=it90gBqkY6k) — Hendrik Schröter, English. Watch the larger ERB-plus-filter model this lesson says RNNoise does not match on published scores.
-- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype | Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, English. Use the product results as the scale RNNoise is not claiming to replace.
+- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype &#124; Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, English. Use the product results as the scale RNNoise is not claiming to replace.

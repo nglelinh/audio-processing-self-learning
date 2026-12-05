@@ -117,4 +117,4 @@ command ok
 
 - [The Fast Fourier Transform (FFT)](https://www.youtube.com/watch?v=E8HeD-MUrjY) — Steve Brunton, tiếng Anh. **Xem trước.** Điểm khởi đầu lý tưởng cho Hướng A: hiểu rõ độ phức tạp của DFT và cơ sở cài đặt FFT.
 - [DeepFilterNet: A Low Complexity Speech Enhancement Framework for Full-Band Audio (ICASSP 2022)](https://www.youtube.com/watch?v=it90gBqkY6k) — Hendrik Schröter, tiếng Anh. Trọng tâm cho Hướng B: nắm chắc một kiến trúc và chuỗi bài báo gốc thay vì lướt qua nhiều tên mô hình rời rạc.
-- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype | Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. Định hướng cốt lõi cho Hướng C: kết hợp dữ liệu thực, kiểm thử lắng nghe và ngân sách độ phức tạp trên cuộc gọi thật.
+- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype &#124; Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. Định hướng cốt lõi cho Hướng C: kết hợp dữ liệu thực, kiểm thử lắng nghe và ngân sách độ phức tạp trên cuộc gọi thật.

@@ -166,4 +166,4 @@ Compare that with raw uncompressed 24 kHz 16-bit PCM ($$24{,}000 \times 16 = 384
 
 - [The Fast Fourier Transform (FFT)](https://www.youtube.com/watch?v=E8HeD-MUrjY) — Steve Brunton, English. **xem trước.** The classical path starts here: DFT cost, then the FFT you can implement.
 - [DeepFilterNet: A Low Complexity Speech Enhancement Framework for Full-Band Audio (ICASSP 2022)](https://www.youtube.com/watch?v=it90gBqkY6k) — Hendrik Schröter, English. The neural path is this architecture plus the papers, not a new survey of unnamed models.
-- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype | Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, English. The product path is datasets, listening tests, and a complexity budget on a real call.
+- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype &#124; Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, English. The product path is datasets, listening tests, and a complexity budget on a real call.

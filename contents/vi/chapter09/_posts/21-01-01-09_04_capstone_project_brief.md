@@ -108,6 +108,6 @@ Sau khi chạy xong, hãy thêm danh sách các mốc M0–M4 (ghi trạng thái
 
 ## Video tham khảo
 
-- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype | Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. **Xem trước.** Video cho thấy một báo cáo khử nhiễu thuyết phục luôn kết hợp dữ liệu, kiểm thử lắng nghe và chi phí tính toán — đúng mô hình mà dự án cuối khóa thu gọn lại.
+- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype &#124; Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. **Xem trước.** Video cho thấy một báo cáo khử nhiễu thuyết phục luôn kết hợp dữ liệu, kiểm thử lắng nghe và chi phí tính toán — đúng mô hình mà dự án cuối khóa thu gọn lại.
 - [DeepFilterNet Noise Suppression Demo](https://www.youtube.com/watch?v=EO7n96YwnyE) — Hendrik Schröter, tiếng Anh. Định dạng so sánh trước – sau là hình mẫu trực quan cho phần trình diễn âm thanh trong buổi demo.
 - [DeepFilterNet: A Low Complexity Speech Enhancement Framework for Full-Band Audio (ICASSP 2022)](https://www.youtube.com/watch?v=it90gBqkY6k) — Hendrik Schröter, tiếng Anh. Tham khảo cách trình bày sơ đồ hệ thống kèm phân tích độ trễ để bảo vệ thiết kế kỹ thuật.

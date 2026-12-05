@@ -212,5 +212,5 @@ Notice that Chrome enforces a hard cap on simultaneous active `AudioContext` ins
 ## Video tham khảo
 
 - [Group calling architectures in WebRTC: MCU, SFU & P2P](https://www.youtube.com/watch?v=d2N0d6CKrbk) — Tsahi Levent-Levi, English. **xem trước.** LiveKit is an SFU: it forwards tracks without mixing them. This talk is that architecture. It is not a TrackProcessor tutorial; no accurate LiveKit-specific public tutorial survived verification.
-- [Revamping Audio Quality for RTC Part 1: Beryl Echo Cancellation | Sriram Srinivasan and Hoang Do](https://www.youtube.com/watch?v=lapq9zvUd-k) — @Scale, English. Local enhancement before encode is the moment a TrackProcessor has to finish. Watch that slot in a production chain.
+- [Revamping Audio Quality for RTC Part 1: Beryl Echo Cancellation &#124; Sriram Srinivasan and Hoang Do](https://www.youtube.com/watch?v=lapq9zvUd-k) — @Scale, English. Local enhancement before encode is the moment a TrackProcessor has to finish. Watch that slot in a production chain.
 - [AudioWorklet :: What, Why, and How - Hongchan Choi](https://www.youtube.com/watch?v=g1L4O1smMC0) — WebAudio PDX, English. The processor callback is the thread a LiveKit audio processor still has to obey.

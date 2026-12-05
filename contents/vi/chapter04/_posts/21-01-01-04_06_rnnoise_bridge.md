@@ -180,4 +180,4 @@ PY
 
 - [RNNoise, Neural Speech Enhancement, and the Browser](https://www.youtube.com/watch?v=nsscrYdrGRE) — W3C, tiếng Anh. **Xem trước.** Trình bày trực tiếp sự kết hợp giữa đặc trưng DSP, mạng GRU nhỏ và độ lợi theo băng chạy trong trình duyệt với look-ahead rất ngắn.
 - [DeepFilterNet: A Low Complexity Speech Enhancement Framework for Full-Band Audio (ICASSP 2022)](https://www.youtube.com/watch?v=it90gBqkY6k) — Hendrik Schröter, tiếng Anh. Dùng để đối chiếu kiến trúc ERB + deep filter quy mô lớn hơn mà RNNoise không đặt mục tiêu thay thế về mặt điểm số.
-- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype | Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. Đặt RNNoise trong bức tranh thước đo chất lượng sản phẩm thực tế.
+- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype &#124; Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. Đặt RNNoise trong bức tranh thước đo chất lượng sản phẩm thực tế.

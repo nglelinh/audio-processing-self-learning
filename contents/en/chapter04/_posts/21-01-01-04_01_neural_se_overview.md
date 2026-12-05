@@ -135,6 +135,6 @@ PY
 
 ## Video tham khảo
 
-- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype | Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, English. **xem trước.** Watch the move from a DSP suppressor to a trained model, including the losses and tests that decide whether the model actually helped.
+- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype &#124; Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, English. **xem trước.** Watch the move from a DSP suppressor to a trained model, including the losses and tests that decide whether the model actually helped.
 - [RNNoise, Neural Speech Enhancement, and the Browser](https://www.youtube.com/watch?v=nsscrYdrGRE) — W3C, English. A hybrid of DSP features and a small recurrent net. Use it as the small end of the masking-versus-mapping map.
 - [DeepFilterNet: A Low Complexity Speech Enhancement Framework for Full-Band Audio (ICASSP 2022)](https://www.youtube.com/watch?v=it90gBqkY6k) — Hendrik Schröter, English. Real-valued envelope gains plus a complex filter are two of the neural SE families this lesson names.

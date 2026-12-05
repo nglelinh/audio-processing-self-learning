@@ -136,4 +136,4 @@ Bản quy trình tối thiểu đạt chuẩn cần trình bày nhiệm vụ b�
 
 ## Video tham khảo
 
-- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype | Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. **Xem trước.** Xem phần trình bày về đánh giá P.808 qua cộng đồng (tham chiếu, mẫu neo và sàng lọc người chấm) — nền tảng kỷ luật lắng nghe áp dụng ngay cả ở quy mô nhóm nhỏ.
+- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype &#124; Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. **Xem trước.** Xem phần trình bày về đánh giá P.808 qua cộng đồng (tham chiếu, mẫu neo và sàng lọc người chấm) — nền tảng kỷ luật lắng nghe áp dụng ngay cả ở quy mô nhóm nhỏ.

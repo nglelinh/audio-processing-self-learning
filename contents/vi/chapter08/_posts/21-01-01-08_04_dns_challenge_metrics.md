@@ -161,5 +161,5 @@ Con số `13.80` ở đây được lấy từ bài lab 08-01 nhằm minh họa 
 
 ## Video tham khảo
 
-- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype | Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. **Xem trước.** Phần giới thiệu cuộc thi DNS Challenge cho thấy cặp dữ liệu tổng hợp, kiểm thử lắng nghe và mô hình dự đoán khách quan luôn được báo cáo đồng thời thay vì dừng ở một điểm SI-SDR trung bình.
+- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype &#124; Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. **Xem trước.** Phần giới thiệu cuộc thi DNS Challenge cho thấy cặp dữ liệu tổng hợp, kiểm thử lắng nghe và mô hình dự đoán khách quan luôn được báo cáo đồng thời thay vì dừng ở một điểm SI-SDR trung bình.
 - [DeepFilterNet: A Low Complexity Speech Enhancement Framework for Full-Band Audio (ICASSP 2022)](https://www.youtube.com/watch?v=it90gBqkY6k) — Hendrik Schröter, tiếng Anh. Phần trình bày về dữ liệu huấn luyện minh họa cách một mô hình cụ thể vận hành trên bộ dữ liệu DNS — chỉ nên xem là một dòng kết quả trong toàn bộ bảng đánh giá.

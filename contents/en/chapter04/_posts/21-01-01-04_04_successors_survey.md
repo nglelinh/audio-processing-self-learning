@@ -135,4 +135,4 @@ PY
 ## Video tham khảo
 
 - [DeepFilterNet: A Low Complexity Speech Enhancement Framework for Full-Band Audio (ICASSP 2022)](https://www.youtube.com/watch?v=it90gBqkY6k) — Hendrik Schröter, English. **xem trước.** Watch the ERB-plus-deep-filter skeleton. The lesson sets successors next to this picture and does not treat the video as a source for their papers.
-- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype | Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, English. The dataset, listening, and complexity sections are the comparison method. No named successor in the lesson has its own verified talk here.
+- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype &#124; Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, English. The dataset, listening, and complexity sections are the comparison method. No named successor in the lesson has its own verified talk here.

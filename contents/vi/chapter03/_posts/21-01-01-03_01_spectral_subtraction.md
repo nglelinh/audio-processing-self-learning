@@ -206,5 +206,5 @@ print("clipped bins", clipped.tolist())
 ## Video tham khảo
 
 - [Spectral Subtraction In Python - Alexx Mitchell](https://www.youtube.com/watch?v=Xb--68NlxS0) — The Audio Programmer, tiếng Anh. **Xem trước.** Trình bày trực quan luồng thuật toán: ước lượng biên độ nhiễu, trừ rồi áp sàn; minh họa nguyên nhân phát sinh nhiễu nhạc khi xử lý bin âm một cách thô bạo.
-- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype | Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. Phần mở đầu cho thấy vì sao các sản phẩm gọi thoại sau này thay thế bộ khử cổ điển bằng mô hình học sâu.
+- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype &#124; Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. Phần mở đầu cho thấy vì sao các sản phẩm gọi thoại sau này thay thế bộ khử cổ điển bằng mô hình học sâu.
 - [DeepFilterNet Noise Suppression Demo](https://www.youtube.com/watch?v=EO7n96YwnyE) — Hendrik Schröter, tiếng Anh. Nên nghe sau khi nắm sơ đồ trừ phổ để cảm nhận chất lượng đích mà các thuật toán cổ điển khó đạt được.

@@ -164,5 +164,5 @@ print(f"quantum_ms={quantum_ms:.2f} quanta_per_hop={hop/128:.2f}")
 ## Video tham khảo
 
 - [DeepFilterNet: A Low Complexity Speech Enhancement Framework for Full-Band Audio (ICASSP 2022)](https://www.youtube.com/watch?v=it90gBqkY6k) — Hendrik Schröter, tiếng Anh. **Xem trước.** Quan sát các thông số độ trễ và hệ số thời gian thực đặt cạnh sơ đồ hai tầng; đây chính là phép thử khả năng triển khai mà bài học này định nghĩa.
-- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype | Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. Phần phân tích đánh đổi giữa độ phức tạp và chất lượng cho thấy điểm số ngoại tuyến không đại diện cho ngân sách streaming.
+- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype &#124; Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. Phần phân tích đánh đổi giữa độ phức tạp và chất lượng cho thấy điểm số ngoại tuyến không đại diện cho ngân sách streaming.
 - [Sonic Boom! Audio Programming on Android and Chrome (Google I/O'19)](https://www.youtube.com/watch?v=EeQr0zfvF04) — Google for Developers, tiếng Anh. Các số đo độ trễ callback minh họa nửa còn lại ở tầng thiết bị: độ trễ nhìn trước của thuật toán và nhịp đồng hồ của audio thread là hai bài toán khác nhau.

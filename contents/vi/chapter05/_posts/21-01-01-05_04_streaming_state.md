@@ -177,6 +177,6 @@ PY
 
 ## Video tham khảo
 
-- [Gated Recurrent Unit | GRU | Explained in detail](https://www.youtube.com/watch?v=IBs8D8PWMc8) — Learn With Jay, tiếng Anh. **Xem trước.** Video giải thích cách cổng cập nhật duy trì trạng thái qua từng bước thời gian — đúng với vai trò véctơ GRU giữa các hop trong bộ khử nhiễu streaming.
+- [Gated Recurrent Unit &#124; GRU &#124; Explained in detail](https://www.youtube.com/watch?v=IBs8D8PWMc8) — Learn With Jay, tiếng Anh. **Xem trước.** Video giải thích cách cổng cập nhật duy trì trạng thái qua từng bước thời gian — đúng với vai trò véctơ GRU giữa các hop trong bộ khử nhiễu streaming.
 - [DeepFilterNet: A Low Complexity Speech Enhancement Framework for Full-Band Audio (ICASSP 2022)](https://www.youtube.com/watch?v=it90gBqkY6k) — Hendrik Schröter, tiếng Anh. Bộ mã hóa GRU chính là trạng thái hồi tiếp không được phép xóa giữa cuộc gọi.
 - [RNNoise, Neural Speech Enhancement, and the Browser](https://www.youtube.com/watch?v=nsscrYdrGRE) — W3C, tiếng Anh. Mô hình GRU gọn nhẹ xuất hệ số khuếch đại theo từng khung là ví dụ trực quan ở quy mô giảng dạy cho khái niệm trạng thái streaming.

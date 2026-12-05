@@ -122,6 +122,6 @@ Vẫn giữ từ khóa `passthrough` trong tệp kể cả khi bạn không làm
 
 ## Video tham khảo
 
-- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype | Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. **Xem trước.** Các phần về đánh giá và tích hợp tương ứng trực tiếp với cấu trúc checklist: số liệu, kiểm thử lắng nghe và hệ thống gọi thực tế.
+- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype &#124; Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. **Xem trước.** Các phần về đánh giá và tích hợp tương ứng trực tiếp với cấu trúc checklist: số liệu, kiểm thử lắng nghe và hệ thống gọi thực tế.
 - [Sonic Boom! Audio Programming on Android and Chrome (Google I/O'19)](https://www.youtube.com/watch?v=EeQr0zfvF04) — Google for Developers, tiếng Anh. Minh họa cách đo lỗi giật tiếng (glitch) và trễ hạn callback — cơ sở cho bài tiêm lỗi hiệu năng.
 - [DeepFilterNet Noise Suppression Demo](https://www.youtube.com/watch?v=EO7n96YwnyE) — Hendrik Schröter, tiếng Anh. Tham khảo cách chuẩn bị mẫu âm thanh dự phòng để buổi demo luôn có âm thanh đối chiếu dù micro trực tiếp gặp sự cố.

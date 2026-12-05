@@ -195,6 +195,6 @@ print(f"remaining_ms={budget_ms - window_ms - hop_ms:.1f} rtf={8/20:.2f}")
 
 ## Video tham khảo
 
-- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype | Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. **Xem trước.** Video trình bày cách một sản phẩm gọi thoại nhìn nhận nhiễu nền từ phản hồi người dùng trước khi lựa chọn bộ lọc, đúng với khung bài toán của bài học này.
+- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype &#124; Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. **Xem trước.** Video trình bày cách một sản phẩm gọi thoại nhìn nhận nhiễu nền từ phản hồi người dùng trước khi lựa chọn bộ lọc, đúng với khung bài toán của bài học này.
 - [DeepFilterNet: A Low Complexity Speech Enhancement Framework for Full-Band Audio (ICASSP 2022)](https://www.youtube.com/watch?v=it90gBqkY6k) — Hendrik Schröter, tiếng Anh. Tác giả giới thiệu bộ khử nhiễu toàn băng (full-band) nhân quả với độ trễ vài mili giây, minh họa trực tiếp ràng buộc thời gian thực đối lập với khử nhiễu ngoại tuyến.
 - [DeepFilterNet Noise Suppression Demo](https://www.youtube.com/watch?v=EO7n96YwnyE) — Hendrik Schröter, tiếng Anh. Đoạn nghe thử trước và sau xử lý giúp bạn hình dung trực quan hiệu quả trên nhiễu văn phòng và nhiễu không dừng thay vì chỉ nhìn bảng chỉ số.

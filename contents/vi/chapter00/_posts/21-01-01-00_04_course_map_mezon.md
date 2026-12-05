@@ -171,4 +171,4 @@ for p95_ms in (6.0, 12.0):
 
 - [But what is the Fourier Transform?  A visual introduction.](https://www.youtube.com/watch?v=spUNpyF58BY) — 3Blue1Brown, tiếng Anh. **Xem trước.** Giúp hình dung trực quan miền tần số trước khi các chương đầu của lộ trình đi vào định nghĩa toán học và bài toán khử nhiễu.
 - [DeepFilterNet: A Low Complexity Speech Enhancement Framework for Full-Band Audio (ICASSP 2022)](https://www.youtube.com/watch?v=it90gBqkY6k) — Hendrik Schröter, tiếng Anh. Đây là đích đến ở phần mạng nơ-ron của lộ trình: đầu vào STFT và đầu ra khử nhiễu toàn băng theo thời gian thực.
-- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype | Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. Minh họa con đường từ tập dữ liệu mở đến tính năng gọi thoại thực tế; các chương sau sẽ bám sát vòng lặp đánh giá đó.
+- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype &#124; Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. Minh họa con đường từ tập dữ liệu mở đến tính năng gọi thoại thực tế; các chương sau sẽ bám sát vòng lặp đánh giá đó.

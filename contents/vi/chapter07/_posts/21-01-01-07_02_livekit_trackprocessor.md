@@ -200,5 +200,5 @@ print("\n".join(f"{i}. {step}" for i, step in enumerate(order, 1)))
 ## Video tham khảo
 
 - [Group calling architectures in WebRTC: MCU, SFU & P2P](https://www.youtube.com/watch?v=d2N0d6CKrbk) — Tsahi Levent-Levi, tiếng Anh. **Xem trước.** LiveKit hoạt động theo mô hình SFU (chuyển tiếp track mà không trộn âm); video này giải thích nền tảng kiến trúc SFU thay vì hướng dẫn chi tiết từng API của TrackProcessor.
-- [Revamping Audio Quality for RTC Part 1: Beryl Echo Cancellation | Sriram Srinivasan and Hoang Do](https://www.youtube.com/watch?v=lapq9zvUd-k) — @Scale, tiếng Anh. Minh họa vị trí xử lý tăng cường cục bộ trước bước mã hóa — đúng khoảng thời gian mà TrackProcessor phải hoàn tất công việc.
+- [Revamping Audio Quality for RTC Part 1: Beryl Echo Cancellation &#124; Sriram Srinivasan and Hoang Do](https://www.youtube.com/watch?v=lapq9zvUd-k) — @Scale, tiếng Anh. Minh họa vị trí xử lý tăng cường cục bộ trước bước mã hóa — đúng khoảng thời gian mà TrackProcessor phải hoàn tất công việc.
 - [AudioWorklet :: What, Why, and How - Hongchan Choi](https://www.youtube.com/watch?v=g1L4O1smMC0) — WebAudio PDX, tiếng Anh. Trình bày các ràng buộc của luồng callback processor mà bộ xử lý âm thanh của LiveKit vẫn phải tuân thủ.

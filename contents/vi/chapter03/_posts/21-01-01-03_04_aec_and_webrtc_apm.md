@@ -189,5 +189,5 @@ print("measured error power", np.round(err ** 2, 4))
 
 ## Video tham khảo
 
-- [Revamping Audio Quality for RTC Part 1: Beryl Echo Cancellation | Sriram Srinivasan and Hoang Do](https://www.youtube.com/watch?v=lapq9zvUd-k) — @Scale, tiếng Anh. **Xem trước.** Minh họa đường truyền từ loa đến micro và vị trí đặt khối khử vọng trong chuỗi âm thanh thời gian thực — đúng ngữ cảnh WebRTC APM của bài.
-- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype | Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. Phần bàn về tiếng vọng cho thấy AEC và NS là hai bài toán kế cận nhau, lý giải vì sao không thể gộp chung thành một công tắc duy nhất.
+- [Revamping Audio Quality for RTC Part 1: Beryl Echo Cancellation &#124; Sriram Srinivasan and Hoang Do](https://www.youtube.com/watch?v=lapq9zvUd-k) — @Scale, tiếng Anh. **Xem trước.** Minh họa đường truyền từ loa đến micro và vị trí đặt khối khử vọng trong chuỗi âm thanh thời gian thực — đúng ngữ cảnh WebRTC APM của bài.
+- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype &#124; Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. Phần bàn về tiếng vọng cho thấy AEC và NS là hai bài toán kế cận nhau, lý giải vì sao không thể gộp chung thành một công tắc duy nhất.

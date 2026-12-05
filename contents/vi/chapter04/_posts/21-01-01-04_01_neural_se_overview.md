@@ -173,6 +173,6 @@ PY
 
 ## Video tham khảo
 
-- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype | Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. **Xem trước.** Trình bày quá trình chuyển dịch từ bộ khử DSP sang mô hình học sâu, bao gồm hàm mất mát và quy trình kiểm thử chất lượng thực tế.
+- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype &#124; Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. **Xem trước.** Trình bày quá trình chuyển dịch từ bộ khử DSP sang mô hình học sâu, bao gồm hàm mất mát và quy trình kiểm thử chất lượng thực tế.
 - [RNNoise, Neural Speech Enhancement, and the Browser](https://www.youtube.com/watch?v=nsscrYdrGRE) — W3C, tiếng Anh. Minh họa mô hình lai giữa đặc trưng DSP và mạng hồi tiếp nhỏ, đại diện cho đầu gọn nhẹ trên bản đồ masking so với mapping.
 - [DeepFilterNet: A Low Complexity Speech Enhancement Framework for Full-Band Audio (ICASSP 2022)](https://www.youtube.com/watch?v=it90gBqkY6k) — Hendrik Schröter, tiếng Anh. Trình bày sự kết hợp giữa độ lợi đường bao thực và bộ lọc phức — hai cơ chế tăng cường mạng nơ-ron trọng tâm của bài.

@@ -132,4 +132,4 @@ missing none
 
 - [DeepFilterNet: A Low Complexity Speech Enhancement Framework for Full-Band Audio (ICASSP 2022)](https://www.youtube.com/watch?v=it90gBqkY6k) — Hendrik Schröter, tiếng Anh. **Xem trước.** Video trình bày kiến trúc STFT trên thiết bị và hệ số thời gian thực — chính là mô hình cốt lõi chạy bên trong đường truyền công khai của Mezon.
 - [Group calling architectures in WebRTC: MCU, SFU & P2P](https://www.youtube.com/watch?v=d2N0d6CKrbk) — Tsahi Levent-Levi, tiếng Anh. Giải thích cách SFU chuyển tiếp các track đã phát hành ở phía máy chủ.
-- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype | Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. Minh họa các yêu cầu thực tế mà một hệ thống khử nhiễu “trên thiết bị, trước mã hóa” phải đáp ứng trong sản phẩm gọi thoại.
+- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype &#124; Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. Minh họa các yêu cầu thực tế mà một hệ thống khử nhiễu “trên thiết bị, trước mã hóa” phải đáp ứng trong sản phẩm gọi thoại.

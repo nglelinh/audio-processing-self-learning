@@ -122,5 +122,5 @@ Tổng cộng 12 gạch đầu dòng tương ứng 3 thẻ nhân 4 mục.
 ## Video tham khảo
 
 - [DeepFilterNet: A Low Complexity Speech Enhancement Framework for Full-Band Audio (ICASSP 2022)](https://www.youtube.com/watch?v=it90gBqkY6k) — Hendrik Schröter, tiếng Anh. **Xem trước.** Xem song song với bài báo DeepFilterNet trong danh sách đọc để nắm nhanh sơ đồ khối trước khi đọc kỹ PDF.
-- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype | Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. Phần trình bày về DNS Challenge và DNSMOS khớp trực tiếp với nhóm tài liệu đánh giá chất lượng.
+- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype &#124; Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. Phần trình bày về DNS Challenge và DNSMOS khớp trực tiếp với nhóm tài liệu đánh giá chất lượng.
 - [But what is the Fourier Transform?  A visual introduction.](https://www.youtube.com/watch?v=spUNpyF58BY) — 3Blue1Brown, tiếng Anh. Cung cấp trực giác hình học cho biến đổi Fourier trước khi đi sâu vào các công thức DSP.

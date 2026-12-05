@@ -150,6 +150,6 @@ Notice why locking these six numbers *before* coding transforms your project: ev
 
 ## Video tham khảo
 
-- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype | Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, English. **xem trước.** Watch what a measured noise-suppression result contains: data, a listening check, and a complexity number. The capstone is that shape on a small clip set.
+- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype &#124; Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, English. **xem trước.** Watch what a measured noise-suppression result contains: data, a listening check, and a complexity number. The capstone is that shape on a small clip set.
 - [DeepFilterNet Noise Suppression Demo](https://www.youtube.com/watch?v=EO7n96YwnyE) — Hendrik Schröter, English. The before-and-after is the listening half of the demo day artifact.
 - [DeepFilterNet: A Low Complexity Speech Enhancement Framework for Full-Band Audio (ICASSP 2022)](https://www.youtube.com/watch?v=it90gBqkY6k) — Hendrik Schröter, English. Use the system diagram as the design you have to defend, including latency, not only the sound.

@@ -120,5 +120,5 @@ lines <số dòng của bạn, ít nhất 8>
 ## Video tham khảo
 
 - [Short-Time Fourier Transform Explained Easily](https://www.youtube.com/watch?v=-Yxj3yfvY-4) — Valerio Velardo - The Sound of AI, tiếng Anh. **Xem trước.** Khung xử lý và bước nhảy (hop) là các kỹ thuật đo đạc được — nền tảng cốt lõi cần nắm trước khi triển khai dự án cuối khóa.
-- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype | Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. Chu trình đánh giá gồm dữ liệu, kiểm thử lắng nghe và chi phí tính toán tương ứng trực tiếp với cấu trúc thí nghiệm trong bài.
+- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype &#124; Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. Chu trình đánh giá gồm dữ liệu, kiểm thử lắng nghe và chi phí tính toán tương ứng trực tiếp với cấu trúc thí nghiệm trong bài.
 - [DeepFilterNet: A Low Complexity Speech Enhancement Framework for Full-Band Audio (ICASSP 2022)](https://www.youtube.com/watch?v=it90gBqkY6k) — Hendrik Schröter, tiếng Anh. Trình bày cụ thể cơ chế kết hợp hệ số ERB và bộ lọc sâu kèm độ trễ thuật toán.

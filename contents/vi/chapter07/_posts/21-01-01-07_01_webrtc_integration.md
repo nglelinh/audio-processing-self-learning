@@ -208,6 +208,6 @@ browser_ns=False
 
 ## Video tham khảo
 
-- [Revamping Audio Quality for RTC Part 1: Beryl Echo Cancellation | Sriram Srinivasan and Hoang Do](https://www.youtube.com/watch?v=lapq9zvUd-k) — @Scale, tiếng Anh. **Xem trước.** Video trình bày trọn chuỗi xử lý từ miệng người nói tới tai người nghe (thu âm, tăng cường, mã hóa, truyền mạng, giải mã, phát loa) — nền tảng để xác định đúng các điểm chèn.
+- [Revamping Audio Quality for RTC Part 1: Beryl Echo Cancellation &#124; Sriram Srinivasan and Hoang Do](https://www.youtube.com/watch?v=lapq9zvUd-k) — @Scale, tiếng Anh. **Xem trước.** Video trình bày trọn chuỗi xử lý từ miệng người nói tới tai người nghe (thu âm, tăng cường, mã hóa, truyền mạng, giải mã, phát loa) — nền tảng để xác định đúng các điểm chèn.
 - [Group calling architectures in WebRTC: MCU, SFU & P2P](https://www.youtube.com/watch?v=d2N0d6CKrbk) — Tsahi Levent-Levi, tiếng Anh. Phân tích sự khác biệt giữa Mesh, MCU và SFU trong việc xử lý luồng âm thanh trên máy chủ, làm rõ vì sao cần khử nhiễu trước bước mã hóa.
-- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype | Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. Phần tích hợp cho thấy cách bộ khử nhiễu mạng nơ-ron vận hành chung với khử vọng và mất gói trong một hệ thống gọi thực tế.
+- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype &#124; Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. Phần tích hợp cho thấy cách bộ khử nhiễu mạng nơ-ron vận hành chung với khử vọng và mất gói trong một hệ thống gọi thực tế.

@@ -164,4 +164,4 @@ PY
 ## Video tham khảo
 
 - [DeepFilterNet: A Low Complexity Speech Enhancement Framework for Full-Band Audio (ICASSP 2022)](https://www.youtube.com/watch?v=it90gBqkY6k) — Hendrik Schröter, tiếng Anh. **Xem trước.** Trình bày khung ERB + deep filter dùng làm mốc so sánh với các mô hình kế tục trong bài.
-- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype | Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. Phần dữ liệu, nghe thử và độ phức tạp cung cấp khung phương pháp so sánh khách quan trước khi quyết định nâng cấp mô hình.
+- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype &#124; Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. Phần dữ liệu, nghe thử và độ phức tạp cung cấp khung phương pháp so sánh khách quan trước khi quyết định nâng cấp mô hình.

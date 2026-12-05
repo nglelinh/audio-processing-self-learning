@@ -148,4 +148,4 @@ That simple calculation explains why "I asked 5 teammates to listen to 2 clips" 
 
 ## Video tham khảo
 
-- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype | Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, English. **xem trước.** Watch the crowdsourced P.808 section: references, anchors, and screening. That is the listening discipline in the lesson, even when your grid is smaller than a full ITU lab.
+- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype &#124; Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, English. **xem trước.** Watch the crowdsourced P.808 section: references, anchors, and screening. That is the listening discipline in the lesson, even when your grid is smaller than a full ITU lab.

@@ -176,4 +176,4 @@ Notice how cleanly every constraint holds: $$40\text{ ms}$$ NS delay leaves $$11
 
 - [DeepFilterNet: A Low Complexity Speech Enhancement Framework for Full-Band Audio (ICASSP 2022)](https://www.youtube.com/watch?v=it90gBqkY6k) — Hendrik Schröter, English. **xem trước.** Watch the on-device STFT and the real-time factor. The public Mezon path is this enhancer in the browser, not a second private diagram.
 - [Group calling architectures in WebRTC: MCU, SFU & P2P](https://www.youtube.com/watch?v=d2N0d6CKrbk) — Tsahi Levent-Levi, English. The SFU forwards the published track. That is the server half of the architecture tour.
-- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype | Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, English. A shipped calling stack is the comparison for what 'on device, before encode' has to survive.
+- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype &#124; Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, English. A shipped calling stack is the comparison for what 'on device, before encode' has to survive.

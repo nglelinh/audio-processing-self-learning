@@ -188,5 +188,5 @@ for r in (0.1, 10.0):
 
 ## Video tham khảo
 
-- [Why Use Kalman Filters? | Understanding Kalman Filters, Part 1](https://www.youtube.com/watch?v=mwn8xhgNpFY) — MATLAB, English. **xem trước.** Watch the predict-then-correct picture. A noise tracker that only updates a floor is the same two-step idea with a much smaller state.
+- [Why Use Kalman Filters? &#124; Understanding Kalman Filters, Part 1](https://www.youtube.com/watch?v=mwn8xhgNpFY) — MATLAB, English. **xem trước.** Watch the predict-then-correct picture. A noise tracker that only updates a floor is the same two-step idea with a much smaller state.
 - [Kalman Filter - VISUALLY EXPLAINED!](https://www.youtube.com/watch?v=-DiZGpAh7T4) — Kapil Sachdeva, English. The visual update is the part to watch: uncertainty shrinks when a measurement arrives, which is the intuition behind a recursive speech tracker.

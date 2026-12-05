@@ -207,4 +207,4 @@ for p95_ms in (6.0, 12.0):
 
 - [But what is the Fourier Transform?  A visual introduction.](https://www.youtube.com/watch?v=spUNpyF58BY) — 3Blue1Brown, English. **xem trước.** Start here for the frequency-domain picture the map's early chapters formalize before any suppressor appears.
 - [DeepFilterNet: A Low Complexity Speech Enhancement Framework for Full-Band Audio (ICASSP 2022)](https://www.youtube.com/watch?v=it90gBqkY6k) — Hendrik Schröter, English. This is the neural destination of the map: STFT in, real-time full-band enhancement out.
-- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype | Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, English. Watch the path from open datasets to a shipped calling feature; later chapters follow that evaluation loop.
+- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype &#124; Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, English. Watch the path from open datasets to a shipped calling feature; later chapters follow that evaluation loop.

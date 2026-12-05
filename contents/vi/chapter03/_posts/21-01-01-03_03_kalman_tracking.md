@@ -169,5 +169,5 @@ for r in (0.1, 10.0):
 
 ## Video tham khảo
 
-- [Why Use Kalman Filters? | Understanding Kalman Filters, Part 1](https://www.youtube.com/watch?v=mwn8xhgNpFY) — MATLAB, tiếng Anh. **Xem trước.** Trình bày trực quan chu trình dự đoán rồi hiệu chỉnh — cùng tư duy hai bước với bộ theo dõi nền nhiễu nhưng tổng quát hơn.
+- [Why Use Kalman Filters? &#124; Understanding Kalman Filters, Part 1](https://www.youtube.com/watch?v=mwn8xhgNpFY) — MATLAB, tiếng Anh. **Xem trước.** Trình bày trực quan chu trình dự đoán rồi hiệu chỉnh — cùng tư duy hai bước với bộ theo dõi nền nhiễu nhưng tổng quát hơn.
 - [Kalman Filter - VISUALLY EXPLAINED!](https://www.youtube.com/watch?v=-DiZGpAh7T4) — Kapil Sachdeva, tiếng Anh. Minh họa cách độ bất định thu hẹp lại sau mỗi bước cập nhật phép đo, tạo trực giác rõ ràng cho các bộ theo dõi tiếng nói đệ quy.

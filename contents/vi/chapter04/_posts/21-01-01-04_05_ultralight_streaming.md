@@ -176,5 +176,5 @@ PY
 ## Video tham khảo
 
 - [RNNoise, Neural Speech Enhancement, and the Browser](https://www.youtube.com/watch?v=nsscrYdrGRE) — W3C, tiếng Anh. **Xem trước.** Minh họa một bộ khử nhiễu đủ gọn cho trình duyệt và Raspberry Pi — đúng bài toán ngân sách của nhóm streaming siêu nhẹ.
-- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype | Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. Biểu đồ đánh đổi giữa độ phức tạp và chất lượng làm rõ tiêu chuẩn mà các mô hình siêu nhẹ phải đáp ứng.
+- [Developing Machine Learning Based Speech Enhancement Models for Teams and Skype &#124; Ross Cutler](https://www.youtube.com/watch?v=Gdvhv8SYcTg) — @Scale, tiếng Anh. Biểu đồ đánh đổi giữa độ phức tạp và chất lượng làm rõ tiêu chuẩn mà các mô hình siêu nhẹ phải đáp ứng.
 - [Zoom on Web: getting connected with advanced web technology](https://www.youtube.com/watch?v=nhTxJBgTywc) — Chrome for Developers, tiếng Anh. Phần nói về SIMD giải thích vì sao ngay cả mô hình rất nhỏ vẫn cần runtime vector hóa khi hop chỉ dài vài mili giây.
