@@ -70,7 +70,7 @@ Sau bài học này, bạn sẽ giải thích được vòng lặp dự đoán�
 
 Hệ thống duy trì một ước lượng kèm độ bất định về trạng thái ẩn $$x_\ell$$ (có thể là mẫu tiếng nói sạch, hệ số LPC hoặc đáp ứng xung đường vọng). Tại mỗi khung:
 
-1. **Dự đoán (Predict)** theo mô hình động học: $$x_{\ell|\ell-1}=A x_{\ell-1|\ell-1}$$.
+1. **Dự đoán (Predict)** theo mô hình động học: $$x_{\ell\vert \ell-1}=A x_{\ell-1\vert \ell-1}$$.
 2. **Cập nhật (Update)** với phép đo $$y_\ell=H x_\ell+v_\ell$$: kéo giá trị dự đoán về phía quan sát theo tỷ lệ tương ứng với độ tin cậy của phép đo.
 
 **Độ lợi Kalman** $$K_\ell$$ lớn khi phép đo đáng tin cậy (ưu tiên tín hiệu từ micro) và nhỏ khi phép đo nhiều nhiễu (ưu tiên dự đoán từ mô hình).
@@ -140,9 +140,9 @@ for r in (0.1, 10.0):
     print("r", r, "K", round(K, 3))
 ```
 
-**Kết quả kỳ vọng.** Phương sai tiên nghiệm sau bước dự đoán bằng \(1.1\). Với \(r=0.1\), ta có \(K\approx 0.917\) (tin tưởng phép đo); với \(r=10\), ta có \(K\approx 0.099\) (bám sát dự đoán). Công thức có cùng dạng với độ lợi Wiener: giá trị tăng khi tỷ số \(p^{-}/r\) lớn.
+**Kết quả kỳ vọng.** Phương sai tiên nghiệm sau bước dự đoán bằng $$1.1$$. Với $$r=0.1$$, ta có $$K\approx 0.917$$ (tin tưởng phép đo); với $$r=10$$, ta có $$K\approx 0.099$$ (bám sát dự đoán). Công thức có cùng dạng với độ lợi Wiener: giá trị tăng khi tỷ số $$p^{-}/r$$ lớn.
 
-**Lỗi thường gặp.** Cập nhật \(p\) bằng phép đo trước khi tính \(K\) sẽ làm sai cả hai kết quả; hoán đổi nhầm \(q\) và \(r\) sẽ khiến cảm biến nhiễu trông đáng tin hơn cảm biến sạch. Lưu ý đây chỉ là mô phỏng vô hướng minh họa cơ chế độ lợi, không phải bộ lọc Kalman đầy đủ cho tiếng nói hay bộ theo dõi PSD nhiễu.
+**Lỗi thường gặp.** Cập nhật $$p$$ bằng phép đo trước khi tính $$K$$ sẽ làm sai cả hai kết quả; hoán đổi nhầm $$q$$ và $$r$$ sẽ khiến cảm biến nhiễu trông đáng tin hơn cảm biến sạch. Lưu ý đây chỉ là mô phỏng vô hướng minh họa cơ chế độ lợi, không phải bộ lọc Kalman đầy đủ cho tiếng nói hay bộ theo dõi PSD nhiễu.
 
 ## Bài tập
 
@@ -153,10 +153,10 @@ for r in (0.1, 10.0):
 
 ### Gợi ý đáp án
 
-1. Giá trị \(K\) phải giảm khi \(r\) tăng, đồng thời ước lượng sẽ đáp ứng chậm hơn trước biến động nhanh của \(y\) khi \(r\) lớn.
-2. Các mẫu trễ của far-end đóng vai trò vector hồi quy, tín hiệu micro là \(y\), và khối mạng nơ-ron nhận đầu vào là tín hiệu dư \(e=y-\hat{h}*x\) thay vì tín hiệu micro thô.
+1. Giá trị $$K$$ phải giảm khi $$r$$ tăng, đồng thời ước lượng sẽ đáp ứng chậm hơn trước biến động nhanh của $$y$$ khi $$r$$ lớn.
+2. Các mẫu trễ của far-end đóng vai trò vector hồi quy, tín hiệu micro là $$y$$, và khối mạng nơ-ron nhận đầu vào là tín hiệu dư $$e=y-\hat{h}*x$$ thay vì tín hiệu micro thô.
 3. Cả hai đều có tính đệ quy và đều hạ độ lợi khi nhiễu lấn át; điểm khác là Wiener decision-directed theo dõi một tỷ số công suất, còn Kalman theo dõi tường minh cả trạng thái lẫn phương sai dựa trên mô hình động học quá trình.
-4. AEC chịu trách nhiệm triệt tiêu tiếng vọng tuyến tính dựa trên tham chiếu far-end; tầng mạng nơ-ron xử lý phần còn lại gồm vọng dư phi tuyến và nhiễu nền mà không phải học lại \(\mathbf{h}\).
+4. AEC chịu trách nhiệm triệt tiêu tiếng vọng tuyến tính dựa trên tham chiếu far-end; tầng mạng nơ-ron xử lý phần còn lại gồm vọng dư phi tuyến và nhiễu nền mà không phải học lại $$\mathbf{h}$$.
 
 ## Đọc thêm
 

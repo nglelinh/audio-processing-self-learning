@@ -169,9 +169,9 @@ Compare a buggy `restart()` (that forgets to close old nodes/workers) against a 
 
 | Lifecycle Metric | Buggy `restart()` (No Cleanup) | Clean `restart()` (Reuse Engine + Reset State) |
 | :--- | :--- | :--- |
-| Live WASM/Worker Memory | $$6 	imes 10.5 = \mathbf{63.0	ext{ MB}}$$ (leaked!) | **$$10.5	ext{ MB}$$** (constant $$O(1)$$) |
+| Live WASM/Worker Memory | $$6 \times 10.5 = \mathbf{63.0\text{ MB}}$$ (leaked!) | **$$10.5\text{ MB}$$** (constant $$O(1)$$) |
 | Active `AudioContext`s | 6 (hits browser limit of ~6!) | **1** |
-| Background CPU Overhead | $$6 	imes 1.5\% = 9.0\%$$ wasted | **$$1.5\%$$** |
+| Background CPU Overhead | $$6 \times 1.5\% = 9.0\%$$ wasted | **$$1.5\%$$** |
 | Switch Glitch Duration | 400–800 ms (re-downloading/compiling) | **< 20 ms** (instant state reset) |
 
 Notice that Chrome enforces a hard cap on simultaneous active `AudioContext` instances per tab—forgetting `.close()` on `destroy()` doesn’t just leak RAM; after 6 channel switches it literally **throws an exception and kills the user’s mic**!
@@ -179,7 +179,7 @@ Notice that Chrome enforces a hard cap on simultaneous active `AudioContext` ins
 ### Explanation: Four Rules for Rock-Solid LiveKit TrackProcessors
 
 1. **Make `destroy()` idempotent:** LiveKit or React strict-mode hooks may invoke `destroy()` twice; guarding with `if (this.destroyed) return;` prevents double-free errors on WASM pointers.
-2. **Disconnect audio graph nodes in strict reverse order:** Disconnect source $$	o$$ worklet $$	o$$ destination, notify the Worker to free its WASM heap, call `worker.terminate()`, and finally `await audioCtx.close()`.
+2. **Disconnect audio graph nodes in strict reverse order:** Disconnect source $$\to$$ worklet $$\to$$ destination, notify the Worker to free its WASM heap, call `worker.terminate()`, and finally `await audioCtx.close()`.
 3. **Zero streaming state on every `restart()` and unmute:** Calling `wasm.reset_state()` clears stale STFT overlap-add tails and GRU hidden states so the first word on the new mic is never clipped.
 4. **Expose an instant runtime `setEnabled(bool)` toggle:** Switching between denoised and raw audio inside the worklet (with a 5 ms crossfade) gives users zero-click A/B toggling during a call.
 

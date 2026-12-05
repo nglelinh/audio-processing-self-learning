@@ -28,7 +28,7 @@ Yet naive quantization can wreck a speech model—turning soft background silenc
 Four mathematical concepts explain when quantization shines and when it breaks speech quality:
 
 1. **Affine & Symmetric Mapping:** Quantization maps a real value $$x \in [x_{\min}, x_{\max}]$$ to an integer $$q \in [-127, 127]$$ via $$q = \operatorname{round}(x / s) + z$$ and reconstructs $$\hat{x} = s(q - z)$$. **Symmetric quantization** sets zero-point $$z = 0$$ (ideal for zero-centered weights, eliminating cross-terms in integer matrix multiplication).
-2. **Quantization Noise & SQNR:** Rounding introduces uniform error $$e = \hat{x} - x \in [-s/2, +s/2]$$ with variance $$s^2/12$$. For 8-bit uniform quantization, peak Signal-to-Quantization-Noise Ratio (SQNR) is roughly $$6.02 	imes 8 pprox 48	ext{ dB}$$—plenty for intermediate weights, but tight if an extreme outlier stretches $$s$$!
+2. **Quantization Noise & SQNR:** Rounding introduces uniform error $$e = \hat{x} - x \in [-s/2, +s/2]$$ with variance $$s^2/12$$. For 8-bit uniform quantization, peak Signal-to-Quantization-Noise Ratio (SQNR) is roughly $$6.02 \times 8 \approx 48\text{ dB}$$—plenty for intermediate weights, but tight if an extreme outlier stretches $$s$$!
 3. **Per-Channel vs. Per-Tensor Scaling:** Giving each output channel its own scale $$s_c$$ prevents one large-magnitude channel from blowing up the quantization step size for 63 quiet channels.
 4. **PTQ vs. QAT & Mixed Precision:** Dynamic/static **PTQ** requires no retraining; **QAT** inserts fake-quantization nodes during fine-tuning so weights adapt to rounding noise. Keeping input/output gain heads in `FP32` while quantizing heavy `Conv`/`GRU` bodies often yields 95% of the speedup with zero audible degradation.
 
@@ -50,7 +50,7 @@ You will distinguish dynamic and static INT8 quantization, compute a symmetric s
 
 ### The scale you will actually code
 
-A float value \(g\) maps to an integer code \(q\) with scale \(s\) and optional zero-point \(z\):
+A float value $$g$$ maps to an integer code $$q$$ with scale $$s$$ and optional zero-point $$z$$:
 
 $$
 g \approx s\,(q - z).
@@ -62,13 +62,13 @@ $$
 s = \frac{\max_i |g_i|}{127}, \qquad q_i = \mathrm{clip}\big(\mathrm{round}(g_i / s), -128, 127\big), \qquad \hat g_i = s\, q_i.
 $$
 
-The reconstruction error on each element is at most about half a step, \(s/2\), when rounding behaves. GEMM kernels multiply the integers and rescale. **Per-channel** scales on convolutions usually beat one coarse per-tensor scale, because a single outlier channel would otherwise inflate \(s\) for every channel.
+The reconstruction error on each element is at most about half a step, $$s/2$$, when rounding behaves. GEMM kernels multiply the integers and rescale. **Per-channel** scales on convolutions usually beat one coarse per-tensor scale, because a single outlier channel would otherwise inflate $$s$$ for every channel.
 
 ### Where the error becomes audible
 
-Suppose the peak gain is \(1\). Then \(s = 1/127 \approx 0.00787\), and the absolute error is only a few thousandths. Relative to a full-scale bin that is nothing. Relative to a bin whose true gain is \(0.004\), one code is the entire signal. The mini-lab’s vector \([1.0,\ 0.5,\ 0.02,\ 0.004,\ 0.0]\) quantizes to codes \([127,\ 64,\ 3,\ 1,\ 0]\). The \(0.004\) bin moves to \(1/127 \approx 0.00787\). That is almost a doubling of a weak bin, and the maximum absolute error on the vector is about \(0.00394\), coming from the half-step on \(0.5\), not from the speech-like full-scale bin.
+Suppose the peak gain is $$1$$. Then $$s = 1/127 \approx 0.00787$$, and the absolute error is only a few thousandths. Relative to a full-scale bin that is nothing. Relative to a bin whose true gain is $$0.004$$, one code is the entire signal. The mini-lab’s vector $$[1.0,\ 0.5,\ 0.02,\ 0.004,\ 0.0]$$ quantizes to codes $$[127,\ 64,\ 3,\ 1,\ 0]$$. The $$0.004$$ bin moves to $$1/127 \approx 0.00787$$. That is almost a doubling of a weak bin, and the maximum absolute error on the vector is about $$0.00394$$, coming from the half-step on $$0.5$$, not from the speech-like full-scale bin.
 
-In noise suppression those small gains are the noise-dominated bins and the weak harmonics. Collapse a harmonic to code \(0\) and the vowel thins. Round a near-silent bin up to one quantum and you leak a steady tonal floor, the usual source of musical noise. Weight error inside a convolution is filtered by later layers. Gain error is multiplied onto the STFT bin and summed by overlap-add. Calibrate and listen to the gain head even when you leave it in float32.
+In noise suppression those small gains are the noise-dominated bins and the weak harmonics. Collapse a harmonic to code $$0$$ and the vowel thins. Round a near-silent bin up to one quantum and you leak a steady tonal floor, the usual source of musical noise. Weight error inside a convolution is filtered by later layers. Gain error is multiplied onto the STFT bin and summed by overlap-add. Calibrate and listen to the gain head even when you leave it in float32.
 
 ### Approaches
 
@@ -123,8 +123,8 @@ max_abs_error=0.00393701
 
 **Failure modes**
 
-- Using \(128\) as the divisor. Signed INT8’s positive end is \(127\), so the full-scale code is \(127\), not \(128\).
-- Reporting relative error only on the \(1.0\) bin and declaring the quantizer harmless. The \(0.004\) bin is the speech-NS case.
+- Using $$128$$ as the divisor. Signed INT8’s positive end is $$127$$, so the full-scale code is $$127$$, not $$128$$.
+- Reporting relative error only on the $$1.0$$ bin and declaring the quantizer harmless. The $$0.004$$ bin is the speech-NS case.
 - Quantizing before STFT parity. A one-bin frequency shift then gets baked into the scales.
 - Assuming this toy uses the same zero-point as a production ORT static quantizer. Production tools may use an affine zero-point; the lab is symmetric on purpose.
 
@@ -143,9 +143,8 @@ Take a tiny weight vector from a speech denoiser layer:
 
 $$\mathbf{w} = [-0.80,\; -0.15,\; 0.42,\; 0.95].$$
 
-1. **Compute the symmetric INT8 scale factor $$s$$** (mapping $$\max\lvert w_i
-vert = 0.95$$ to $$127$$):
-   $$s = rac{0.95}{127} pprox 0.0074803.$$
+1. **Compute the symmetric INT8 scale factor $$s$$** (mapping $$\max\lvert w_i\rvert = 0.95$$ to $$127$$):
+   $$s = \frac{0.95}{127} \approx 0.0074803.$$
 2. **Quantize each weight** $$q_i = \operatorname{round}(w_i / s)$$ and **dequantize** $$\hat{w}_i = s \cdot q_i$$:
 
 | Original $$w_i$$ | $$w_i / s$$ | Quantized $$q_i$$ (`i8`) | Dequantized $$\hat{w}_i = s q_i$$ | Error $$e_i = \hat{w}_i - w_i$$ |
@@ -157,15 +156,14 @@ vert = 0.95$$ to $$127$$):
 
 3. **Compute the exact SQNR in decibels:**
    - Signal energy: $$\sum w_i^2 = 0.64 + 0.0225 + 0.1764 + 0.9025 = 1.7414$$.
-   - Quantization error energy: $$\sum e_i^2 pprox 1.6	imes 10^{-7} + 1.6	imes 10^{-7} + 1.21	imes 10^{-6} + 0 = 1.53	imes 10^{-6}$$.
-   - $$\mathrm{SQNR} = 10\log_{10}\!\left(rac{1.7414}{1.53	imes 10^{-6}}
-ight) pprox \mathbf{60.6	ext{ dB}}$$ — virtually indistinguishable from `FP32`, while cutting storage by **4×** (from 16 bytes to 4 bytes + 1 scale float)!
+   - Quantization error energy: $$\sum e_i^2 \approx 1.6\times 10^{-7} + 1.6\times 10^{-7} + 1.21\times 10^{-6} + 0 = 1.53\times 10^{-6}$$.
+   - $$\mathrm{SQNR} = 10\log_{10}\!\left(\frac{1.7414}{1.53\times 10^{-6}}\right) \approx \mathbf{60.6\text{ dB}}$$ — virtually indistinguishable from `FP32`, while cutting storage by **4×** (from 16 bytes to 4 bytes + 1 scale float)!
 
 ### Explanation: Four Rules for Quantizing Speech Models Safely
 
 1. **Always use *per-channel* quantization for Conv/Linear weights:** A single outlier filter in a convolutional layer can degrade SQNR by 15+ dB under per-tensor scaling.
 2. **Calibrate activations on realistic noisy + quiet audio:** If you calibrate static PTQ only on loud clean speech, quiet silence frames and sudden loud transient claps will clip or buzz in production.
-3. **Protect the final sigmoid/mask head in `FP32`:** The final output layer costs less than 2% of total MACs, yet small rounding errors in gains near $$0.01$$ ($$-40	ext{ dB}$$) create audible "musical noise" during speech pauses.
+3. **Protect the final sigmoid/mask head in `FP32`:** The final output layer costs less than 2% of total MACs, yet small rounding errors in gains near $$0.01$$ ($$-40\text{ dB}$$) create audible "musical noise" during speech pauses.
 4. **Verify quantization with both SI-SDR/DNSMOS *and* real headphone listening:** Numbers can stay flat while subtle high-frequency hiss creeps into silence—always listen to quiet-tail segments!
 
 **Quick check.** In our 4-weight vector above, suppose one extra outlier weight $$w_5 = 9.50$$ (10× larger!) were added to the same tensor under *per-tensor* symmetric INT8 quantization. How would the scale factor $$s$$ change, and what would happen to the precision of the small weight $$-0.15$$?
@@ -174,19 +172,19 @@ ight) pprox \mathbf{60.6	ext{ dB}}$$ — virtually indistinguishable from `FP32
 
 ## Exercises
 
-1. Recompute the symmetric scale for weights confined to \([-0.8,\ 0.8]\). What is \(s\), and what code does \(0.8\) receive?
+1. Recompute the symmetric scale for weights confined to $$[-0.8,\ 0.8]$$. What is $$s$$, and what code does $$0.8$$ receive?
 2. List eight clip types for a Mezon-style post-training calibration set.
 3. Design a blind sheet for float versus INT8 that includes at least two near-zero-gain conditions (soft speech, noise floor).
 4. Name the ONNX Runtime quantization entry points you would call, from the official docs, without running them yet.
-5. Explain, with the lab’s \(0.004\) bin, why a gain head is a poor candidate for aggressive INT8 even when the convolutions are not.
+5. Explain, with the lab’s $$0.004$$ bin, why a gain head is a poor candidate for aggressive INT8 even when the convolutions are not.
 
 ### Answer hints
 
-1. \(s = 0.8 / 127\). The value \(0.8\) maps to code \(127\) if it is the max-abs. Do not use \(255\) unless you switched to an unsigned affine scheme and said so.
+1. $$s = 0.8 / 127$$. The value $$0.8$$ maps to code $$127$$ if it is the max-abs. Do not use $$255$$ unless you switched to an unsigned affine scheme and said so.
 2. Include silence, noise-only, loud speech, whisper, low-SNR babble, non-stationary keyboard, a tone, and a residual-echo-like clip.
 3. Forced choice, same gain, hidden labels, plus a “musical noise / thin voice” checkbox.
 4. Start from the ONNX Runtime quantization documentation: static post-training quantization with a calibration reader. Exact class names change by API version; cite the page you opened.
-5. \(0.004\) moved to about \(0.00787\). That relative jump is applied straight to a bin. Later layers do not smooth a mask the way they smooth a weight error.
+5. $$0.004$$ moved to about $$0.00787$$. That relative jump is applied straight to a bin. Later layers do not smooth a mask the way they smooth a weight error.
 
 ## Further reading
 

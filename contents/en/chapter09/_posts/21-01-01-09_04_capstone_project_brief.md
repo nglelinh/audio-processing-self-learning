@@ -27,10 +27,9 @@ Think of this brief as an industry RFC (Request for Comments): clear scope, hard
 
 A portfolio-worthy audio engineering capstone demonstrates mastery across four integrated dimensions:
 
-1. **Signal & Model Architecture:** Clean causal STFT/iSTFT framing, explicit streaming state management, and verified offline-vs-streaming numerical equivalence ($$\max\lvert\Delta
-vert < 10^{-5}$$).
+1. **Signal & Model Architecture:** Clean causal STFT/iSTFT framing, explicit streaming state management, and verified offline-vs-streaming numerical equivalence ($$\max\lvert\Delta\rvert < 10^{-5}$$).
 2. **Real-Time Systems Engineering:** Glitch-free streaming under a fixed latency and compute budget (zero allocations in the audio callback, ring-buffer underrun instrumentation, and click-free bypass toggle).
-3. **Quantitative & Perceptual Evaluation:** Multi-metric benchmarking combining intrusive **SI-SDRi** (by SNR bucket), non-intrusive **DNSMOS (SIG/BAK/OVRL)** on real field clips, clean-speech transparency, and **$$\mathrm{RTF}_{	ext{mean}} / \mathrm{RTF}_{p99}$$** histograms.
+3. **Quantitative & Perceptual Evaluation:** Multi-metric benchmarking combining intrusive **SI-SDRi** (by SNR bucket), non-intrusive **DNSMOS (SIG/BAK/OVRL)** on real field clips, clean-speech transparency, and **$$\mathrm{RTF}_{\text{mean}} / \mathrm{RTF}_{p99}$$** histograms.
 4. **Reproducible Engineering Craft:** One-command setup, pinned dependencies, automated unit + streaming-equivalence tests, and a concise technical write-up honestly analyzing both wins and failure modes.
 
 ---
@@ -113,12 +112,11 @@ Before writing code, lock your capstone’s quantitative engineering targets int
 
 | Acceptance Criterion | Target Threshold | How You Measure & Prove It |
 | :--- | :--- | :--- |
-| **Algorithmic + Buffer Latency** | $$\le 40	ext{ ms}$$ | $$T_{	ext{win}} + L\cdot T_{	ext{hop}} + T_{	ext{prefill}}$$ + impulse-response test |
-| **Streaming Parity** | $$\max\lvert y_{	ext{stream}} - y_{	ext{offline}}
-vert < 10^{-5}$$ | Automated unit test on 5 s random/speech audio |
+| **Algorithmic + Buffer Latency** | $$\le 40\text{ ms}$$ | $$T_{\text{win}} + L\cdot T_{\text{hop}} + T_{\text{prefill}}$$ + impulse-response test |
+| **Streaming Parity** | $$\max\lvert y_{\text{stream}} - y_{\text{offline}}\rvert < 10^{-5}$$ | Automated unit test on 5 s random/speech audio |
 | **Real-Time Headroom ($$\mathrm{RTF}_{p99}$$)** | $$\le 0.50$$ (on target laptop/browser) | Histogram over 5-minute soak (30,000 frames) |
 | **Audio Glitches (Underruns)** | $$0$$ over 5 minutes | Atomic underrun counter in `AudioWorklet` / callback |
-| **Enhancement Quality (5 dB SNR)** | $$\mathrm{SI	ext{-}SDRi} \ge +8.0	ext{ dB}$$, $$\mathrm{SIG} \ge 3.4$$ | Frozen synthetic + real café test set |
+| **Enhancement Quality (5 dB SNR)** | $$\mathrm{SI\text{-}SDRi} \ge +8.0\text{ dB}$$, $$\mathrm{SIG} \ge 3.4$$ | Frozen synthetic + real café test set |
 | **Clean-Speech Transparency** | $$\Delta\mathrm{SIG} \ge -0.10$$ vs. clean input | Run denoiser on studio clean speech clips |
 
 Notice why locking these six numbers *before* coding transforms your project: every architectural trade-off (INT8 vs FP32, hop 10 ms vs 20 ms, lookahead 0 vs 1) immediately becomes an objective engineering decision!

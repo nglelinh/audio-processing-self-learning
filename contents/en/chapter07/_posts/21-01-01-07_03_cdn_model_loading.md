@@ -170,9 +170,9 @@ Compare loading a `1.3 MB` compressed bundle (`0.85 MB` INT8 model + `0.45 MB` W
 
 | Scenario | DNS + TLS + RTT | Transfer Time (@ 10 Mbps) | WASM Compile + Session Init | Total Time to Neural NS Ready |
 | :--- | :--- | :--- | :--- | :--- |
-| **Origin Server (`no-cache`)** | $$180	ext{ ms}$$ | $$1{,}040	ext{ ms}$$ | $$110	ext{ ms}$$ | **$$1{,}330	ext{ ms}$$** (every call!) |
-| **CDN Edge Cold Visit (immutable)** | $$45	ext{ ms}$$ | $$1{,}040	ext{ ms}$$ | $$110	ext{ ms}$$ | **$$1{,}195	ext{ ms}$$** (1st visit only) |
-| **Browser Cache API Hit (repeat visit)** | $$0	ext{ ms}$$ | $$12	ext{ ms}$$ (local SSD read) | $$110	ext{ ms}$$ | **$$122	ext{ ms}$$** (**10.9× faster!**) |
+| **Origin Server (`no-cache`)** | $$180\text{ ms}$$ | $$1{,}040\text{ ms}$$ | $$110\text{ ms}$$ | **$$1{,}330\text{ ms}$$** (every call!) |
+| **CDN Edge Cold Visit (immutable)** | $$45\text{ ms}$$ | $$1{,}040\text{ ms}$$ | $$110\text{ ms}$$ | **$$1{,}195\text{ ms}$$** (1st visit only) |
+| **Browser Cache API Hit (repeat visit)** | $$0\text{ ms}$$ | $$12\text{ ms}$$ (local SSD read) | $$110\text{ ms}$$ | **$$122\text{ ms}$$** (**10.9× faster!**) |
 
 Even better: if you store the pre-compiled `WebAssembly.Module` (where supported) or warm the cache on app idle before the user clicks "Join Call," neural noise suppression activates in **under 50 ms**!
 

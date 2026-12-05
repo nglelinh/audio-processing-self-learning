@@ -120,7 +120,7 @@ Triệu chứng: "Âm thanh sau khử nhiễu có tiếng rung giật (warble) k
 3. **Chương 05** — kiểm tra hiện tượng underrun gây lặp khung.
 4. **Chương 04** — kiểm tra khả năng mặt nạ tuần hoàn quá mạnh — *bước cuối cùng*, chỉ xét sau khi đã loại trừ lỗi pipeline.
 
-Hiện tượng rung giật chu kỳ 10 ms tương ứng tần số điều biến \(100\,\mathrm{Hz}\) vì \(1/0.010=100\). Con số này gợi ý mạnh tới điều biến biên độ theo nhịp hop (Chương 02) trước khi nghi ngờ checkpoint mô hình bị lỗi (Chương 04). Phần Mini-lab dưới đây chuyển phép tính này thành điều kiện kiểm tra đạt/không đạt theo thời gian xử lý p95.
+Hiện tượng rung giật chu kỳ 10 ms tương ứng tần số điều biến $$100\,\mathrm{Hz}$$ vì $$1/0.010=100$$. Con số này gợi ý mạnh tới điều biến biên độ theo nhịp hop (Chương 02) trước khi nghi ngờ checkpoint mô hình bị lỗi (Chương 04). Phần Mini-lab dưới đây chuyển phép tính này thành điều kiện kiểm tra đạt/không đạt theo thời gian xử lý p95.
 
 ## Bẫy thường gặp
 

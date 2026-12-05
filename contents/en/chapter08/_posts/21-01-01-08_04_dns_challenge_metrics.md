@@ -133,13 +133,13 @@ Compare Candidate v2.1 against Production v2.0 on a balanced DNS-style release s
 
 | Metric | Production v2.0 | Candidate v2.1 | Gate Rule | Pass? |
 | :--- | :--- | :--- | :--- | :--- |
-| **SI-SDRi (synthetic 0–10 dB)** | $$+11.4	ext{ dB}$$ | **$$+12.6	ext{ dB}$$** | $$\ge +11.4	ext{ dB}$$ | Pass ($$+1.2	ext{ dB}$$!) |
+| **SI-SDRi (synthetic 0–10 dB)** | $$+11.4\text{ dB}$$ | **$$+12.6\text{ dB}$$** | $$\ge +11.4\text{ dB}$$ | Pass ($$+1.2\text{ dB}$$!) |
 | **DNSMOS BAK (real noisy)** | $$3.72$$ | **$$4.10$$** | $$\ge 3.70$$ | Pass ($$+0.38$$!) |
 | **DNSMOS SIG (real noisy)** | $$3.55$$ | $$3.34$$ | $$\ge 3.50$$ | **FAIL ($$-0.21$$)** |
 | **Downstream ASR WER** | $$4.5\%$$ | $$6.8\%$$ | $$\le 4.8\%$$ | **FAIL ($$+51\%$$ relative WER!)** |
 | **$$\mathrm{RTF}_{p99}$$ (WASM SIMD)** | $$0.38$$ | $$0.42$$ | $$\le 0.50$$ | Pass |
 
-Look at what this scorecard just saved you from: Candidate v2.1 looked like a slam dunk on SI-SDRi ($$+1.2	ext{ dB}$$) and BAK ($$+0.38$$), yet its over-aggressive masking damaged consonants enough to push ASR WER from $$4.5\%$$ to $$6.8\%$$ (a **51% relative increase in transcription errors**)! The multi-metric gate blocks the regression cleanly.
+Look at what this scorecard just saved you from: Candidate v2.1 looked like a slam dunk on SI-SDRi ($$+1.2\text{ dB}$$) and BAK ($$+0.38$$), yet its over-aggressive masking damaged consonants enough to push ASR WER from $$4.5\%$$ to $$6.8\%$$ (a **51% relative increase in transcription errors**)! The multi-metric gate blocks the regression cleanly.
 
 ### Explanation: Four Rules for Building a DNS-Style Evaluation Suite
 

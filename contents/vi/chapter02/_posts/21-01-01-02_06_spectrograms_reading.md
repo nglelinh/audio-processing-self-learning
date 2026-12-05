@@ -11,7 +11,7 @@ lesson_type: required
 draft: false
 ---
 
-Phổ đồ (spectrogram) là công cụ giao tiếp chung của kỹ sư xử lý tiếng nói. Bài học này hướng dẫn cách đọc cấu trúc tiếng nói, nhận diện các dạng nhiễu và phát hiện méo âm (artifact) sau khử nhiễu, đồng thời tránh bị đánh lừa bởi thang màu dB. Phổ đồ không phải là "bức ảnh tuyệt đối của âm thanh" mà là biểu diễn \(|X(\ell,k)|\) của một cấu hình STFT cụ thể theo thang decibel có ngưỡng sàn; chỉ cần đổi hàm cửa sổ hoặc dải màu là hình ảnh thu được sẽ kể một câu chuyện hoàn toàn khác.
+Phổ đồ (spectrogram) là công cụ giao tiếp chung của kỹ sư xử lý tiếng nói. Bài học này hướng dẫn cách đọc cấu trúc tiếng nói, nhận diện các dạng nhiễu và phát hiện méo âm (artifact) sau khử nhiễu, đồng thời tránh bị đánh lừa bởi thang màu dB. Phổ đồ không phải là "bức ảnh tuyệt đối của âm thanh" mà là biểu diễn $$\vert X(\ell,k)\vert $$ của một cấu hình STFT cụ thể theo thang decibel có ngưỡng sàn; chỉ cần đổi hàm cửa sổ hoặc dải màu là hình ảnh thu được sẽ kể một câu chuyện hoàn toàn khác.
 
 
 Một kỹ sư âm thanh lão luyện không chỉ nghe tệp âm thanh bằng tai — họ **"đọc" âm thanh bằng mắt** qua **Spectrogram** (ảnh phổ thời gian–tần số hiển thị theo thang màu log-dB). Chỉ cần liếc 3 giây vào spectrogram, họ có thể chỉ ra ngay: đoạn nào là nguyên âm có thanh (các vạch ngang song song đều đặn), đoạn nào là phụ âm xát /s/, /sh/ (đám mây sáng ở vùng 4–10 kHz), tiếng gõ phím (vạch đứng sắc lẹm chạy từ đáy lên nóc), tiếng ù điện 50/100 Hz (đường kẻ ngang bất động suốt cả bài), hay dấu vết "nhiễu nhạc" do bộ khử nhiễu cắt quá tay!
@@ -75,27 +75,27 @@ Giả sử bạn thu âm một giọng nam đọc nguyên âm /a/ với tần s�
 
 - **Trục hoành (X):** thời gian (giây) hoặc chỉ số khung.
 - **Trục tung (Y):** tần số Hz (tuyến tính) hoặc thang cảm thụ (Mel/ERB).
-- **Màu sắc:** thường là \(20\log_{10}|X(\ell,k)|\) kèm ngưỡng sàn.
+- **Màu sắc:** thường là $$20\log_{10}\vert X(\ell,k)\vert $$ kèm ngưỡng sàn.
 
-Mỗi ảnh phổ đồ luôn cần ghi rõ metadata: \(f_s\), hàm cửa sổ, bước nhảy hop, kích thước FFT và dải dB (ví dụ −80..0 dB). Thiếu các thông số này, ảnh chụp màn hình không đủ giá trị làm bằng chứng kỹ thuật.
+Mỗi ảnh phổ đồ luôn cần ghi rõ metadata: $$f_s$$, hàm cửa sổ, bước nhảy hop, kích thước FFT và dải dB (ví dụ −80..0 dB). Thiếu các thông số này, ảnh chụp màn hình không đủ giá trị làm bằng chứng kỹ thuật.
 
 $$
 S(\ell,k)=20\log_{10}\bigl(\max(|X(\ell,k)|,\,\varepsilon)\bigr).
 $$
 
-Trong đó \(\varepsilon\) là ngưỡng sàn. Nếu thiếu \(\varepsilon\), một bin bằng 0 tuyệt đối (sau khi áp mặt nạ cứng) sẽ cho giá trị \(-\infty\), kéo giãn thang màu lệch quanh điểm lỗ đó và khiến toàn bộ câu nói biến thành một mảng màu bệt, mất tương phản. Đặt sàn quanh −80 dB so với sóng sin toàn thang (full-scale) giúp khoảng lặng hiển thị tối rõ trong khi các họa âm nguyên âm vẫn sắc nét. Hai ảnh phổ đồ chỉ có thể so sánh công bằng khi có cùng \(\varepsilon\), hàm cửa sổ và bước nhảy hop. Ngoài ra, trục Mel không khớp trực tiếp với lỗi theo bin tuyến tính: bin \(k\) tương ứng với \(k f_s/N\) Hz, còn dãy lọc Mel đã cộng gộp nhiều bin lại với nhau.
+Trong đó $$\varepsilon$$ là ngưỡng sàn. Nếu thiếu $$\varepsilon$$, một bin bằng 0 tuyệt đối (sau khi áp mặt nạ cứng) sẽ cho giá trị $$-\infty$$, kéo giãn thang màu lệch quanh điểm lỗ đó và khiến toàn bộ câu nói biến thành một mảng màu bệt, mất tương phản. Đặt sàn quanh −80 dB so với sóng sin toàn thang (full-scale) giúp khoảng lặng hiển thị tối rõ trong khi các họa âm nguyên âm vẫn sắc nét. Hai ảnh phổ đồ chỉ có thể so sánh công bằng khi có cùng $$\varepsilon$$, hàm cửa sổ và bước nhảy hop. Ngoài ra, trục Mel không khớp trực tiếp với lỗi theo bin tuyến tính: bin $$k$$ tương ứng với $$k f_s/N$$ Hz, còn dãy lọc Mel đã cộng gộp nhiều bin lại với nhau.
 
 ### Quy trình đọc phổ đồ chuẩn
 
 Hãy áp dụng quy trình 5 bước sau cho hình minh họa và cho mọi ảnh đính kèm trong phiếu báo lỗi (ticket):
 
-1. **Kiểm tra thông số STFT.** Đọc kỹ \(f_s\), cửa sổ, hop, \(N\) và dải dB trước khi diễn giải màu sắc. Trên hình minh họa, các vạch ngang nằm gần 1.2, 2.4, 3.6, 4.8, 6.0 và 7.2 kHz — tương ứng tần số cơ bản 1.2 kHz cùng các họa âm trên trục Hz tuyến tính.
+1. **Kiểm tra thông số STFT.** Đọc kỹ $$f_s$$, cửa sổ, hop, $$N$$ và dải dB trước khi diễn giải màu sắc. Trên hình minh họa, các vạch ngang nằm gần 1.2, 2.4, 3.6, 4.8, 6.0 và 7.2 kHz — tương ứng tần số cơ bản 1.2 kHz cùng các họa âm trên trục Hz tuyến tính.
 2. **Xác định khoảng lặng hoặc nền nhiễu.** Vùng tối trước mốc 0.2 s và sau đợt burst là nền nhiễu. Nếu nền hiển thị sáng, có thể micro đang có tiếng rít hoặc thang màu đang phóng đại 20 dB dưới cùng — không nên vội kết luận mô hình "khử chưa đủ" khi chưa kiểm tra thang màu.
-3. **Tìm chồng họa âm.** Các vạch ngang cách đều nhau là dấu hiệu của âm hữu thanh (hoặc nhạc), với khoảng cách giữa hai vạch chính là tần số cơ bản \(f_0\). Trong hình minh họa, khoảng cách khoảng 1.2 kHz tương ứng giọng rất cao hoặc một nốt nhạc (giọng nói thông thường nằm quanh 100–200 Hz), nhưng hình học hoàn toàn tương tự.
+3. **Tìm chồng họa âm.** Các vạch ngang cách đều nhau là dấu hiệu của âm hữu thanh (hoặc nhạc), với khoảng cách giữa hai vạch chính là tần số cơ bản $$f_0$$. Trong hình minh họa, khoảng cách khoảng 1.2 kHz tương ứng giọng rất cao hoặc một nốt nhạc (giọng nói thông thường nằm quanh 100–200 Hz), nhưng hình học hoàn toàn tương tự.
 4. **Tìm các sự kiện theo phương dọc.** Âm bật (plosive) hoặc đợt nhiễu bùng nổ làm sáng đồng loạt nhiều bin trong một đến hai khung. Dải cam quanh mốc 0.85–1.0 s là ví dụ điển hình: năng lượng trải khắp mọi tần số chứ không phải một họa âm mới; tiếng gõ phím hay tiếng ho có hình dạng tương tự nhưng hẹp hơn.
 5. **So sánh trước và sau khử nhiễu trên cùng một thang đo.** Các vạch hài bậc cao biến mất báo hiệu khử quá mức (over-suppression); các đốm sáng rời rạc trong vùng tối là nhiễu nhạc (musical noise); các sọc sáng/tối đều đặn khớp đúng nhịp hop là dấu hiệu lỗi COLA hoặc dao động độ lợi, không phải "nhiễu mới sinh".
 
-Cần lưu ý rằng lỗi pha không xuất hiện trên \(S(\ell,k)\). Nếu âm thanh nghe bị méo "ướt" dù phổ đồ biên độ trông rất sạch, nguyên nhân thường là lỗi tái sử dụng pha nhiễu (bài 02-04) — bản thân phổ đồ biên độ sẽ không bộc lộ lỗi này.
+Cần lưu ý rằng lỗi pha không xuất hiện trên $$S(\ell,k)$$. Nếu âm thanh nghe bị méo "ướt" dù phổ đồ biên độ trông rất sạch, nguyên nhân thường là lỗi tái sử dụng pha nhiễu (bài 02-04) — bản thân phổ đồ biên độ sẽ không bộc lộ lỗi này.
 
 ### Dấu hiệu đặc trưng của tiếng nói
 
@@ -130,9 +130,9 @@ Phổ đồ chỉ đóng vai trò **bổ trợ** cho đánh giá nghe và các c
 
 ## Ví dụ có số
 
-Nhãn thông số chuẩn cho một ảnh phổ đồ: `"48 kHz, Hann 20 ms, hop 10 ms, N=1024, dB −70..0"`. Lưu ý \(N=1024\) ở 48 kHz tương ứng khoảng 21.3 ms nếu độ dài cửa sổ bằng FFT, *không* phải lưới 960 điểm của DeepFilterNet — cần ghi rõ trong phiếu báo lỗi để tránh kiểm tra nhầm chỉ số bin.
+Nhãn thông số chuẩn cho một ảnh phổ đồ: `"48 kHz, Hann 20 ms, hop 10 ms, N=1024, dB −70..0"`. Lưu ý $$N=1024$$ ở 48 kHz tương ứng khoảng 21.3 ms nếu độ dài cửa sổ bằng FFT, *không* phải lưới 960 điểm của DeepFilterNet — cần ghi rõ trong phiếu báo lỗi để tránh kiểm tra nhầm chỉ số bin.
 
-Tần số tâm của bin thứ \(k\) là \(k f_s/N\). Một họa âm 200 Hz ở \(f_s=8\,\mathrm{kHz}\) với \(N=256\) rơi vào vị trí:
+Tần số tâm của bin thứ $$k$$ là $$k f_s/N$$. Một họa âm 200 Hz ở $$f_s=8\,\mathrm{kHz}$$ với $$N=256$$ rơi vào vị trí:
 
 $$
 k=\frac{200}{8000/256}=6.4,
@@ -174,7 +174,7 @@ for h in (1, 2, 3):
 
 **Kết quả kỳ vọng.** Các vị trí tâm lý thuyết là **6.4, 12.8 và 19.2**. Sáu bin mạnh nhất nằm ở lân cận các tâm đó (thường là 6 và 7 cho 200 Hz, 12 và 13 cho 400 Hz, cùng 19 cho 600 Hz). Cặp bin sáng cạnh nhau là hệ quả tự nhiên của họa âm lệch lưới qua búp chính cửa sổ Hann, không phải nhiễu.
 
-**Lỗi thường gặp.** Chỉ dùng `np.argmax` sẽ chỉ thấy bin 6 và bỏ sót các họa âm bậc cao; dùng `fft` thay cho `rfft` làm nhân đôi phổ và lệch cách đọc chỉ số; bỏ qua hàm cửa sổ khiến búp phụ (bài 02-03) đẩy các bin không liên quan vào nhóm mạnh nhất; và đọc nhầm bin 6 thành 6 Hz thay vì \(6\cdot8000/256=187.5\,\mathrm{Hz}\) là lỗi ghi nhận rất hay gặp trong ticket.
+**Lỗi thường gặp.** Chỉ dùng `np.argmax` sẽ chỉ thấy bin 6 và bỏ sót các họa âm bậc cao; dùng `fft` thay cho `rfft` làm nhân đôi phổ và lệch cách đọc chỉ số; bỏ qua hàm cửa sổ khiến búp phụ (bài 02-03) đẩy các bin không liên quan vào nhóm mạnh nhất; và đọc nhầm bin 6 thành 6 Hz thay vì $$6\cdot8000/256=187.5\,\mathrm{Hz}$$ là lỗi ghi nhận rất hay gặp trong ticket.
 
 ## Bài tập nhỏ
 
@@ -188,9 +188,9 @@ for h in (1, 2, 3):
 
 1. Chuỗi vạch hài ở tần số thấp cho các nguyên âm, đám mây năng lượng cao tần cho phụ âm xát và vệt dọc ngắn cho âm /h/ hoặc âm bật, tất cả nằm trên một nền nhiễu tương đối đều.
 2. Xuất hiện các sọc sáng/tối theo phương dọc lặp lại đều đặn mỗi 10 ms (khớp đúng chu kỳ hop), kể cả xuyên qua những đoạn nguyên âm ổn định.
-3. Nếu không có sàn, giá trị 0 tuyệt đối sẽ cho \(-\infty\), làm sụp đổ thang màu của toàn biểu đồ.
-4. Nhạc nền thường duy trì khoảng cách họa âm cố định và kéo dài ổn định theo thời gian, còn tiếng nói liên tục dịch chuyển dải formant và biến thiên \(f_0\) theo ngữ điệu.
-5. Tần số lấy mẫu \(f_s\), hàm cửa sổ, bước nhảy hop, kích thước FFT và dải hiển thị dB.
+3. Nếu không có sàn, giá trị 0 tuyệt đối sẽ cho $$-\infty$$, làm sụp đổ thang màu của toàn biểu đồ.
+4. Nhạc nền thường duy trì khoảng cách họa âm cố định và kéo dài ổn định theo thời gian, còn tiếng nói liên tục dịch chuyển dải formant và biến thiên $$f_0$$ theo ngữ điệu.
+5. Tần số lấy mẫu $$f_s$$, hàm cửa sổ, bước nhảy hop, kích thước FFT và dải hiển thị dB.
 
 ## Đọc thêm
 

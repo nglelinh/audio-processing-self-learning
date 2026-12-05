@@ -136,7 +136,7 @@ Consider a lightweight streaming model with:
 - STFT front-end: window $$N = 960$$, hop $$H = 480$$ (overlap $$N - H = 480$$ samples).
 - Causal Conv1d Layer 1: $$C = 32$$ channels, kernel $$K = 3$$, dilation $$d = 1$$.
 - Causal Conv1d Layer 2: $$C = 32$$ channels, kernel $$K = 5$$, dilation $$d = 2$$.
-- GRU Layer: hidden width $$H_{	ext{gru}} = 64$$ (1 layer).
+- GRU Layer: hidden width $$H_{\text{gru}} = 64$$ (1 layer).
 
 Compute the exact number of `f32` floats carried between frames:
 
@@ -149,16 +149,14 @@ Compute the exact number of `f32` floats carried between frames:
 | GRU hidden state | 1 step | `[1, 64]` | 64 | 256 B |
 | **Total Streaming State** | — | — | **1,344 floats** | **5,376 B (~5.25 KB)** |
 
-Just **5.25 KB of explicit state**—small enough to sit permanently inside the CPU’s L1 data cache! And notice the golden verification test: run offline forward pass $$Y_{	ext{offline}} = F(X_{0..T-1})$$, then loop $$t = 0\dots T-1$$ passing `(x_t, state)` explicitly, and assert $$\max \lvert Y_{	ext{stream}} - Y_{	ext{offline}} 
-vert < 10^{-5}$$!
+Just **5.25 KB of explicit state**—small enough to sit permanently inside the CPU’s L1 data cache! And notice the golden verification test: run offline forward pass $$Y_{\text{offline}} = F(X_{0..T-1})$$, then loop $$t = 0\dots T-1$$ passing `(x_t, state)` explicitly, and assert $$\max \lvert Y_{\text{stream}} - Y_{\text{offline}} \rvert < 10^{-5}$$!
 
 ### Explanation: Four Rules for Bug-Free Streaming State
 
 1. **Make every state tensor an explicit ONNX input and output:** Never rely on hidden mutable globals inside a runtime; explicit `(x_t, s_in) -> (y_t, s_out)` makes your model pure, testable, and safe for multiple concurrent audio tracks.
 2. **Check causality *before* exporting:** A single non-causal `BatchNorm` running across the time axis or symmetric padding `padding = (K-1)//2` silently leaks future frames and breaks offline-vs-streaming equivalence!
 3. **Never zero-pad inside the streaming conv if you already prepended the cache:** Concatenating `[state_cache, x_t]` along time and running `padding = 0` reproduces exact causal convolution with zero off-by-one shift.
-4. **Automate the streaming-equivalence test in CI:** Every architecture edit should automatically assert $$\max\lvert Y_{	ext{stream}} - Y_{	ext{offline}}
-vert < 10^{-5}$$ on a 50-frame random signal.
+4. **Automate the streaming-equivalence test in CI:** Every architecture edit should automatically assert $$\max\lvert Y_{\text{stream}} - Y_{\text{offline}}\rvert < 10^{-5}$$ on a 50-frame random signal.
 
 **Quick check.** If we add a third causal dilated Conv1d layer with $$C = 32$$ channels, kernel size $$K = 3$$, and dilation $$d = 4$$, how many historical frames must its cache store, and how many `f32` bytes does that add to our state?
 

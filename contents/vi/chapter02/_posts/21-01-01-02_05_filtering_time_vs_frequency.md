@@ -48,8 +48,8 @@ $$
      $$y[2] = \frac{1}{3}(1 - 1 + 1) = \mathbf{+\frac{1}{3}}, \qquad y[3] = \frac{1}{3}(-1 + 1 - 1) = \mathbf{-\frac{1}{3}}$$
      (biên độ bị nén còn đúng $$\frac{1}{3}$$, tức giảm $$20\log_{10}(1/3) \approx \mathbf{-9.54\text{ dB}}$$!).
 2. **Kiểm tra chéo bằng đáp ứng tần số $$H(e^{j\omega}) = \frac{1}{3}(1 + e^{-j\omega} + e^{-j2\omega})$$:**
-   - Tại $$\omega = 0$$: $$|H(e^{j0})| = \frac{1}{3}|1 + 1 + 1| = \mathbf{1}$$.
-   - Tại $$\omega = \pi$$: $$|H(e^{j\pi})| = \frac{1}{3}|1 - 1 + 1| = \mathbf{\frac{1}{3}}$$.
+   - Tại $$\omega = 0$$: $$\vert H(e^{j0})\vert  = \frac{1}{3}\vert 1 + 1 + 1\vert  = \mathbf{1}$$.
+   - Tại $$\omega = \pi$$: $$\vert H(e^{j\pi})\vert  = \frac{1}{3}\vert 1 - 1 + 1\vert  = \mathbf{\frac{1}{3}}$$.
    - Tại $$\omega = \frac{2\pi}{3}$$ (tức $$f = f_s / 3$$): $$1 + e^{-j2\pi/3} + e^{-j4\pi/3} = \mathbf{0}$$ — bộ lọc **triệt tiêu tuyệt đối 100%** đúng tần số $$f_s/3$$!
 
 ---
@@ -84,40 +84,40 @@ $$
 y[n]=(h*x)[n]=\sum_k h[k]x[n-k]
 $$
 
-Khi đáp ứng xung \(h\) cố định, phép lọc tương đương nhân DTFT của \(x\) với đáp ứng tần số \(H(e^{j\omega})\). Cách tiếp cận này phù hợp cho bộ chặn DC, cân bằng âm sắc (EQ) nhẹ hoặc lọc thông thấp chống aliasing. Tuy nhiên, riêng nó không đủ để xử lý nhiễu không dừng vì bài toán này đòi hỏi đặc tính lọc phải thích nghi theo thời gian.
+Khi đáp ứng xung $$h$$ cố định, phép lọc tương đương nhân DTFT của $$x$$ với đáp ứng tần số $$H(e^{j\omega})$$. Cách tiếp cận này phù hợp cho bộ chặn DC, cân bằng âm sắc (EQ) nhẹ hoặc lọc thông thấp chống aliasing. Tuy nhiên, riêng nó không đủ để xử lý nhiễu không dừng vì bài toán này đòi hỏi đặc tính lọc phải thích nghi theo thời gian.
 
-Từ khóa then chốt ở đây là "cố định": một đáp ứng xung \(h\) chỉ cho ra duy nhất một đáp ứng \(H(k)\) cho toàn bộ câu nói. Bộ lọc sai phân bậc một \(h=[1,-1]\) là bộ lọc thông cao đơn giản, trong đó \(|H|\) không phân biệt khung hiện tại là nguyên âm hay tiếng gõ phím. Vì vậy, nó đứng *trước* bộ khử nhiễu để loại bỏ thành phần DC và tiếng ù tần số cực thấp chứ không thay thế bộ khử nhiễu.
+Từ khóa then chốt ở đây là "cố định": một đáp ứng xung $$h$$ chỉ cho ra duy nhất một đáp ứng $$H(k)$$ cho toàn bộ câu nói. Bộ lọc sai phân bậc một $$h=[1,-1]$$ là bộ lọc thông cao đơn giản, trong đó $$\vert H\vert $$ không phân biệt khung hiện tại là nguyên âm hay tiếng gõ phím. Vì vậy, nó đứng *trước* bộ khử nhiễu để loại bỏ thành phần DC và tiếng ù tần số cực thấp chứ không thay thế bộ khử nhiễu.
 
 ### Xử lý nhân trong miền STFT
 
-Ở mỗi khung, ta áp dụng \(\hat{X}(\ell,k)=G(\ell,k)Y(\ell,k)\). Nếu \(G\) biến thiên chậm, phép toán này xấp xỉ một bộ lọc biến thiên chậm theo thời gian. Ngược lại, nếu \(G\) nhảy đột ngột giữa các hop và các bin kề nhau, hệ thống sẽ sinh nhiễu nhạc và gây áp lực lên điều kiện COLA.
+Ở mỗi khung, ta áp dụng $$\hat{X}(\ell,k)=G(\ell,k)Y(\ell,k)$$. Nếu $$G$$ biến thiên chậm, phép toán này xấp xỉ một bộ lọc biến thiên chậm theo thời gian. Ngược lại, nếu $$G$$ nhảy đột ngột giữa các hop và các bin kề nhau, hệ thống sẽ sinh nhiễu nhạc và gây áp lực lên điều kiện COLA.
 
-Các phương pháp **trừ phổ (spectral subtraction)** và **lọc Wiener** cổ điển (Chương 03) cung cấp công thức giải tích cho \(G\), còn mô hình mạng nơ-ron học cách dự đoán \(G\) (hoặc dự đoán bộ lọc sâu giàu biểu diễn hơn).
+Các phương pháp **trừ phổ (spectral subtraction)** và **lọc Wiener** cổ điển (Chương 03) cung cấp công thức giải tích cho $$G$$, còn mô hình mạng nơ-ron học cách dự đoán $$G$$ (hoặc dự đoán bộ lọc sâu giàu biểu diễn hơn).
 
-Trên hình minh họa, các cột xanh lá thể hiện phép trừ theo từng bin (mỗi bin nhận một hệ số riêng). Đường cong bên phải \(H=\xi/(1+\xi)\) đạt giá trị 0.5 (tương đương \(-6\,\mathrm{dB}\)) khi công suất tiếng nói và công suất nhiễu bằng nhau. Không biểu đồ nào trong hai hình là FFT của một bộ lọc FIR ngắn cố định.
+Trên hình minh họa, các cột xanh lá thể hiện phép trừ theo từng bin (mỗi bin nhận một hệ số riêng). Đường cong bên phải $$H=\xi/(1+\xi)$$ đạt giá trị 0.5 (tương đương $$-6\,\mathrm{dB}$$) khi công suất tiếng nói và công suất nhiễu bằng nhau. Không biểu đồ nào trong hai hình là FFT của một bộ lọc FIR ngắn cố định.
 
 ### Tích chập qua FFT
 
-Để thực hiện phép tích chập với một bộ lọc FIR dài \(h\) hiệu quả hơn, ta nhân phổ FFT với \(H\) rồi biến đổi iFFT — nhưng bắt buộc phải chia khối bằng **overlap-add (OLA)** hoặc **overlap-save (OLS)** để thu được tích chập *tuyến tính*. Nhân trực tiếp phổ STFT từng khung với một \(H\) cố định mà thiếu bước xử lý phù hợp không tự động tương đương với bộ lọc FIR đó ở miền thời gian do tác động rò phổ của hàm cửa sổ.
+Để thực hiện phép tích chập với một bộ lọc FIR dài $$h$$ hiệu quả hơn, ta nhân phổ FFT với $$H$$ rồi biến đổi iFFT — nhưng bắt buộc phải chia khối bằng **overlap-add (OLA)** hoặc **overlap-save (OLS)** để thu được tích chập *tuyến tính*. Nhân trực tiếp phổ STFT từng khung với một $$H$$ cố định mà thiếu bước xử lý phù hợp không tự động tương đương với bộ lọc FIR đó ở miền thời gian do tác động rò phổ của hàm cửa sổ.
 
-Xét ví dụ tích chập tuyến tính của một dãy tăng dần 8 điểm với \(h=[1,-1]\): kết quả tạo ra phần đuôi vượt quá 8 mẫu, trong khi tích chập vòng 8 điểm sẽ quấn phần đuôi này ngược về mẫu đầu tiên (lệch đúng 8 đơn vị trong Mini-lab). **OLA** giữ phần đuôi để cộng sang khối tiếp theo, còn **OLS** loại bỏ phần mép bị chồng chéo theo thời gian và chỉ giữ đoạn hợp lệ. Khi \(G(\ell,k)\) thay đổi theo từng hop, nó trở thành một bộ lọc biến thiên theo thời gian chứ không còn là bộ lọc FIR tĩnh.
+Xét ví dụ tích chập tuyến tính của một dãy tăng dần 8 điểm với $$h=[1,-1]$$: kết quả tạo ra phần đuôi vượt quá 8 mẫu, trong khi tích chập vòng 8 điểm sẽ quấn phần đuôi này ngược về mẫu đầu tiên (lệch đúng 8 đơn vị trong Mini-lab). **OLA** giữ phần đuôi để cộng sang khối tiếp theo, còn **OLS** loại bỏ phần mép bị chồng chéo theo thời gian và chỉ giữ đoạn hợp lệ. Khi $$G(\ell,k)$$ thay đổi theo từng hop, nó trở thành một bộ lọc biến thiên theo thời gian chứ không còn là bộ lọc FIR tĩnh.
 
 ### Lựa chọn miền xử lý
 
 | Nhu cầu | Phương pháp phù hợp |
 |---------|---------------------|
 | EQ nhẹ hoặc chặn DC cố định | Bộ lọc IIR/FIR ngắn ở miền thời gian |
-| Khử nhiễu không dừng | Miền STFT kèm \(G\) thích nghi hoặc mạng nơ-ron |
+| Khử nhiễu không dừng | Miền STFT kèm $$G$$ thích nghi hoặc mạng nơ-ron |
 | Cổng chặn xung click, CPU rất thấp | Bộ phát hiện xung ở miền thời gian |
 | Bộ lọc FIR dài (ví dụ mô phỏng vang) | Tích chập nhanh qua FFT bằng OLA/OLS |
 
 ### Liên hệ với DeepFilterNet
 
-Kỹ thuật deep filtering dự đoán các hệ số lọc tác động trực tiếp lên các hệ số STFT phức theo cả lân cận tần số lẫn ngữ cảnh thời gian — vẫn là "lọc miền tần số", nhưng tổng quát hơn nhiều so với độ lợi đường chéo \(G(\ell,k)\). Độ lợi đường chéo không thể phục hồi một họa âm đã bị nhiễu che lấp, còn bộ lọc ngắn trải theo thời gian–tần số có thể khai thác thông tin pha từ các bin lân cận. Khóa học này bám sát pipeline kiểu DeepFilterNet trên miền STFT 48 kHz với kích thước hop và cửa sổ khớp checkpoint (bài 02-02 và 02-04).
+Kỹ thuật deep filtering dự đoán các hệ số lọc tác động trực tiếp lên các hệ số STFT phức theo cả lân cận tần số lẫn ngữ cảnh thời gian — vẫn là "lọc miền tần số", nhưng tổng quát hơn nhiều so với độ lợi đường chéo $$G(\ell,k)$$. Độ lợi đường chéo không thể phục hồi một họa âm đã bị nhiễu che lấp, còn bộ lọc ngắn trải theo thời gian–tần số có thể khai thác thông tin pha từ các bin lân cận. Khóa học này bám sát pipeline kiểu DeepFilterNet trên miền STFT 48 kHz với kích thước hop và cửa sổ khớp checkpoint (bài 02-02 và 02-04).
 
 ## Ví dụ có số
 
-Bộ chặn DC dạng rút gọn \(y[n]=x[n]-x[n-1]\) là bộ lọc thông cao có chi phí rất thấp, thường đặt trước khối khử nhiễu (dù tất nhiên không thể loại bỏ nhiễu babble quán cà phê). Đáp ứng của nó bằng 0 tại DC và đạt đỉnh tại Nyquist, với trễ nhóm (group delay) nhỏ hơn một mẫu nên không làm tiêu hao ngân sách độ trễ hội thoại như các bộ lọc FIR pha tuyến tính hàng trăm hệ số.
+Bộ chặn DC dạng rút gọn $$y[n]=x[n]-x[n-1]$$ là bộ lọc thông cao có chi phí rất thấp, thường đặt trước khối khử nhiễu (dù tất nhiên không thể loại bỏ nhiễu babble quán cà phê). Đáp ứng của nó bằng 0 tại DC và đạt đỉnh tại Nyquist, với trễ nhóm (group delay) nhỏ hơn một mẫu nên không làm tiêu hao ngân sách độ trễ hội thoại như các bộ lọc FIR pha tuyến tính hàng trăm hệ số.
 
 Mô hình giản lược của độ lợi Wiener:
 
@@ -125,7 +125,7 @@ $$
 G(k)=\frac{P_x(k)}{P_x(k)+P_n(k)}
 $$
 
-Quy trình gồm ước lượng công suất từ biên độ STFT, nhân độ lợi rồi tính ISTFT. Phần khó nhất là ước lượng chính xác \(P_n\) trong môi trường nhiễu không dừng. Công thức trên tương ứng với đường cong bên phải trong hình (một hệ số cho mỗi bin ở mỗi khung); Chương 03 sẽ trình bày chi tiết chứng minh và bộ ước lượng decision-directed.
+Quy trình gồm ước lượng công suất từ biên độ STFT, nhân độ lợi rồi tính ISTFT. Phần khó nhất là ước lượng chính xác $$P_n$$ trong môi trường nhiễu không dừng. Công thức trên tương ứng với đường cong bên phải trong hình (một hệ số cho mỗi bin ở mỗi khung); Chương 03 sẽ trình bày chi tiết chứng minh và bộ ước lượng decision-directed.
 
 Nếu triệt tiêu ngẫu nhiên các bin ở từng hop mà không làm mượt, âm thanh sẽ sinh ra nhiễu nhạc kiểu "chim hót" (birdies), tương ứng ở miền thời gian với một đáp ứng xung biến đổi hỗn loạn. Tương tự, một bộ lọc FIR pha tuyến tính có trễ nhóm 30 ms cũng không phù hợp cho thoại trực tiếp: dù đáp ứng biên độ rất đẹp, độ trễ vẫn gây khó chịu trong hội thoại.
 
@@ -172,7 +172,7 @@ print("max |linear[:8] - circular|", np.max(np.abs(y_lin[:8] - y_circ)))
 2. Vì sao độ lợi theo từng bin không được làm mượt dễ gây tiếng lách tách hoặc nhiễu nhạc?
 3. Phân biệt OLA và OLS trong một câu.
 4. Một bộ lọc FIR pha tuyến tính có trễ nhóm 30 ms có phù hợp cho đường gọi thoại thời gian thực không?
-5. Viết biểu thức tổng quát cho thấy mặt nạ mạng nơ-ron vẫn đóng vai trò một phép lọc \(G(\ell,k)\).
+5. Viết biểu thức tổng quát cho thấy mặt nạ mạng nơ-ron vẫn đóng vai trò một phép lọc $$G(\ell,k)$$.
 
 ### Gợi ý đáp án
 
@@ -180,7 +180,7 @@ print("max |linear[:8] - circular|", np.max(np.abs(y_lin[:8] - y_circ)))
 2. Phép biến đổi nghịch ở mỗi hop tương ứng với một đáp ứng xung khác nhau, gây gián đoạn tại biên cộng chồng lấp OLA.
 3. OLA giữ lại phần đuôi tích chập để cộng sang khối tiếp theo, trong khi OLS bỏ đi đoạn mép bị chồng chéo vòng và chỉ giữ phần hợp lệ.
 4. Không phù hợp cho gọi thoại trực tiếp: riêng 30 ms đã chiếm phần lớn ngân sách độ trễ hội thoại trước cả khi tính đến bộ mã hóa và đường truyền mạng.
-5. \(\hat{X}(\ell,k)=G(\ell,k)Y(\ell,k)\), trong đó \(G\) được dự đoán theo từng bin (hoặc mở rộng thành bộ lọc sâu ngắn trên vùng lân cận quanh bin đó).
+5. $$\hat{X}(\ell,k)=G(\ell,k)Y(\ell,k)$$, trong đó $$G$$ được dự đoán theo từng bin (hoặc mở rộng thành bộ lọc sâu ngắn trên vùng lân cận quanh bin đó).
 
 ## Đọc thêm
 

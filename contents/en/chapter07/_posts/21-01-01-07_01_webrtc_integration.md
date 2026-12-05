@@ -29,7 +29,7 @@ Inserting custom ML audio processing into WebRTC requires respecting four strict
 
 1. **AEC Must Run *Before* Nonlinear Neural Denoising:** Acoustic Echo Cancellation models the room’s speaker-to-mic transfer function as a *linear* adaptive filter. Running a nonlinear neural denoiser ahead of AEC warps the echo waveform and causes loud howling or double-talk echo leakage!
 2. **Preventing Double Noise Suppression:** Always request `getUserMedia({ audio: { echoCancellation: true, autoGainControl: true, noiseSuppression: false } })` when activating your own neural denoiser so the browser’s native NS does not stack on top of yours.
-3. **Web Audio Graph vs. Track Processing (`MediaStreamTrackProcessor`):** Routing a mic track through `AudioContext` $$	o$$ `AudioWorkletNode` $$	o$$ `MediaStreamAudioDestinationNode` works universally across browsers; `MediaStreamTrackProcessor` / `Generator` (Breakout Box) offers a stream-based alternative where supported.
+3. **Web Audio Graph vs. Track Processing (`MediaStreamTrackProcessor`):** Routing a mic track through `AudioContext` $$\to$$ `AudioWorkletNode` $$\to$$ `MediaStreamAudioDestinationNode` works universally across browsers; `MediaStreamTrackProcessor` / `Generator` (Breakout Box) offers a stream-based alternative where supported.
 4. **End-to-End Mouth-to-Ear Latency Budget:** ITU-T G.114 recommends keeping one-way interactive voice latency under **150 ms**. Every extra 10 ms buffer you add in WebRTC directly eats into conversational turn-taking comfort.
 
 ---
@@ -172,15 +172,15 @@ Trace every millisecond from the speaker’s mouth to the listener’s ear on a 
 
 | Pipeline Stage | Typical Delay (ms) | Notes |
 | :--- | :--- | :--- |
-| OS Mic Capture + Browser AEC | $$15	ext{ ms}$$ | Linear AEC runs first! |
-| Custom NS Algorithmic Latency | $$30	ext{ ms}$$ | 20 ms STFT window + 10 ms lookahead |
-| AudioWorklet $$\leftrightarrow$$ Worker Ring Buffer | $$10	ext{ ms}$$ | 1-hop prefill absorbing bursty compute |
-| Opus Encoder Frame + Packetization | $$20	ext{ ms}$$ | Standard WebRTC 20 ms Opus packet |
-| Network One-Way Transit (RTT / 2) | $$40	ext{ ms}$$ | Regional fiber/4G link |
-| Receiver Jitter Buffer + Playback | $$30	ext{ ms}$$ | NetEQ adaptive playout buffer |
-| **Total Mouth-to-Ear Latency** | **$$145	ext{ ms}$$** | **Under 150 ms ITU-T G.114 target!** |
+| OS Mic Capture + Browser AEC | $$15\text{ ms}$$ | Linear AEC runs first! |
+| Custom NS Algorithmic Latency | $$30\text{ ms}$$ | 20 ms STFT window + 10 ms lookahead |
+| AudioWorklet $$\leftrightarrow$$ Worker Ring Buffer | $$10\text{ ms}$$ | 1-hop prefill absorbing bursty compute |
+| Opus Encoder Frame + Packetization | $$20\text{ ms}$$ | Standard WebRTC 20 ms Opus packet |
+| Network One-Way Transit (RTT / 2) | $$40\text{ ms}$$ | Regional fiber/4G link |
+| Receiver Jitter Buffer + Playback | $$30\text{ ms}$$ | NetEQ adaptive playout buffer |
+| **Total Mouth-to-Ear Latency** | **$$145\text{ ms}$$** | **Under 150 ms ITU-T G.114 target!** |
 
-Look how tight that margin is: just **5 ms of headroom**! If an engineer carelessly adds a 40 ms ring buffer or 3 extra frames of lookahead (30 ms), total latency jumps to $$175	ext{–}185	ext{ ms}$$—right where callers start accidentally talking over each other!
+Look how tight that margin is: just **5 ms of headroom**! If an engineer carelessly adds a 40 ms ring buffer or 3 extra frames of lookahead (30 ms), total latency jumps to $$175\text{–}185\text{ ms}$$—right where callers start accidentally talking over each other!
 
 ### Explanation: Four Rules for Clean WebRTC NS Integration
 

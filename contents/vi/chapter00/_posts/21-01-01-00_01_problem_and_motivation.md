@@ -81,7 +81,7 @@ Sau khoảng 60 phút, bạn cần nắm được các nội dung sau:
 
 ### Nhiễu như một ràng buộc sản phẩm
 
-Trong sản phẩm thoại, nhiễu không chỉ là thành phần \(n(t)\) trên giấy mà là **mức cam kết chất lượng (SLA) mà người dùng trực tiếp cảm nhận**:
+Trong sản phẩm thoại, nhiễu không chỉ là thành phần $$n(t)$$ trên giấy mà là **mức cam kết chất lượng (SLA) mà người dùng trực tiếp cảm nhận**:
 
 - **Văn phòng / hệ thống HVAC**: nhiễu gần dừng (quasi-stationary) ở tần số thấp; các bộ ước lượng cổ điển xử lý tương đối tốt, nhưng nếu bỏ qua sẽ gây cảm giác khó chịu kéo dài.
 - **Đường phố / quán cà phê**: các đợt nhiễu bùng nổ không dừng; bộ theo dõi nền nhiễu cổ điển thường đáp ứng chậm, nên mô hình mạng nơ-ron (neural) mới thực sự phát huy giá trị.
@@ -100,12 +100,12 @@ Các chỉ số đo lường cổ điển (như SI-SDR) và chỉ số cảm th�
 
 ### Thời gian thực và ngoại tuyến (xem chi tiết ở bài 00-03)
 
-Xử lý ngoại tuyến (offline) có thể sử dụng toàn bộ câu nói, ngữ cảnh hai chiều và các mô hình lớn. Ngược lại, xử lý thời gian thực bắt buộc phải **nhân quả (causal)**: tại thời điểm \(t\), hệ thống chỉ được sử dụng dữ liệu âm thanh tính đến \(t\) (cộng thêm một khoảng nhìn trước look-ahead nhỏ được thiết kế có chủ đích).
+Xử lý ngoại tuyến (offline) có thể sử dụng toàn bộ câu nói, ngữ cảnh hai chiều và các mô hình lớn. Ngược lại, xử lý thời gian thực bắt buộc phải **nhân quả (causal)**: tại thời điểm $$t$$, hệ thống chỉ được sử dụng dữ liệu âm thanh tính đến $$t$$ (cộng thêm một khoảng nhìn trước look-ahead nhỏ được thiết kế có chủ đích).
 
 Hai đại lượng chính chi phối các buổi đánh giá thiết kế là:
 
 - **Độ trễ thuật toán và bộ đệm (ms)**.
-- **Hệ số thời gian thực (Real-Time Factor, RTF)**: tỷ số giữa thời gian xử lý thực tế (wall-clock) và thời lượng đoạn âm thanh. Với luồng thời gian thực (streaming), cần đảm bảo RTF ở trường hợp xấu nhất \(\ll 1\) trên *đúng thiết bị đích*.
+- **Hệ số thời gian thực (Real-Time Factor, RTF)**: tỷ số giữa thời gian xử lý thực tế (wall-clock) và thời lượng đoạn âm thanh. Với luồng thời gian thực (streaming), cần đảm bảo RTF ở trường hợp xấu nhất $$\ll 1$$ trên *đúng thiết bị đích*.
 
 ### Mô hình hỗn hợp (phương trình nền tảng)
 
@@ -119,7 +119,7 @@ $$
 Y(\ell,k) = X(\ell,k) + N(\ell,k)
 $$
 
-Phần lớn các phương pháp khử nhiễu cổ điển lẫn mạng nơ-ron đều là chiến lược ước lượng \(X\) (hoặc ước lượng mặt nạ / hệ số bộ lọc) từ \(Y\) dưới ràng buộc thời gian thực. Hiện tượng vang phòng (reverb) là một bài toán *liên quan nhưng tách biệt*:
+Phần lớn các phương pháp khử nhiễu cổ điển lẫn mạng nơ-ron đều là chiến lược ước lượng $$X$$ (hoặc ước lượng mặt nạ / hệ số bộ lọc) từ $$Y$$ dưới ràng buộc thời gian thực. Hiện tượng vang phòng (reverb) là một bài toán *liên quan nhưng tách biệt*:
 
 $$
 y(t) = (x * h)(t) + n(t)
@@ -142,11 +142,11 @@ Khóa học này **dạy nguyên lý kỹ thuật**, không dừng lại ở vi�
 
 ## Ví dụ có số — phác thảo ngân sách độ trễ
 
-Giả sử một sản phẩm họp trực tuyến yêu cầu độ trễ đệm thuật toán \(\le 40\,\mathrm{ms}\) tính từ callback micro cho đến khi có dữ liệu PCM sạch đưa vào bộ mã hóa (encoder).
+Giả sử một sản phẩm họp trực tuyến yêu cầu độ trễ đệm thuật toán $$\le 40\,\mathrm{ms}$$ tính từ callback micro cho đến khi có dữ liệu PCM sạch đưa vào bộ mã hóa (encoder).
 
-Xét cấu hình \(f_s = 48\,\mathrm{kHz}\), cửa sổ \(L = 480\) mẫu (10 ms), bước nhảy hop \(R = 240\) mẫu (5 ms), và mô hình cần thêm một khung nhìn trước (look-ahead).
+Xét cấu hình $$f_s = 48\,\mathrm{kHz}$$, cửa sổ $$L = 480$$ mẫu (10 ms), bước nhảy hop $$R = 240$$ mẫu (5 ms), và mô hình cần thêm một khung nhìn trước (look-ahead).
 
-Tại tần số lấy mẫu 48 kHz, mỗi 1 ms tương ứng 48 mẫu, do đó ngân sách 40 ms tương đương \(40\times 48=1920\) mẫu. Riêng việc chờ gom đủ cửa sổ 480 mẫu đã chiếm 10 ms; cộng thêm một hop nhìn trước 5 ms, phần còn lại của phác thảo này chỉ còn 25 ms. Xét một tình huống khác: nếu thời gian suy luận (forward) mất 8 ms trên một hop dài 20 ms thì RTF bằng \(8/20=0.40\). Nếu cùng khối xử lý đó mất 22 ms thì RTF tăng lên \(1.1\), dẫn đến underrun, trừ khi ta kéo dài hop hoặc thu gọn mô hình. Phần Mini-lab dưới đây kiểm tra lại nhóm tham số đầu tiên.
+Tại tần số lấy mẫu 48 kHz, mỗi 1 ms tương ứng 48 mẫu, do đó ngân sách 40 ms tương đương $$40\times 48=1920$$ mẫu. Riêng việc chờ gom đủ cửa sổ 480 mẫu đã chiếm 10 ms; cộng thêm một hop nhìn trước 5 ms, phần còn lại của phác thảo này chỉ còn 25 ms. Xét một tình huống khác: nếu thời gian suy luận (forward) mất 8 ms trên một hop dài 20 ms thì RTF bằng $$8/20=0.40$$. Nếu cùng khối xử lý đó mất 22 ms thì RTF tăng lên $$1.1$$, dẫn đến underrun, trừ khi ta kéo dài hop hoặc thu gọn mô hình. Phần Mini-lab dưới đây kiểm tra lại nhóm tham số đầu tiên.
 
 ## Bẫy thường gặp
 
@@ -177,14 +177,14 @@ print(f"remaining_ms={budget_ms - window_ms - hop_ms:.1f} rtf={8/20:.2f}")
 
 1. Chọn một đoạn bối cảnh dài 10 giây (ví dụ quán cà phê), liệt kê ba sự kiện nhiễu và phân loại chúng theo nhóm dừng / không dừng / giống tiếng nói.
 2. Viết mỗi câu một mục tiêu tương ứng với độ rõ, chất lượng cảm thụ và đầu vào ASR cho phần mềm tổng đài chăm sóc khách hàng (softphone).
-3. Với \(f_s=16\,\mathrm{kHz}\) và bước nhảy hop \(R=160\), hãy tính độ dài hop (ms) và thời gian xử lý trung bình tối đa để đạt RTF \(=0.5\).
+3. Với $$f_s=16\,\mathrm{kHz}$$ và bước nhảy hop $$R=160$$, hãy tính độ dài hop (ms) và thời gian xử lý trung bình tối đa để đạt RTF $$=0.5$$.
 4. Đọc tệp README công khai của `mezonai/mezon-noise-suppression` (khi trực tuyến) và liệt kê ba tính năng *đã được tài liệu hóa*, không suy diễn thêm.
 
 ### Gợi ý đáp án
 
 1. Tiếng hệ thống HVAC biến đổi chậm (nhiễu dừng); tiếng đóng cửa thay đổi đột ngột (không dừng); người nói chuyện gần micro là nhiễu babble, có đặc trưng tương đồng với tiếng nói.
 2. Độ rõ hướng tới việc nhận diện đúng từng từ; chất lượng cảm thụ hướng tới trải nghiệm nghe dễ chịu; đầu vào ASR hướng tới giảm tỷ lệ lỗi từ — mục tiêu thứ ba đôi khi xung đột với hai mục tiêu đầu.
-3. Độ dài hop là \(160/16000=10\,\mathrm{ms}\). Với RTF \(=0.5\), thời gian xử lý trung bình tối đa cho mỗi hop là \(5\,\mathrm{ms}\).
+3. Độ dài hop là $$160/16000=10\,\mathrm{ms}$$. Với RTF $$=0.5$$, thời gian xử lý trung bình tối đa cho mỗi hop là $$5\,\mathrm{ms}$$.
 4. Chỉ trích dẫn các gạch đầu dòng có trong README (tên gói, runtime, tần số lấy mẫu), không suy đoán cấu trúc đồ thị mô hình chưa công bố.
 
 ## Đọc thêm

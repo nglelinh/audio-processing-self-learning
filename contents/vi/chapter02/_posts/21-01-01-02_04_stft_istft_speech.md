@@ -27,7 +27,7 @@ $$
 X(m, k) = \sum_{n=0}^{N-1} x[mH + n]\,w_a[n]\,e^{-j\frac{2\pi k n}{N}}.
 $$
 
-Ta thu được một ma trận số phức 2 chiều kích thước $$(T_{\text{frames}} \times (N/2 + 1))$$: độ lớn $$|X(m,k)|$$ cho biết năng lượng, còn $$\angle X(m,k)$$ chứa pha — đặc biệt quan trọng trong **Deep Filtering** (lọc phức đa khung trên cả phần thực và phần ảo).
+Ta thu được một ma trận số phức 2 chiều kích thước $$(T_{\text{frames}} \times (N/2 + 1))$$: độ lớn $$\vert X(m,k)\vert $$ cho biết năng lượng, còn $$\angle X(m,k)$$ chứa pha — đặc biệt quan trọng trong **Deep Filtering** (lọc phức đa khung trên cả phần thực và phần ảo).
 
 ### 2. Tổng hợp WOLA và Cặp cửa sổ Phân tích – Tổng hợp (Vorbis / sqrt-Hann)
 Khi khôi phục tín hiệu bằng **ISTFT**, mỗi khung phổ đã lọc $$\hat{X}(m, k)$$ được biến đổi IFFT về miền thời gian, nhân thêm **cửa sổ tổng hợp $$w_s[n]$$** rồi cộng chồng lấp (WOLA). Để tái tạo hoàn hảo khi không lọc ($$\hat{X} = X$$), ta cần điều kiện Princen–Bradley / WOLA: $$\sum_m w_a[n - mH]\,w_s[n - mH] = 1$$ — đạt được tự nhiên bằng cách chọn $$w_a[n] = w_s[n] = \sqrt{w_{\text{Hann}}[n]}$$ (hoặc cửa sổ Vorbis $$w[n] = \sin\bigl(\frac{\pi}{2}\sin^2\frac{\pi(n+0.5)}{N}\bigr)$$ mà DeepFilterNet sử dụng!).
@@ -61,14 +61,14 @@ Giả sử hệ thống dùng **cùng một cửa sổ** $$w_a[n] = w_s[n] = \sq
 1. Hình dung rõ cấu trúc lưới STFT (thời gian × tần số).
 2. Phân biệt mặt nạ biên độ, mặt nạ phức và ý tưởng của deep filtering.
 3. Nêu các điều kiện tái tạo hoàn hảo (perfect reconstruction) trong thực hành.
-4. Ánh xạ các tham số STFT (tần số lấy mẫu, \(N\), hop, hàm cửa sổ) sang độ trễ và độ phân giải.
+4. Ánh xạ các tham số STFT (tần số lấy mẫu, $$N$$, hop, hàm cửa sổ) sang độ trễ và độ phân giải.
 5. Liên hệ thiết kế STFT đã công bố của DeepFilterNet với các thông số triển khai kỹ thuật.
 
 ## Kế hoạch giảng 60 phút
 
 | Phút | Hoạt động |
 |-----:|-----------|
-| 0–12 | Định nghĩa STFT; mối liên hệ giữa phổ đồ (spectrogram) và \(|\mathrm{STFT}|\) |
+| 0–12 | Định nghĩa STFT; mối liên hệ giữa phổ đồ (spectrogram) và $$\vert \mathrm{STFT}\vert $$ |
 | 12–28 | ISTFT, cộng chồng lấp OLA và bài kiểm tra tái tạo |
 | 28–42 | Xử lý biên độ so với xử lý phổ phức; trực giác về deep filtering |
 | 42–52 | Thực hành trích xuất tham số từ bài báo DeepFilterNet |
@@ -86,9 +86,9 @@ $$
 X(\ell,k)=\sum_{n=0}^{L-1}x[n+\ell R]\,w[n]\,e^{-j2\pi kn/N}
 $$
 
-Trong công thức trên, \(w[n]\) là cửa sổ **phân tích** \(w_{\mathrm{ana}}\). Trên lưới thời gian–tần số, mỗi cột là một khung thời gian \(\ell\) và mỗi hàng là một bin tần số \(k\). Nhiệm vụ của tăng cường tiếng nói là ước lượng phổ sạch \(\hat{X}(\ell,k)\) từ phổ quan sát có nhiễu \(Y(\ell,k)\).
+Trong công thức trên, $$w[n]$$ là cửa sổ **phân tích** $$w_{\mathrm{ana}}$$. Trên lưới thời gian–tần số, mỗi cột là một khung thời gian $$\ell$$ và mỗi hàng là một bin tần số $$k$$. Nhiệm vụ của tăng cường tiếng nói là ước lượng phổ sạch $$\hat{X}(\ell,k)$$ từ phổ quan sát có nhiễu $$Y(\ell,k)$$.
 
-\(N\) là độ dài FFT: có thể chọn \(N > L\) khi đệm số 0, còn nếu \(N < L\) sẽ gây chồng chéo (aliasing) theo thời gian ngay trong khung. Khoảng cách giữa các bin bằng \(f_s/N\), nhưng độ phân giải tần số thực vẫn do hàm cửa sổ quyết định (xem bài 02-03). Với tín hiệu thực, chỉ có \(N/2+1\) bin không dư thừa và bin cuối cùng là tần số Nyquist.
+$$N$$ là độ dài FFT: có thể chọn $$N > L$$ khi đệm số 0, còn nếu $$N < L$$ sẽ gây chồng chéo (aliasing) theo thời gian ngay trong khung. Khoảng cách giữa các bin bằng $$f_s/N$$, nhưng độ phân giải tần số thực vẫn do hàm cửa sổ quyết định (xem bài 02-03). Với tín hiệu thực, chỉ có $$N/2+1$$ bin không dư thừa và bin cuối cùng là tần số Nyquist.
 
 ### Biến đổi ISTFT
 
@@ -104,47 +104,47 @@ $$
 \hat{x}[n]=\sum_\ell w_{\mathrm{syn}}[n-\ell R]\,y_\ell[n-\ell R].
 $$
 
-Nếu bước phân tích đã nhân \(w\) và chọn \(w_{\mathrm{syn}}=1\), điều kiện tái tạo phổ chưa sửa quy về \(\sum_\ell w[n-\ell R]=C\) rồi chia cho \(C\). Nếu có nhân thêm cửa sổ tổng hợp \(w_{\mathrm{syn}}\), điều kiện COLA là tổng tích đã nêu ở bài 02-02:
+Nếu bước phân tích đã nhân $$w$$ và chọn $$w_{\mathrm{syn}}=1$$, điều kiện tái tạo phổ chưa sửa quy về $$\sum_\ell w[n-\ell R]=C$$ rồi chia cho $$C$$. Nếu có nhân thêm cửa sổ tổng hợp $$w_{\mathrm{syn}}$$, điều kiện COLA là tổng tích đã nêu ở bài 02-02:
 
 $$
 \sum_\ell w[n-\ell R]\,w_{\mathrm{syn}}[n-\ell R]=C.
 $$
 
-Khi phổ không bị chỉnh sửa và COLA được thỏa mãn, hệ thống sẽ tái tạo chính xác \(x\) (sai khác tối đa độ trễ và hằng số khuếch đại). Lưu ý rằng STFT ngoại tuyến căn giữa bị lệch khoảng \(L/2\) mẫu so với STFT streaming nhân quả; cả hai đều có thể thỏa COLA nhưng độ lệch thời gian đó đủ làm sụt giảm mạnh điểm SI-SDR nếu không căn chỉnh khi đánh giá.
+Khi phổ không bị chỉnh sửa và COLA được thỏa mãn, hệ thống sẽ tái tạo chính xác $$x$$ (sai khác tối đa độ trễ và hằng số khuếch đại). Lưu ý rằng STFT ngoại tuyến căn giữa bị lệch khoảng $$L/2$$ mẫu so với STFT streaming nhân quả; cả hai đều có thể thỏa COLA nhưng độ lệch thời gian đó đủ làm sụt giảm mạnh điểm SI-SDR nếu không căn chỉnh khi đánh giá.
 
 ### Các dạng biểu diễn phổ
 
 | Biểu diễn | Thành phần lưu giữ | Ứng dụng điển hình |
 |-----------|--------------------|--------------------|
-| Phổ phức \(X\) | Phần thực/ảo hoặc biên độ/pha | Deep filtering, mặt nạ phức |
-| Biên độ \(|X\|\) | Giá trị không âm | Lọc Wiener cổ điển, mặt nạ biên độ |
+| Phổ phức $$X$$ | Phần thực/ảo hoặc biên độ/pha | Deep filtering, mặt nạ phức |
+| Biên độ $$\vert X\vert $$ | Giá trị không âm | Lọc Wiener cổ điển, mặt nạ biên độ |
 | Log-biên độ / dB | Nén dải động | Trích xuất đặc trưng, vẽ đồ thị |
 | Dãy lọc ERB / Mel | Năng lượng theo băng tần | Tiền xử lý cảm thụ (DeepFilterNet dùng đặc trưng thang ERB) |
 
 ### Mặt nạ biên độ và deep filtering
 
-- **Mặt nạ biên độ:** \(\hat{X}=M\odot|Y|e^{j\arg Y}\), tức giữ nguyên pha của tín hiệu nhiễu. Cách này nhẹ nhưng gây méo pha đáng kể khi SNR thấp.
+- **Mặt nạ biên độ:** $$\hat{X}=M\odot\vert Y\vert e^{j\arg Y}$$, tức giữ nguyên pha của tín hiệu nhiễu. Cách này nhẹ nhưng gây méo pha đáng kể khi SNR thấp.
 - **Mặt nạ phức và lọc sâu (deep filtering):** dự đoán các hệ số lọc để kết hợp nhiều bin lân cận theo cả thời gian và tần số. Trong các bài báo DeepFilterNet, **deep filtering** áp bộ lọc học được trực tiếp lên phổ phức, nhờ đó khôi phục cấu trúc tín hiệu tốt hơn so với hệ số khuếch đại độc lập trên từng bin.
 
 Chi tiết kiến trúc cụ thể sẽ được học qua các bài báo DeepFilterNet / 2 / 3 ở Chương 04. Ở bài này, điều cốt lõi cần nắm là: **mô hình đang chỉnh sửa một lưới STFT dưới ràng buộc nhân quả, sau đó biến đổi ISTFT để trả về dạng sóng.**
 
 ### Thực hành kiểm tra tái tạo hoàn hảo
 
-Bài kiểm thử đơn vị bắt buộc trước khi bật mô hình: cho tín hiệu đi qua chuỗi STFT → ISTFT không qua khử nhiễu và kiểm tra đầu ra phải xấp xỉ tín hiệu gốc. Nếu phép biến đổi khứ hồi này chưa đúng thì phải dừng lại sửa ngay. Phần Mini-lab dưới đây thực hiện kiểm thử này trên sóng sin: sai số ở `float64` nằm quanh \(10^{-15}\) tại vùng giữa, còn sai số mức \(10^{-2}\) báo hiệu lỗi hàm cửa sổ hoặc bước nhảy hop và sẽ nghe rõ dưới dạng rung biên độ theo nhịp hop.
+Bài kiểm thử đơn vị bắt buộc trước khi bật mô hình: cho tín hiệu đi qua chuỗi STFT → ISTFT không qua khử nhiễu và kiểm tra đầu ra phải xấp xỉ tín hiệu gốc. Nếu phép biến đổi khứ hồi này chưa đúng thì phải dừng lại sửa ngay. Phần Mini-lab dưới đây thực hiện kiểm thử này trên sóng sin: sai số ở `float64` nằm quanh $$10^{-15}$$ tại vùng giữa, còn sai số mức $$10^{-2}$$ báo hiệu lỗi hàm cửa sổ hoặc bước nhảy hop và sẽ nghe rõ dưới dạng rung biên độ theo nhịp hop.
 
 ### Ánh xạ tham số từ bài báo sang hệ thống
 
-Khi đọc tài liệu hoặc bài báo, hãy trích xuất đầy đủ: \(f_s\), dạng cửa sổ và độ dài \(L\) / kích thước FFT \(N\), bước nhảy hop \(R\), số khung nhìn trước nhân quả và giả định mono. Sau đó quy đổi sang mili giây và số hop/giây bằng các công thức của Chương 01–02 trước khi tích hợp `deepfilternet3-noise-filter` hay ONNX Runtime.
+Khi đọc tài liệu hoặc bài báo, hãy trích xuất đầy đủ: $$f_s$$, dạng cửa sổ và độ dài $$L$$ / kích thước FFT $$N$$, bước nhảy hop $$R$$, số khung nhìn trước nhân quả và giả định mono. Sau đó quy đổi sang mili giây và số hop/giây bằng các công thức của Chương 01–02 trước khi tích hợp `deepfilternet3-noise-filter` hay ONNX Runtime.
 
-**Lưới STFT đã công bố của DeepFilterNet.** Framework hỗ trợ tần số lấy mẫu lên đến 48 kHz; cấu hình toàn băng công bố sử dụng \(N_{\mathrm{FFT}}=960\) (20 ms ở 48 kHz) với chồng lấp 50%, tức \(R=480\) (10 ms) — xem Schröter và cộng sự ([arXiv:2110.05588](https://arxiv.org/abs/2110.05588)) cùng cấu hình tham chiếu tại [Rikorose/DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) (`sr=48000`, `fft_size=960`, `hop_size=480`). Hàm cửa sổ gắn liền với checkpoint đã huấn luyện nên hop và cửa sổ phải khớp tuyệt đối. Gói npm `deepfilternet3-noise-filter` 1.3.0 cũng tuân theo giao ước toàn băng 48 kHz này. Việc tự ý đổi sang hop 16 kHz, cửa sổ Blackman hay STFT ngoại tuyến căn giữa không hề "tăng chất lượng" mà sẽ cung cấp cho dãy lọc ERB một lưới khác hẳn lưới mà trọng số đã học.
+**Lưới STFT đã công bố của DeepFilterNet.** Framework hỗ trợ tần số lấy mẫu lên đến 48 kHz; cấu hình toàn băng công bố sử dụng $$N_{\mathrm{FFT}}=960$$ (20 ms ở 48 kHz) với chồng lấp 50%, tức $$R=480$$ (10 ms) — xem Schröter và cộng sự ([arXiv:2110.05588](https://arxiv.org/abs/2110.05588)) cùng cấu hình tham chiếu tại [Rikorose/DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) (`sr=48000`, `fft_size=960`, `hop_size=480`). Hàm cửa sổ gắn liền với checkpoint đã huấn luyện nên hop và cửa sổ phải khớp tuyệt đối. Gói npm `deepfilternet3-noise-filter` 1.3.0 cũng tuân theo giao ước toàn băng 48 kHz này. Việc tự ý đổi sang hop 16 kHz, cửa sổ Blackman hay STFT ngoại tuyến căn giữa không hề "tăng chất lượng" mà sẽ cung cấp cho dãy lọc ERB một lưới khác hẳn lưới mà trọng số đã học.
 
-Cấu hình công bố đó cũng ghi nhận độ trễ nhìn trước tích chập nhỏ (\(l_{\mathrm{DNN}}=2\) khung và \(l_{\mathrm{DF}}=1\) khung). Với hop 10 ms, các khung nhìn trước này cộng thêm vào độ trễ của cửa sổ 20 ms — hãy đối chiếu trực tiếp với cấu hình của checkpoint cụ thể.
+Cấu hình công bố đó cũng ghi nhận độ trễ nhìn trước tích chập nhỏ ($$l_{\mathrm{DNN}}=2$$ khung và $$l_{\mathrm{DF}}=1$$ khung). Với hop 10 ms, các khung nhìn trước này cộng thêm vào độ trễ của cửa sổ 20 ms — hãy đối chiếu trực tiếp với cấu hình của checkpoint cụ thể.
 
 ## Ví dụ có số
 
-Với 1 giây âm thanh ở 16 kHz, \(R=256\), \(N=512\) (FFT thực), lưới STFT có khoảng \(16000/256\approx 62\) khung (có thể lệch 1 tùy quy ước biên) và 257 bin không dư thừa. Tensor mặt nạ có thể có kích thước \([1,257,62]\) hoặc hoán đổi thứ tự trục tùy định nghĩa của mô hình.
+Với 1 giây âm thanh ở 16 kHz, $$R=256$$, $$N=512$$ (FFT thực), lưới STFT có khoảng $$16000/256\approx 62$$ khung (có thể lệch 1 tùy quy ước biên) và 257 bin không dư thừa. Tensor mặt nạ có thể có kích thước $$[1,257,62]$$ hoặc hoán đổi thứ tự trục tùy định nghĩa của mô hình.
 
-Với 2 giây âm thanh ở 48 kHz, \(R=480\), \(N=960\), lưới STFT có khoảng \(96000/480=200\) khung và \(960/2+1=481\) bin thực — đây là kích thước mà tích hợp DeepFilterNet 48 kHz cần cấp phát, không phải 257 bin.
+Với 2 giây âm thanh ở 48 kHz, $$R=480$$, $$N=960$$, lưới STFT có khoảng $$96000/480=200$$ khung và $$960/2+1=481$$ bin thực — đây là kích thước mà tích hợp DeepFilterNet 48 kHz cần cấp phát, không phải 257 bin.
 
 Ở các bin có SNR thấp, pha của hỗn hợp gần như trở thành pha ngẫu nhiên của nhiễu. Mặt nạ biên độ có thể hạ năng lượng nhiễu nhưng phần dư thường nghe bị méo "ướt"; phương pháp xử lý phổ phức cải thiện rõ rệt tình trạng này, dù vẫn có giới hạn trước nhiễu babble.
 
@@ -179,13 +179,13 @@ err = np.max(np.abs(y[mid] / acc[mid] - x[mid]))
 print("max abs error", err)
 ```
 
-**Kết quả kỳ vọng.** `max abs error` cỡ \(10^{-15}\) (ngưỡng sai số `float64`), trong đó mảng tổng COLA `acc` bằng hằng số 1 trên toàn vùng giữa đúng như chứng minh ở bài 02-02.
+**Kết quả kỳ vọng.** `max abs error` cỡ $$10^{-15}$$ (ngưỡng sai số `float64`), trong đó mảng tổng COLA `acc` bằng hằng số 1 trên toàn vùng giữa đúng như chứng minh ở bài 02-02.
 
-**Lỗi thường gặp.** Quên chia cho `acc` sẽ làm đầu ra mất nửa biên độ hoặc bị gợn với sai số cỡ \(10^{-1}\); dùng Hann đối xứng hoặc nhân `w` thêm lần nữa ở khung nghịch sẽ tạo sai số tuần hoàn theo hop nghe rất rõ; đánh giá sai số ngay trên `L` mẫu đầu tiên (nơi `acc` chưa ổn định) sẽ làm sai số trông lớn bất thường dù vùng ổn định đã chính xác. Nếu đoạn mã này cho sai số lớn đáng kể, nguyên nhân là backend FFT không khứ hồi đúng chứ không phải vì COLA là tùy chọn.
+**Lỗi thường gặp.** Quên chia cho `acc` sẽ làm đầu ra mất nửa biên độ hoặc bị gợn với sai số cỡ $$10^{-1}$$; dùng Hann đối xứng hoặc nhân `w` thêm lần nữa ở khung nghịch sẽ tạo sai số tuần hoàn theo hop nghe rất rõ; đánh giá sai số ngay trên `L` mẫu đầu tiên (nơi `acc` chưa ổn định) sẽ làm sai số trông lớn bất thường dù vùng ổn định đã chính xác. Nếu đoạn mã này cho sai số lớn đáng kể, nguyên nhân là backend FFT không khứ hồi đúng chứ không phải vì COLA là tùy chọn.
 
 ## Bài tập nhỏ
 
-1. Ước lượng kích thước lưới STFT cho đoạn âm thanh 2 giây ở 48 kHz với \(R=480\) và \(N=960\).
+1. Ước lượng kích thước lưới STFT cho đoạn âm thanh 2 giây ở 48 kHz với $$R=480$$ và $$N=960$$.
 2. Giải thích vì sao việc tái sử dụng pha nhiễu trở nên kém hiệu quả khi SNR xuống sâu.
 3. Liệt kê bốn tham số cần sao chép từ cấu hình DeepFilterNet vào danh mục kiểm tra tích hợp.
 4. Khi điều kiện COLA bị vi phạm, âm thanh đầu ra sau ISTFT có biểu hiện như thế nào?
@@ -195,8 +195,8 @@ print("max abs error", err)
 
 1. Khoảng 200 khung thời gian và 481 bin tần số thực.
 2. Ở SNR thấp, pha của tín hiệu hỗn hợp bị chi phối bởi pha ngẫu nhiên của nhiễu, nên ngay cả khi khôi phục hoàn hảo biên độ, tiếng nói vẫn bị điều biến méo.
-3. Tần số lấy mẫu \(f_s\), kích thước FFT, bước nhảy hop và dạng hàm cửa sổ (kèm số khung nhìn trước nếu có tài liệu hóa; cấu hình công khai cần đối chiếu là 48 kHz, 960 và 480).
-4. Xuất hiện rung biên độ (tremolo) ở tần số \(f_s/R\) (ví dụ 100 Hz với hop 10 ms).
+3. Tần số lấy mẫu $$f_s$$, kích thước FFT, bước nhảy hop và dạng hàm cửa sổ (kèm số khung nhìn trước nếu có tài liệu hóa; cấu hình công khai cần đối chiếu là 48 kHz, 960 và 480).
+4. Xuất hiện rung biên độ (tremolo) ở tần số $$f_s/R$$ (ví dụ 100 Hz với hop 10 ms).
 5. Thang ERB tập trung mật độ dải tần cao hơn ở vùng tai người (và các formant tiếng nói) nhạy cảm, thay vì chia đều tuyến tính theo Hz.
 
 ## Đọc thêm

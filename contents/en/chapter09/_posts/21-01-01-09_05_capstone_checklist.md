@@ -123,14 +123,14 @@ Use the token `passthrough` even if your line is “Rust: not attempted, so not 
 
 ### Worked Numerical Example: Pre-Flight Soak & Demo Readiness Audit
 
-Calculate the exact numbers behind a 5-minute pre-flight soak test at $$f_s = 48{,}000	ext{ Hz}$$, hop $$H = 480$$ (10 ms):
+Calculate the exact numbers behind a 5-minute pre-flight soak test at $$f_s = 48{,}000\text{ Hz}$$, hop $$H = 480$$ (10 ms):
 
 | Pre-Flight Check | Exact Test Quantity | Pass Criteria | Actual Demo-Ready Target |
 | :--- | :--- | :--- | :--- |
-| **Total Frames Processed** | $$300	ext{ s} 	imes 100 = \mathbf{30{,}000	ext{ frames}}$$ | 0 crashes, 0 NaNs | 30,000 / 30,000 clean |
-| **Underrun Tolerance** | $$	ext{underruns} / 30{,}000$$ | $$0.000\%$$ (0 clicks) | 0 underruns |
-| **Memory Leak Check (5 restarts)** | $$\mathrm{RAM}_{	ext{after }5} - \mathrm{RAM}_{	ext{after }1}$$ | $$\le +0.5	ext{ MB}$$ | $$0.0	ext{ MB}$$ drift |
-| **Blind A/B Demo Clips** | 5 diverse clips (fan, café, typing, clean, echo) | All normalized to $$-24	ext{ LUFS}$$ | Local `.wav` backup ready |
+| **Total Frames Processed** | $$300\text{ s} \times 100 = \mathbf{30{,}000\text{ frames}}$$ | 0 crashes, 0 NaNs | 30,000 / 30,000 clean |
+| **Underrun Tolerance** | $$\text{underruns} / 30{,}000$$ | $$0.000\%$$ (0 clicks) | 0 underruns |
+| **Memory Leak Check (5 restarts)** | $$\mathrm{RAM}_{\text{after }5} - \mathrm{RAM}_{\text{after }1}$$ | $$\le +0.5\text{ MB}$$ | $$0.0\text{ MB}$$ drift |
+| **Blind A/B Demo Clips** | 5 diverse clips (fan, café, typing, clean, echo) | All normalized to $$-24\text{ LUFS}$$ | Local `.wav` backup ready |
 
 ### Explanation: Four Rules for an Unforgettable Audio Engineering Demo
 

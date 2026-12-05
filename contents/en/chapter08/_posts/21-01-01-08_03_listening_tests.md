@@ -27,7 +27,7 @@ This lecture teaches how to run rigorous, lightweight **subjective listening tes
 
 Four experimental principles separate trustworthy listening tests from wishful thinking:
 
-1. **Double-Blind Randomization & Loudness Normalization:** Listeners must never see system labels, clip order must be randomized per trial, and all systems must be loudness-matched (e.g., $$-24	ext{ LUFS}$$)—because human ears reflexively rate a 1.5 dB louder clip as "better"!
+1. **Double-Blind Randomization & Loudness Normalization:** Listeners must never see system labels, clip order must be randomized per trial, and all systems must be loudness-matched (e.g., $$-24\text{ LUFS}$$)—because human ears reflexively rate a 1.5 dB louder clip as "better"!
 2. **Choosing the Right Protocol:**
    - **Blind A/B (or ABX):** Fastest for comparing 2 candidate models (e.g., current prod vs. new candidate).
    - **P.835 (SIG/BAK/OVRL):** Separates speech distortion from background suppression on 1–5 scales.
@@ -109,13 +109,13 @@ A minimal protocol body that satisfies the checker will state the task in both l
 
 ### Worked Numerical Example: How Many Votes Do You Need for a Confident Blind A/B Win?
 
-Suppose you run a blind A/B preference test comparing New Model B against Prod Model A (excluding ties), and **70%** of ratings prefer Model B ($$\hat{p} = 0.70$$). Compute the 95% Wald confidence interval $$\hat{p} \pm 1.96\sqrt{rac{\hat{p}(1-\hat{p})}{N}}$$ for two test sizes:
+Suppose you run a blind A/B preference test comparing New Model B against Prod Model A (excluding ties), and **70%** of ratings prefer Model B ($$\hat{p} = 0.70$$). Compute the 95% Wald confidence interval $$\hat{p} \pm 1.96\sqrt{\frac{\hat{p}(1-\hat{p})}{N}}$$ for two test sizes:
 
 | Test Size $$N$$ | Votes for B | Observed $$\hat{p}$$ | Standard Error $$\mathrm{SE}$$ | 95% Confidence Interval | Statistically Significant (excludes 0.50)? |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **$$N = 10$$** | 7 / 10 | $$0.70$$ | $$\sqrt{rac{0.21}{10}} = 0.145$$ | $$[0.416,\; 0.984]$$ | **NO** (contains 0.50—could be luck!) |
-| **$$N = 40$$** | 28 / 40 | $$0.70$$ | $$\sqrt{rac{0.21}{40}} = 0.0725$$ | $$[0.558,\; 0.842]$$ | **YES** (cleanly above 0.50!) |
-| **$$N = 100$$** | 70 / 100 | $$0.70$$ | $$\sqrt{rac{0.21}{100}} = 0.0458$$ | $$[0.610,\; 0.790]$$ | **YES** (tight estimate!) |
+| **$$N = 10$$** | 7 / 10 | $$0.70$$ | $$\sqrt{\frac{0.21}{10}} = 0.145$$ | $$[0.416,\; 0.984]$$ | **NO** (contains 0.50—could be luck!) |
+| **$$N = 40$$** | 28 / 40 | $$0.70$$ | $$\sqrt{\frac{0.21}{40}} = 0.0725$$ | $$[0.558,\; 0.842]$$ | **YES** (cleanly above 0.50!) |
+| **$$N = 100$$** | 70 / 100 | $$0.70$$ | $$\sqrt{\frac{0.21}{100}} = 0.0458$$ | $$[0.610,\; 0.790]$$ | **YES** (tight estimate!) |
 
 That simple calculation explains why "I asked 5 teammates to listen to 2 clips" is never enough—even a 70% win rate needs roughly **35–40 independent ratings** (e.g., 8 listeners × 5 diverse clips, or 10 listeners × 4 clips) to clear 95% confidence!
 

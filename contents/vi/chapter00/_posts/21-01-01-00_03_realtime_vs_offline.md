@@ -83,11 +83,11 @@ $$
 
 Hệ thống streaming luôn cần **biên độ an toàn**: một mô hình có RTF trung bình 0.9 vẫn sẽ gặp lỗi khi trình thu gom rác (GC) hoặc giảm xung do quá nhiệt đẩy thời gian xử lý của một khung lên RTF 2.0.
 
-**Ví dụ:** Với bước nhảy hop \(R=480\) mẫu ở tần số \(48\,\mathrm{kHz}\), mỗi hop tương ứng \(10\,\mathrm{ms}\). Để giữ ngân sách RTF \(\le 0.5\), thời gian xử lý \(T_{\mathrm{proc}}\) cho toàn bộ chuỗi STFT + mô hình + ISTFT (tính khấu hao theo hop) phải thỏa mãn \(\le 5\,\mathrm{ms}\).
+**Ví dụ:** Với bước nhảy hop $$R=480$$ mẫu ở tần số $$48\,\mathrm{kHz}$$, mỗi hop tương ứng $$10\,\mathrm{ms}$$. Để giữ ngân sách RTF $$\le 0.5$$, thời gian xử lý $$T_{\mathrm{proc}}$$ cho toàn bộ chuỗi STFT + mô hình + ISTFT (tính khấu hao theo hop) phải thỏa mãn $$\le 5\,\mathrm{ms}$$.
 
-**Giá trị trung bình đẹp vẫn có thể gây méo tiếng (glitch).** Giả sử trong 100 hop dài 10 ms, có 99 hop hoàn thành trong 3 ms nhưng 1 hop mất 15 ms. Thời gian xử lý trung bình là \((99\times 3+15)/100=3.12\,\mathrm{ms}\), tương ứng RTF trung bình \(0.312\). Tuy vậy, riêng hop bị chậm có RTF bằng \(1.5\) và sẽ trượt hạn callback. Do đó, đánh giá hiệu năng bắt buộc phải đo kèm các phân vị đuôi như p95 hoặc p99; nếu chỉ nhìn giá trị trung bình, hiện tượng underrun sẽ bị che khuất.
+**Giá trị trung bình đẹp vẫn có thể gây méo tiếng (glitch).** Giả sử trong 100 hop dài 10 ms, có 99 hop hoàn thành trong 3 ms nhưng 1 hop mất 15 ms. Thời gian xử lý trung bình là $$(99\times 3+15)/100=3.12\,\mathrm{ms}$$, tương ứng RTF trung bình $$0.312$$. Tuy vậy, riêng hop bị chậm có RTF bằng $$1.5$$ và sẽ trượt hạn callback. Do đó, đánh giá hiệu năng bắt buộc phải đo kèm các phân vị đuôi như p95 hoặc p99; nếu chỉ nhìn giá trị trung bình, hiện tượng underrun sẽ bị che khuất.
 
-**Quantum không đồng nhất với hop.** Một quantum 128 mẫu ở 48 kHz kéo dài \(128/48000\approx 2.67\,\mathrm{ms}\), trong khi hop 480 mẫu tương đương \(480/128=3.75\) quantum. Vì vậy, bộ xử lý phải gom các quantum lẻ vào bộ đệm vòng (ring buffer). DeepFilterNet3 (arXiv:2305.08227) được thiết kế cho chế độ thời gian thực trong họ mô hình này; một checkpoint ngoại tuyến có độ trễ nhìn trước vài trăm ms sẽ không tự động trở thành nhân quả chỉ nhờ được bọc bên trong `DeepFilterNoiseFilterProcessor`.
+**Quantum không đồng nhất với hop.** Một quantum 128 mẫu ở 48 kHz kéo dài $$128/48000\approx 2.67\,\mathrm{ms}$$, trong khi hop 480 mẫu tương đương $$480/128=3.75$$ quantum. Vì vậy, bộ xử lý phải gom các quantum lẻ vào bộ đệm vòng (ring buffer). DeepFilterNet3 (arXiv:2305.08227) được thiết kế cho chế độ thời gian thực trong họ mô hình này; một checkpoint ngoại tuyến có độ trễ nhìn trước vài trăm ms sẽ không tự động trở thành nhân quả chỉ nhờ được bọc bên trong `DeepFilterNoiseFilterProcessor`.
 
 ### Nhân quả và ngoại tuyến
 
@@ -99,7 +99,7 @@ $$
 T_{\mathrm{hop}}=\frac{R}{f_s},\qquad T_{\mathrm{win}}=\frac{L}{f_s}
 $$
 
-Giảm độ dài cửa sổ \(L\) giúp hạ độ trễ nhưng đánh đổi bằng độ phân giải tần số — nội dung này sẽ được phân tích kỹ ở Chương 02.
+Giảm độ dài cửa sổ $$L$$ giúp hạ độ trễ nhưng đánh đổi bằng độ phân giải tần số — nội dung này sẽ được phân tích kỹ ở Chương 02.
 
 ### Trạng thái streaming
 
@@ -111,7 +111,7 @@ Các lỗi điển hình bao gồm: hụt đệm/vỡ tiếng (underrun/glitch);
 
 ## Ví dụ — mô hình này có triển khai được không?
 
-Xét một mô hình ngoại tuyến có độ trễ nhìn trước 300 ms, đạt RTF 0.15 trên GPU nhưng RTF 1.2 trên CPU laptop ở 48 kHz mono. Nếu ngân sách cuộc gọi yêu cầu độ trễ nhìn trước \(\le 40\,\mathrm{ms}\), mô hình này **không đạt**. Với RTF 1.2 trên CPU đích, mô hình cũng **không đạt** trừ khi giảm tần số lấy mẫu, lượng tử hóa hoặc thu gọn kiến trúc.
+Xét một mô hình ngoại tuyến có độ trễ nhìn trước 300 ms, đạt RTF 0.15 trên GPU nhưng RTF 1.2 trên CPU laptop ở 48 kHz mono. Nếu ngân sách cuộc gọi yêu cầu độ trễ nhìn trước $$\le 40\,\mathrm{ms}$$, mô hình này **không đạt**. Với RTF 1.2 trên CPU đích, mô hình cũng **không đạt** trừ khi giảm tần số lấy mẫu, lượng tử hóa hoặc thu gọn kiến trúc.
 
 ## Bẫy thường gặp
 
@@ -143,14 +143,14 @@ print(f"quantum_ms={quantum_ms:.2f} quanta_per_hop={hop/128:.2f}")
 
 ## Bài tập nhỏ
 
-1. Với hop 256 mẫu ở tần số 16 kHz, hãy tính độ dài hop (ms) và thời gian xử lý tối đa \(T_{\mathrm{proc}}\) để đạt RTF 0.25.
+1. Với hop 256 mẫu ở tần số 16 kHz, hãy tính độ dài hop (ms) và thời gian xử lý tối đa $$T_{\mathrm{proc}}$$ để đạt RTF 0.25.
 2. Liệt kê ba bộ đệm trạng thái mà một hệ thống STFT-NS phải duy trì xuyên suốt giữa các hop.
 3. Vì sao một mô hình có RTF trung bình 0.4 vẫn có thể gây vỡ tiếng trên Chrome khi hệ thống chịu tải cao?
 4. Đề xuất danh mục kiểm tra go/no-go gồm 5 phép đo trước khi bật mặc định tính năng khử nhiễu.
 
 ### Gợi ý đáp án
 
-1. Độ dài hop là \(256/16000=16\,\mathrm{ms}\). Với RTF \(0.25\), thời gian xử lý tối đa cho phép là \(4\,\mathrm{ms}\).
+1. Độ dài hop là $$256/16000=16\,\mathrm{ms}$$. Với RTF $$0.25$$, thời gian xử lý tối đa cho phép là $$4\,\mathrm{ms}$$.
 2. Bộ đệm cộng chồng lấp OLA, bộ đệm cửa sổ phân tích và trạng thái ẩn hồi tiếp của mạng nơ-ron (hoặc bộ theo dõi nền nhiễu); ngoài ra cần theo dõi cấu hình tần số lấy mẫu và số kênh.
 3. Giá trị trung bình che lấp các khoảng dừng của GC, hiện tượng quá nhiệt hoặc những hop đơn lẻ vượt quá 16 ms — trong khi audio callback chịu ảnh hưởng trực tiếp bởi độ trễ đuôi (p99).
 4. Năm phép đo thiết thực: độ trễ nhìn trước nhân quả (ms), phân vị p95 của RTF trên CPU đích, số lần underrun trong cuộc gọi kéo dài 10 phút, quy tắc gộp kênh stereo và một phiên nghe kiểm tra ở đúng tần số lấy mẫu của sản phẩm.

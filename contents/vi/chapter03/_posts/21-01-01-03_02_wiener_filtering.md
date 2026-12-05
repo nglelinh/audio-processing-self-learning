@@ -15,7 +15,7 @@ Nếu trừ phổ xử lý theo hướng "trừ rồi kẹp sàn", thì **bộ l
 
 ![Gain Wiener theo SNR tiên nghiệm, cạnh các cột spectral subtraction mà nó làm mềm]({{ site.imgurl }}/generated/spectral-subtraction-wiener.png)
 
-*Hình. Độ lợi Wiener đạt \(1/2\) (\(-6\,\mathrm{dB}\)) khi công suất tiếng nói và nhiễu bằng nhau, biến thiên mượt mà thay vì tạo các hố phổ cứng như cột trừ phổ bên trái.*
+*Hình. Độ lợi Wiener đạt $$1/2$$ ($$-6\,\mathrm{dB}$$) khi công suất tiếng nói và nhiễu bằng nhau, biến thiên mượt mà thay vì tạo các hố phổ cứng như cột trừ phổ bên trái.*
 
 Đây là cầu nối tự nhiên giữa trừ phổ cổ điển và các mô hình tăng cường tiếng nói mạng nơ-ron dựa trên mặt nạ: họ DeepFilterNet có thể được nhìn nhận như phiên bản học sâu của độ lợi Wiener thời gian–tần số với đặc trưng giàu thông tin hơn và bộ lọc đa khung. Bài học này trình bày trực giác MMSE, phân biệt SNR tiên nghiệm và hậu nghiệm, cơ chế theo dõi decision-directed và ứng dụng lọc Wiener trong các hệ thống VoIP.
 
@@ -138,7 +138,7 @@ for each frame ell:
 
 ## Mini-lab
 
-**Mục tiêu.** Tính độ lợi Wiener tại ba mức SNR tiên nghiệm là \(-10\), \(0\) và \(+10\,\mathrm{dB}\).
+**Mục tiêu.** Tính độ lợi Wiener tại ba mức SNR tiên nghiệm là $$-10$$, $$0$$ và $$+10\,\mathrm{dB}$$.
 
 ```python
 import numpy as np
@@ -150,9 +150,9 @@ for snr_db in (-10, 0, 10):
           "G_dB", round(float(20 * np.log10(G)), 2))
 ```
 
-**Kết quả kỳ vọng.** Tại \(-10\,\mathrm{dB}\) → \(\xi=0.1\), \(G\approx 0.091\) (\(-20.83\,\mathrm{dB}\)); tại \(0\,\mathrm{dB}\) → \(\xi=1\), \(G=0.5\) (\(-6.02\,\mathrm{dB}\)); tại \(+10\,\mathrm{dB}\) → \(\xi=10\), \(G\approx 0.909\) (\(-0.83\,\mathrm{dB}\)). Hàng giữa tương ứng đúng với điểm đánh dấu trên hình minh họa.
+**Kết quả kỳ vọng.** Tại $$-10\,\mathrm{dB}$$ → $$\xi=0.1$$, $$G\approx 0.091$$ ($$-20.83\,\mathrm{dB}$$); tại $$0\,\mathrm{dB}$$ → $$\xi=1$$, $$G=0.5$$ ($$-6.02\,\mathrm{dB}$$); tại $$+10\,\mathrm{dB}$$ → $$\xi=10$$, $$G\approx 0.909$$ ($$-0.83\,\mathrm{dB}$$). Hàng giữa tương ứng đúng với điểm đánh dấu trên hình minh họa.
 
-**Lỗi thường gặp.** Đưa trực tiếp giá trị dB vào công thức \(\xi/(\xi+1)\) (quên đổi sang tuyến tính qua \(10^{\mathrm{SNR}/10}\)) khiến độ lợi ở \(-10\,\mathrm{dB}\) lớn hơn ở \(+10\,\mathrm{dB}\), làm đảo ngược hoàn toàn đường cong; dùng nhầm \(20\log_{10}\) để đổi công suất SNR sang \(\xi\), hoặc tính \(10\log_{10} G\) thay vì \(20\log_{10} G\), sẽ làm cột dB lệch hệ số 2; lưu ý rằng \(\gamma/(\gamma+1)\) là công thức thế khác và bài thực hành này không ước lượng \(\gamma\).
+**Lỗi thường gặp.** Đưa trực tiếp giá trị dB vào công thức $$\xi/(\xi+1)$$ (quên đổi sang tuyến tính qua $$10^{\mathrm{SNR}/10}$$) khiến độ lợi ở $$-10\,\mathrm{dB}$$ lớn hơn ở $$+10\,\mathrm{dB}$$, làm đảo ngược hoàn toàn đường cong; dùng nhầm $$20\log_{10}$$ để đổi công suất SNR sang $$\xi$$, hoặc tính $$10\log_{10} G$$ thay vì $$20\log_{10} G$$, sẽ làm cột dB lệch hệ số 2; lưu ý rằng $$\gamma/(\gamma+1)$$ là công thức thế khác và bài thực hành này không ước lượng $$\gamma$$.
 
 ## Bài tập
 
@@ -163,9 +163,9 @@ for snr_db in (-10, 0, 10):
 
 ### Gợi ý đáp án
 
-1. Biến đổi trực tiếp cho thấy \(1-G=1/(\xi+1)\), đại diện cho tỷ lệ thành phần trong \(Y\) được quy về nhiễu.
-2. \(G=1/2\) (tương ứng \(-6.02\,\mathrm{dB}\)) đạt được tại \(\xi=1\); ba giá trị độ lợi tương ứng là \(0.091\), \(0.5\) và \(0.909\).
-3. Hãy vẽ trực tiếp \(G\) thay vì \(|Y|\): khi \(\eta\) nhỏ sẽ thấy bản đồ \(G\) lốm đốm, trong khi trừ phổ tạo các vùng khuyết cứng.
+1. Biến đổi trực tiếp cho thấy $$1-G=1/(\xi+1)$$, đại diện cho tỷ lệ thành phần trong $$Y$$ được quy về nhiễu.
+2. $$G=1/2$$ (tương ứng $$-6.02\,\mathrm{dB}$$) đạt được tại $$\xi=1$$; ba giá trị độ lợi tương ứng là $$0.091$$, $$0.5$$ và $$0.909$$.
+3. Hãy vẽ trực tiếp $$G$$ thay vì $$\vert Y\vert $$: khi $$\eta$$ nhỏ sẽ thấy bản đồ $$G$$ lốm đốm, trong khi trừ phổ tạo các vùng khuyết cứng.
 4. Mạng nơ-ron vẫn hướng tới ước lượng tỷ số công suất, nhưng nó vượt trội vì khai thác được ngữ cảnh thời gian–tần số rộng hơn nhiều so với một phép đệ quy decision-directed đơn giản, chứ không phải vì phát minh ra một công thức độ lợi hoàn toàn khác.
 
 ## Đọc thêm

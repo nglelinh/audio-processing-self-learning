@@ -19,7 +19,7 @@ A DeepFilterNet hop is 480 samples. An AudioWorklet quantum is often 128. Those 
 
 How do two threads—a hyper-punctual 128-sample `AudioWorklet` callback and a bursty 480-sample ML inference Worker—hand audio samples back and forth thousands of times per second **without ever locking a mutex**? The answer is one of the oldest, cleanest data structures in systems programming: the **lock-free Single-Producer Single-Consumer (SPSC) ring buffer**.
 
-This lecture traces the exact pointer arithmetic of a power-of-two ring buffer, explains why **underruns** (empty output buffer $$	o$$ audible clicks) and **overruns** (full input buffer $$	o$$ dropped audio) happen, and derives the exact minimum prefill latency needed to keep real-time streaming rock-solid.
+This lecture traces the exact pointer arithmetic of a power-of-two ring buffer, explains why **underruns** (empty output buffer $$\to$$ audible clicks) and **overruns** (full input buffer $$\to$$ dropped audio) happen, and derives the exact minimum prefill latency needed to keep real-time streaming rock-solid.
 
 ---
 
@@ -164,9 +164,9 @@ PY
 ### Worked Numerical Example: Tracing a Capacity-8 Power-of-Two Ring Buffer by Hand
 
 Let $$C = 8$$ (mask `C - 1 = 7`), starting with monotonic counters `w = 0, r = 0`. Remember:
-- Samples available to read: $$	ext{avail} = w - r$$.
-- Free slots to write: $$	ext{free} = C - (w - r)$$.
-- Physical array slot: $$	ext{slot} = 	ext{idx} \ \&\ 7$$.
+- Samples available to read: $$\text{avail} = w - r$$.
+- Free slots to write: $$\text{free} = C - (w - r)$$.
+- Physical array slot: $$\text{slot} = \text{idx} \ \&\ 7$$.
 
 | Step | Operation | `w` | `r` | Physical Slots Written/Read | `avail = w - r` | `free = 8 - avail` |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -186,7 +186,7 @@ Now scale up to our **48 kHz AudioWorklet + 480-sample Worker**:
 1. **Always check `avail` / `free` *before* touching memory:** Never partially overwrite or read uninitialized slots; either push/pop the whole chunk or record an explicit overrun/underrun counter for telemetry.
 2. **Use `Atomics.store` AFTER writing samples, and `Atomics.load` BEFORE reading samples:** This acquire–release pair guarantees the consumer never reads half-written float samples due to CPU instruction reordering.
 3. **Never let underrun glitches stay silent in metrics:** Increment an atomic `underrun_count` and fade to/from zero over a few milliseconds during recovery to turn harsh clicks into soft dips.
-4. **Right-size your prefill:** Too little prefill causes constant clicks; too much prefill (e.g., 200 ms) ruins live conversation. Start at $$1	ext{ hop} + 1	ext{ quantum}$$ and tune from real p99 telemetry.
+4. **Right-size your prefill:** Too little prefill causes constant clicks; too much prefill (e.g., 200 ms) ruins live conversation. Start at $$1\text{ hop} + 1\text{ quantum}$$ and tune from real p99 telemetry.
 
 **Quick check.** In our capacity-8 ring buffer above, if `w = 14` and `r = 6`, how many samples are available (`avail`), how many slots are free (`free`), and which physical index (`idx & 7`) will the *next* pop read from?
 

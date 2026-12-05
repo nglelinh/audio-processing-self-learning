@@ -137,15 +137,15 @@ double-prefix risk
 
 ### Worked Numerical Example: Calculating Cold-Start Download Time on a 10 Mbps Mobile Link
 
-Suppose a 1.2M-parameter streaming denoiser is packaged three ways and downloaded over a realistic **10 Mbps** ($$1.25	ext{ MB/s}$$) mobile connection:
+Suppose a 1.2M-parameter streaming denoiser is packaged three ways and downloaded over a realistic **10 Mbps** ($$1.25\text{ MB/s}$$) mobile connection:
 
 | Artifact Variant | Raw Size | Brotli Wire Size | Download Time @ 10 Mbps | Fits Call-Join Budget (< 1 s)? |
 | :--- | :--- | :--- | :--- | :--- |
-| **FP32 ONNX (uncompressed)** | $$4.80	ext{ MB}$$ | $$4.35	ext{ MB}$$ | $$3.48	ext{ s}$$ | **No** (delays call join!) |
-| **FP16 ONNX + Brotli** | $$2.40	ext{ MB}$$ | $$2.05	ext{ MB}$$ | $$1.64	ext{ s}$$ | Marginal |
-| **INT8 ONNX + Brotli** | $$1.20	ext{ MB}$$ | $$0.85	ext{ MB}$$ | **$$0.68	ext{ s}$$** | **Yes!** |
+| **FP32 ONNX (uncompressed)** | $$4.80\text{ MB}$$ | $$4.35\text{ MB}$$ | $$3.48\text{ s}$$ | **No** (delays call join!) |
+| **FP16 ONNX + Brotli** | $$2.40\text{ MB}$$ | $$2.05\text{ MB}$$ | $$1.64\text{ s}$$ | Marginal |
+| **INT8 ONNX + Brotli** | $$1.20\text{ MB}$$ | $$0.85\text{ MB}$$ | **$$0.68\text{ s}$$** | **Yes!** |
 
-Add a `0.45 MB` Brotli-compressed WASM SIMD runtime, and the entire INT8 package downloads in $$(0.85 + 0.45) / 1.25 = \mathbf{1.04	ext{ s}}$$ on first visit—and **0 ms network wait** on every subsequent call once cached!
+Add a `0.45 MB` Brotli-compressed WASM SIMD runtime, and the entire INT8 package downloads in $$(0.85 + 0.45) / 1.25 = \mathbf{1.04\text{ s}}$$ on first visit—and **0 ms network wait** on every subsequent call once cached!
 
 ### Explanation: Four Rules for Bulletproof Model Packaging
 

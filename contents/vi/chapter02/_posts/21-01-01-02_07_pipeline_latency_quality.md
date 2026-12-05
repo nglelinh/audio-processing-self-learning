@@ -80,7 +80,7 @@ $$
 D_{\mathrm{alg}}\approx T_L=\frac{L}{f_s},
 $$
 
-cộng thêm số khung nhìn trước (look-ahead), trễ của bộ lấy mẫu lại và bộ đệm đóng gói. Ở 48 kHz, cửa sổ \(L=960\) luôn đóng góp khoảng **20 ms** bất kể phép FFT chạy mất 0.2 ms hay 2 ms trên CPU — tín hiệu bị trễ đơn giản vì hệ thống phải chờ thu đủ số mẫu lấp đầy cửa sổ.
+cộng thêm số khung nhìn trước (look-ahead), trễ của bộ lấy mẫu lại và bộ đệm đóng gói. Ở 48 kHz, cửa sổ $$L=960$$ luôn đóng góp khoảng **20 ms** bất kể phép FFT chạy mất 0.2 ms hay 2 ms trên CPU — tín hiệu bị trễ đơn giản vì hệ thống phải chờ thu đủ số mẫu lấp đầy cửa sổ.
 
 Ngược lại, RTF là thuộc tính hiệu năng của bản cài đặt:
 
@@ -88,9 +88,9 @@ $$
 \mathrm{RTF}=\frac{T_{\mathrm{wall}}(D)}{D}.
 $$
 
-Trong đó \(D\) là thời lượng âm thanh vừa xử lý (một hop hoặc một quantum). Điều kiện \(\mathrm{RTF}<1\) chỉ đảm bảo khối hiện tại xử lý xong trước khi khối tiếp theo đến hạn, chứ không phản ánh lượng look-ahead đã đưa vào thuật toán. Cảnh báo thứ hai từ hình minh họa: ngay cả khi RTF trung bình bằng 0.4, âm thanh vẫn bị lách tách nếu phân vị p99 vượt quá thời lượng hop — do đó luôn phải ghi nhận p95 và p99.
+Trong đó $$D$$ là thời lượng âm thanh vừa xử lý (một hop hoặc một quantum). Điều kiện $$\mathrm{RTF}<1$$ chỉ đảm bảo khối hiện tại xử lý xong trước khi khối tiếp theo đến hạn, chứ không phản ánh lượng look-ahead đã đưa vào thuật toán. Cảnh báo thứ hai từ hình minh họa: ngay cả khi RTF trung bình bằng 0.4, âm thanh vẫn bị lách tách nếu phân vị p99 vượt quá thời lượng hop — do đó luôn phải ghi nhận p95 và p99.
 
-Một quantum 128 mẫu ở 48 kHz kéo dài \(128/48000\approx 2.67\,\mathrm{ms}\). Đây là nhịp lưới của AudioWorklet trong hình, không phải bước nhảy hop của mô hình. Một hop 10 ms trải qua gần bốn quantum; thanh `process()` màu đỏ minh họa quantum nơi phép FFT và mạng nơ-ron bị vượt hạn (overrun). Lưu ý rằng thời gian khởi động lạnh (biên dịch WASM/ONNX) diễn ra trên luồng chính, không tính vào RTF ở trạng thái ổn định.
+Một quantum 128 mẫu ở 48 kHz kéo dài $$128/48000\approx 2.67\,\mathrm{ms}$$. Đây là nhịp lưới của AudioWorklet trong hình, không phải bước nhảy hop của mô hình. Một hop 10 ms trải qua gần bốn quantum; thanh `process()` màu đỏ minh họa quantum nơi phép FFT và mạng nơ-ron bị vượt hạn (overrun). Lưu ý rằng thời gian khởi động lạnh (biên dịch WASM/ONNX) diễn ra trên luồng chính, không tính vào RTF ở trạng thái ổn định.
 
 ### Các công đoạn điển hình trong pipeline
 
@@ -110,13 +110,13 @@ Với từng công đoạn, hãy đo tách biệt phần độ trễ trên dạn
 
 | Khi tăng tham số | Độ trễ | Tải CPU | Xu hướng chất lượng |
 |------------------|--------|---------|---------------------|
-| Độ dài cửa sổ \(L\) | Tăng | Tăng (FFT lớn hơn) | Độ phân giải tần số tốt hơn nhưng nhòe hơn theo thời gian |
-| Bước nhảy hop \(R\) | Bản thân hop không quyết định toàn bộ \(D_{\mathrm{alg}}\); giảm \(R\) làm tăng hop/s | Tăng khi giảm \(R\) | Mặt nạ thường mượt hơn khi giảm \(R\) |
+| Độ dài cửa sổ $$L$$ | Tăng | Tăng (FFT lớn hơn) | Độ phân giải tần số tốt hơn nhưng nhòe hơn theo thời gian |
+| Bước nhảy hop $$R$$ | Bản thân hop không quyết định toàn bộ $$D_{\mathrm{alg}}$$; giảm $$R$$ làm tăng hop/s | Tăng khi giảm $$R$$ | Mặt nạ thường mượt hơn khi giảm $$R$$ |
 | Kích thước mô hình | Gần như không đổi nếu giữ nguyên look-ahead | Tăng | Thường cải thiện cho tới khi RTF vượt ngưỡng |
 | Số khung look-ahead | Tăng | Tăng | Chất lượng thường cải thiện |
 | Tần số lấy mẫu | Tăng (nếu giữ số mẫu) | Tăng | Mở rộng băng thông nếu mô hình được huấn luyện cho tần số đó |
 
-**Nguyên tắc bắt buộc phải đo đạc.** Giảm \(R\) từ 480 xuống 240 ở 48 kHz làm tăng gấp đôi số hop mỗi giây (từ 100 lên 200) và gần gấp đôi chi phí CPU của STFT, trong khi \(D_{\mathrm{alg}}\) vẫn xấp xỉ \(L/f_s\) nếu không rút ngắn cửa sổ. Ngược lại, rút ngắn cửa sổ lại làm rộng búp chính theo tần số (bài 02-03) — đó là sự đánh đổi chất lượng chứ không phải khoản tối ưu RTF miễn phí.
+**Nguyên tắc bắt buộc phải đo đạc.** Giảm $$R$$ từ 480 xuống 240 ở 48 kHz làm tăng gấp đôi số hop mỗi giây (từ 100 lên 200) và gần gấp đôi chi phí CPU của STFT, trong khi $$D_{\mathrm{alg}}$$ vẫn xấp xỉ $$L/f_s$$ nếu không rút ngắn cửa sổ. Ngược lại, rút ngắn cửa sổ lại làm rộng búp chính theo tần số (bài 02-03) — đó là sự đánh đổi chất lượng chứ không phải khoản tối ưu RTF miễn phí.
 
 ### Các con số mốc cần ghi nhớ
 
@@ -126,7 +126,7 @@ Với từng công đoạn, hãy đo tách biệt phần độ trễ trên dạn
 - Hop 480 mẫu = 10 ms → 100 bước xử lý mỗi giây
 - Cửa sổ 960 mẫu = thang đệm 20 ms
 
-Ở 16 kHz, cùng *thời lượng mili giây* sẽ chứa ít mẫu hơn (FFT nhẹ hơn) nhưng băng thông hẹp hơn; ngược lại, cùng *số lượng mẫu* lại cho thời lượng khác hẳn (\(L=512\) ở 16 kHz là 32 ms chứ không phải 20 ms). Thời gian xử lý thực tế 3 ms trên hop 10 ms tương ứng \(\mathrm{RTF}=0.3\) (an toàn); thời gian 12 ms trên cùng hop đó cho \(\mathrm{RTF}=1.2\) (vượt hạn), dù 12 ms vẫn nhỏ hơn độ dài cửa sổ 20 ms. Phần Mini-lab tách riêng hai đại lượng này thành hai biến độc lập để tránh nhầm lẫn.
+Ở 16 kHz, cùng *thời lượng mili giây* sẽ chứa ít mẫu hơn (FFT nhẹ hơn) nhưng băng thông hẹp hơn; ngược lại, cùng *số lượng mẫu* lại cho thời lượng khác hẳn ($$L=512$$ ở 16 kHz là 32 ms chứ không phải 20 ms). Thời gian xử lý thực tế 3 ms trên hop 10 ms tương ứng $$\mathrm{RTF}=0.3$$ (an toàn); thời gian 12 ms trên cùng hop đó cho $$\mathrm{RTF}=1.2$$ (vượt hạn), dù 12 ms vẫn nhỏ hơn độ dài cửa sổ 20 ms. Phần Mini-lab tách riêng hai đại lượng này thành hai biến độc lập để tránh nhầm lẫn.
 
 ### Các chế độ hỏng thường gặp
 
@@ -152,8 +152,8 @@ Cấu hình toàn băng công bố của DeepFilterNet dùng tần số 48 kHz, 
 
 ## Ví dụ có số
 
-- **Cấu hình A:** 16 kHz, \(L=20\,\mathrm{ms}\), \(R=10\,\mathrm{ms}\), mô hình nhỏ, RTF 0.2, điểm MOS ổn định.
-- **Cấu hình B:** 48 kHz, \(L=40\,\mathrm{ms}\), \(R=5\,\mathrm{ms}\), mô hình lớn, RTF 0.9, điểm MOS ngoại tuyến cao hơn nhưng bị giật trên điện thoại → **không triển khai B**.
+- **Cấu hình A:** 16 kHz, $$L=20\,\mathrm{ms}$$, $$R=10\,\mathrm{ms}$$, mô hình nhỏ, RTF 0.2, điểm MOS ổn định.
+- **Cấu hình B:** 48 kHz, $$L=40\,\mathrm{ms}$$, $$R=5\,\mathrm{ms}$$, mô hình lớn, RTF 0.9, điểm MOS ngoại tuyến cao hơn nhưng bị giật trên điện thoại → **không triển khai B**.
 
 Ở cấu hình B, riêng độ dài cửa sổ đã chiếm 40 ms và RTF trung bình 0.9 không còn đủ biên độ an toàn cho các quantum bị tăng tải đột biến.
 
@@ -162,7 +162,7 @@ Tương tự, với ngân sách thuật toán 40 ms đã dùng hết 20 ms cho c
 ## Bẫy thường gặp
 
 1. Chỉ tối ưu RTF trung bình mà bỏ qua các phân vị đuôi.
-2. Thay đổi \(L\) hoặc \(R\) nhưng không chạy lại toàn bộ quy trình đánh giá.
+2. Thay đổi $$L$$ hoặc $$R$$ nhưng không chạy lại toàn bộ quy trình đánh giá.
 3. So sánh chất lượng giữa các mô hình có độ trễ khác nhau một cách thiếu công bằng.
 4. Quên tính chi phí lấy mẫu lại (resample) vào tổng RTF.
 5. Dùng số đo hiệu năng của bản biên dịch debug làm căn cứ triển khai thực tế.
@@ -188,7 +188,7 @@ print("RTF if process() takes 12 ms", rtf(12.0, hop_ms))
 
 **Kết quả kỳ vọng.** Độ trễ khung là `20.0` ms, hop `10.0` ms và quantum khoảng `2.67` ms; RTF in ra lần lượt là `0.3` và `1.2`. Trường hợp sau vượt hạn hop dù 12 ms vẫn nhỏ hơn độ dài cửa sổ 20 ms.
 
-**Lỗi thường gặp.** Chia thời gian xử lý thực tế cho độ dài cửa sổ thay vì cho hop sẽ cho ra RTF \(12/20 = 0.6\) và che giấu hoàn toàn lỗi overrun; diễn giải RTF 0.3 thành "độ trễ 3 ms" là đánh đồng hai đồng hồ độc lập, khiến bảng kiểm tra báo đạt trong khi người dùng vẫn nghe thấy độ trễ hoặc tiếng nổ. Tình huống p99 đạt 12 ms trong khi trung bình chỉ 3 ms chính là cảnh báo cốt lõi của hình minh họa: luôn phải ghi log cả hai.
+**Lỗi thường gặp.** Chia thời gian xử lý thực tế cho độ dài cửa sổ thay vì cho hop sẽ cho ra RTF $$12/20 = 0.6$$ và che giấu hoàn toàn lỗi overrun; diễn giải RTF 0.3 thành "độ trễ 3 ms" là đánh đồng hai đồng hồ độc lập, khiến bảng kiểm tra báo đạt trong khi người dùng vẫn nghe thấy độ trễ hoặc tiếng nổ. Tình huống p99 đạt 12 ms trong khi trung bình chỉ 3 ms chính là cảnh báo cốt lõi của hình minh họa: luôn phải ghi log cả hai.
 
 ## Bài tập nhỏ
 
@@ -201,7 +201,7 @@ print("RTF if process() takes 12 ms", rtf(12.0, hop_ms))
 ### Gợi ý đáp án
 
 1. Ghi mốc thời gian tại các điểm: thu mẫu, sau lấy mẫu lại, đầu vào STFT, đầu ra STFT và khi giao cho bộ mã hóa; lấy hiệu giữa các mốc để tách bạch độ trễ tín hiệu với thời gian xử lý thực tế.
-2. Số hop mỗi giây tăng gấp đôi (từ 100 lên 200 ở 48 kHz nếu hop ban đầu là 480 mẫu), kéo theo tải CPU của phần STFT tăng gần gấp đôi; trong khi đó \(D_{\mathrm{alg}}\) không giảm đi một nửa trừ khi thay đổi cả \(L\).
+2. Số hop mỗi giây tăng gấp đôi (từ 100 lên 200 ở 48 kHz nếu hop ban đầu là 480 mẫu), kéo theo tải CPU của phần STFT tăng gần gấp đôi; trong khi đó $$D_{\mathrm{alg}}$$ không giảm đi một nửa trừ khi thay đổi cả $$L$$.
 3. Ví dụ: phân vị p95 của RTF, độ trễ thuật toán so với ngân sách cuộc gọi và điểm nghe/DNSMOS trên tập mẫu chứa tên riêng cùng chữ số.
 4. Các bin tần số và biên dải ERB của mạng được thiết kế cố định cho 16 kHz; gán nhãn dữ liệu 48 kHz thành 16 kHz làm sai lệch toàn bộ trục phổ, đồng thời phần băng tần cao hơn có thể bị aliasing nếu thiếu lọc thông thấp.
 5. Các họa âm không tách bạch được và mặt nạ trở nên gắt, nhấp nháy; ngược lại, chọn cửa sổ quá dài sẽ làm nhòe các âm bật (plosive).

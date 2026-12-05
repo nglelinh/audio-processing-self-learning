@@ -130,16 +130,16 @@ PY
 
 ### Worked Numerical Example: Budgeting Latency and MACs/sec for a 48 kHz Streaming Denoiser
 
-Suppose we design a causal STFT denoiser at sample rate $$f_s = 48{,}000	ext{ Hz}$$ with window length $$N = 960$$ samples, hop size $$H = 480$$ samples (50% overlap), and $$L = 1$$ frame of lookahead in the neural network:
+Suppose we design a causal STFT denoiser at sample rate $$f_s = 48{,}000\text{ Hz}$$ with window length $$N = 960$$ samples, hop size $$H = 480$$ samples (50% overlap), and $$L = 1$$ frame of lookahead in the neural network:
 
 1. **Frame duration & frame rate:**
-   $$T_{	ext{win}} = rac{960}{48{,}000} = 20	ext{ ms}, \qquad T_{	ext{hop}} = rac{480}{48{,}000} = 10	ext{ ms} \implies 100	ext{ frames/s}.$$
+   $$T_{\text{win}} = \frac{960}{48{,}000} = 20\text{ ms}, \qquad T_{\text{hop}} = \frac{480}{48{,}000} = 10\text{ ms} \implies 100\text{ frames/s}.$$
 2. **Total algorithmic latency:**
-   $$T_{	ext{alg}} = T_{	ext{win}} + L \cdot T_{	ext{hop}} = 20	ext{ ms} + 1 	imes 10	ext{ ms} = 30	ext{ ms}$$
+   $$T_{\text{alg}} = T_{\text{win}} + L \cdot T_{\text{hop}} = 20\text{ ms} + 1 \times 10\text{ ms} = 30\text{ ms}$$
    *(still well below the ~150 ms ITU-T G.114 one-way conversational comfort threshold, leaving room for network + jitter buffer!)*.
-3. **Compute rate:** Suppose each forward pass on one STFT frame costs $$1.5	ext{ MMACs}$$ (1.5 million multiply-adds). At 100 frames/s:
-   $$	ext{Compute rate} = 100 	imes 1.5	ext{ MMAC} = 150	ext{ MMAC/s} pprox 300	ext{ MFLOP/s}.$$
-   On a single browser WASM core sustaining ~3 GFLOP/s, the model consumes roughly $$300 / 3000 = 10\%$$ of the frame budget ($$\mathrm{RTF} pprox 0.10$$)!
+3. **Compute rate:** Suppose each forward pass on one STFT frame costs $$1.5\text{ MMACs}$$ (1.5 million multiply-adds). At 100 frames/s:
+   $$\text{Compute rate} = 100 \times 1.5\text{ MMAC} = 150\text{ MMAC/s} \approx 300\text{ MFLOP/s}.$$
+   On a single browser WASM core sustaining ~3 GFLOP/s, the model consumes roughly $$300 / 3000 = 10\%$$ of the frame budget ($$\mathrm{RTF} \approx 0.10$$)!
 
 ### Explanation: Four Rules for Designing Real-Time Streaming Models
 
@@ -148,7 +148,7 @@ Suppose we design a causal STFT denoiser at sample rate $$f_s = 48{,}000	ext{ Hz
 3. **Inspect activation memory, not just weight size:** A model with only 200 KB of weights can still stall CPU caches if intermediate feature maps explode across frequency bins.
 4. **Profile end-to-end (STFT + neural net + iSTFT):** On ultra-light models, FFTs, windowing, and data marshaling can easily account for 20–30% of total wall-clock time.
 
-**Quick check.** If we double the neural lookahead from $$L = 1$$ frame to $$L = 3$$ frames (keeping $$T_{	ext{win}} = 20	ext{ ms}$$ and $$T_{	ext{hop}} = 10	ext{ ms}$$), what is the new algorithmic latency—and does the MACs/sec compute cost change?
+**Quick check.** If we double the neural lookahead from $$L = 1$$ frame to $$L = 3$$ frames (keeping $$T_{\text{win}} = 20\text{ ms}$$ and $$T_{\text{hop}} = 10\text{ ms}$$), what is the new algorithmic latency—and does the MACs/sec compute cost change?
 
 ---
 

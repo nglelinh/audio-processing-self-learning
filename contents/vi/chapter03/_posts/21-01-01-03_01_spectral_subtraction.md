@@ -52,7 +52,7 @@ Sau bài học này, bạn sẽ nắm được mô hình hỗn hợp cộng tín
 ## Kế hoạch 60 phút
 
 - **0–10 phút** — Mô hình $$Y = S + N$$, so sánh phổ biên độ với phổ công suất và lý do thường tái sử dụng pha của khung nhiễu.
-- **10–25 phút** — Ước lượng nền nhiễu (VAD / thống kê cực tiểu) và công thức trừ cơ bản $$|\hat{S}| = |Y| - \alpha |\hat{N}|$$.
+- **10–25 phút** — Ước lượng nền nhiễu (VAD / thống kê cực tiểu) và công thức trừ cơ bản $$\vert \hat{S}\vert  = \vert Y\vert  - \alpha \vert \hat{N}\vert $$.
 - **25–40 phút** — Hệ số $$\alpha$$, ngưỡng sàn $$\beta$$ và ví dụ tính toán trên một vài bin.
 - **40–50 phút** — Nhiễu nhạc: cơ chế hình thành, danh mục kiểm tra nghe và bộ tiền xử lý kiểu SpeexDSP.
 - **50–60 phút** — Các bẫy thường gặp, bài tập và vai trò tiền xử lý trước DeepFilterNet.
@@ -73,11 +73,11 @@ $$
 \hat{S}(k,\ell) = \bigl(|Y(k,\ell)| - \widehat{|N|}(k,\ell)\bigr)_{+} \; e^{j\angle Y(k,\ell)}.
 $$
 
-Phép lấy phần dương $$(\cdot)_{+}$$ ngăn biên độ bị âm. Biến thể trên miền công suất trừ ước lượng công suất nhiễu khỏi $$|Y|^2$$ rồi lấy căn bậc hai — cùng một nguyên lý nhưng có sự đánh đổi khác nhau giữa độ chệch (bias) và phương sai (variance).
+Phép lấy phần dương $$(\cdot)_{+}$$ ngăn biên độ bị âm. Biến thể trên miền công suất trừ ước lượng công suất nhiễu khỏi $$\vert Y\vert ^2$$ rồi lấy căn bậc hai — cùng một nguyên lý nhưng có sự đánh đổi khác nhau giữa độ chệch (bias) và phương sai (variance).
 
 ### Ước lượng nền nhiễu (các giả định)
 
-Thuật toán cần một ước lượng $$\widehat{|N|}(k)$$, thường dựa trên các giả định phổ biến sau:
+Thuật toán cần một ước lượng $$\widehat{\vert N\vert }(k)$$, thường dựa trên các giả định phổ biến sau:
 
 1. **Nhiễu dừng trong khoảng lặng ban đầu** — lấy trung bình biên độ của $$L_0$$ khung đầu tiên vốn được giả định chỉ chứa nhiễu.
 2. **Bộ phát hiện tiếng nói (VAD)** — chỉ cập nhật ước lượng nhiễu trên các khung không có tiếng nói.
@@ -98,7 +98,7 @@ trong đó $$\lambda$$ gần bằng 1 nếu cần tốc độ thích nghi chậm
 Các cải tiến theo hướng Berouti bổ sung hai tham số điều chỉnh:
 
 - **$$\alpha \ge 1$$** — trừ *nhiều hơn* ước lượng nhiễu để triệt tiêu các đỉnh nhiễu còn sót.
-- **$$\beta \in (0,1)$$** — giữ biên độ không rơi xuống dưới $$\beta\,|Y|$$ nhằm giảm nhiễu nhạc, đánh đổi bằng việc để lại một phần nhiễu nền dư.
+- **$$\beta \in (0,1)$$** — giữ biên độ không rơi xuống dưới $$\beta\,\vert Y\vert $$ nhằm giảm nhiễu nhạc, đánh đổi bằng việc để lại một phần nhiễu nền dư.
 
 $$
 |\hat{S}(k,\ell)| = \max\bigl(|Y(k,\ell)| - \alpha\,\widehat{|N|}(k,\ell),\; \beta\,|Y(k,\ell)|\bigr).
@@ -135,7 +135,7 @@ Khi ước lượng nhiễu hơi **thấp** hơn thực tế, phổ sau trừ c�
 
 ## Ví dụ số (trên vài bin minh họa)
 
-Cho $$|Y| = [5.0,\; 2.0,\; 1.2]$$, $$\widehat{|N|} = [1.0,\; 1.5,\; 1.0]$$, $$\alpha=1.5$$ và $$\beta=0.1$$.
+Cho $$\vert Y\vert  = [5.0,\; 2.0,\; 1.2]$$, $$\widehat{\vert N\vert } = [1.0,\; 1.5,\; 1.0]$$, $$\alpha=1.5$$ và $$\beta=0.1$$.
 
 Kết quả sau trừ và áp sàn lần lượt là: bin 0 → $$3.5$$; bin 1 → chạm sàn $$0.2$$; bin 2 → chạm sàn $$0.12$$. Nếu không có ngưỡng sàn, bin 1 và bin 2 sẽ bị cắt thẳng về 0, tạo các hố phổ cứng sau ISTFT.
 
@@ -146,7 +146,7 @@ Kết quả sau trừ và áp sàn lần lượt là: bin 0 → $$3.5$$; bin 1 �
 - Xuất hiện trong bộ tiền xử lý SpeexDSP và các chuỗi VoIP cổ điển kết hợp AGC + VAD + NS.
 - Kiến trúc lai (hybrid): khối cổ điển xử lý tiếng ù HVAC dừng, còn mạng nơ-ron xử lý nhiễu không dừng (Chương 04).
 
-Với bài toán khử nhiễu toàn băng thời gian thực như Mezon, riêng trừ phổ là chưa đủ — nhưng nắm vững cơ chế này giúp bạn hiểu rõ bản chất các mặt nạ học được của DeepFilterNet. Biểu đồ bên trái trong hình dưới minh họa quy tắc này trên miền công suất: cột xanh dương là \(|Y|^2\), đường cam là sàn nhiễu ước lượng, còn cột xanh lá là phần năng lượng giữ lại sau khi áp sàn. Biểu đồ bên phải không phải phép trừ mà là đường độ lợi Wiener mượt của bài kế tiếp.
+Với bài toán khử nhiễu toàn băng thời gian thực như Mezon, riêng trừ phổ là chưa đủ — nhưng nắm vững cơ chế này giúp bạn hiểu rõ bản chất các mặt nạ học được của DeepFilterNet. Biểu đồ bên trái trong hình dưới minh họa quy tắc này trên miền công suất: cột xanh dương là $$\vert Y\vert ^2$$, đường cam là sàn nhiễu ước lượng, còn cột xanh lá là phần năng lượng giữ lại sau khi áp sàn. Biểu đồ bên phải không phải phép trừ mà là đường độ lợi Wiener mượt của bài kế tiếp.
 
 ![Spectral subtraction miền công suất theo từng bin, cạnh đường gain Wiener mà bài này chưa áp]({{ site.imgurl }}/generated/spectral-subtraction-wiener.png)
 
@@ -180,20 +180,20 @@ print("clipped bins", clipped.tolist())
 
 **Kết quả kỳ vọng.** `raw` bằng `[-0.8, 1.5, -1.0, 1.8, 0.2, -0.5, -0.9, 0.8]`. Sau khi áp ngưỡng sàn, `magS` bằng `[0.12, 1.5, 0.08, 1.8, 0.22, 0.11, 0.05, 0.8]`. Các bin bị kẹp sàn là `[0, 2, 4, 5, 6]`, trong khi các bin 1, 3 và 7 đi qua nguyên vẹn.
 
-**Lỗi thường gặp.** Áp dụng công thức công suất \(|Y|^2\) lên bộ số biên độ này hoặc quên nhân `beta * magY` sẽ làm sai cả tập bin bị cắt lẫn giá trị sàn; kiểm tra điều kiện `raw < 0` sẽ bỏ sót bin 4 (dù phần dư 0.2 vẫn dương nhưng thấp hơn ngưỡng sàn 0.22); đặt `alpha=1` sẽ cắt ít bin hơn và che mất tác động trừ dư mà ví dụ muốn minh họa.
+**Lỗi thường gặp.** Áp dụng công thức công suất $$\vert Y\vert ^2$$ lên bộ số biên độ này hoặc quên nhân `beta * magY` sẽ làm sai cả tập bin bị cắt lẫn giá trị sàn; kiểm tra điều kiện `raw < 0` sẽ bỏ sót bin 4 (dù phần dư 0.2 vẫn dương nhưng thấp hơn ngưỡng sàn 0.22); đặt `alpha=1` sẽ cắt ít bin hơn và che mất tác động trừ dư mà ví dụ muốn minh họa.
 
 ## Bài tập
 
-1. Chứng minh rằng khi $$|Y| < \alpha\widehat{|N|}$$ thì công thức có ngưỡng sàn trả về $$\beta|Y|$$, và giải thích ý nghĩa vật lý của $$\beta$$.
+1. Chứng minh rằng khi $$\vert Y\vert  < \alpha\widehat{\vert N\vert }$$ thì công thức có ngưỡng sàn trả về $$\beta\vert Y\vert $$, và giải thích ý nghĩa vật lý của $$\beta$$.
 2. Cài đặt phiên bản ngoại tuyến bằng NumPy, quét các cặp giá trị $$\alpha, \beta$$ và ghi nhận sự đánh đổi giữa nhiễu nhạc và nhiễu dư.
-3. Thay nhiễu dừng bằng tiếng gõ bàn phím và giải thích vì sao ước lượng $$\widehat{|N|}$$ cố định thất bại.
+3. Thay nhiễu dừng bằng tiếng gõ bàn phím và giải thích vì sao ước lượng $$\widehat{\vert N\vert }$$ cố định thất bại.
 4. Viết 5 gạch đầu dòng phân tích khi nào nên giữ tầng tiền xử lý kiểu SpeexDSP trước DeepFilterNet3 WASM và khi nào nên tắt hẳn.
 
 ### Gợi ý đáp án
 
-1. Hàm `max` trả về đối số thứ hai khi đối số thứ nhất nhỏ hơn (và rõ ràng khi \(|Y| - \alpha\widehat{|N|} < 0 < \beta|Y|\)); \(\beta|Y|\) chính là tỷ lệ biên độ nhiễu tối thiểu được giữ lại để tránh tạo hố phổ cứng.
-2. Ước lượng nền nhiễu từ đoạn đầu chỉ có nhiễu, sau đó nghe kỹ phần đuôi nhiễu khi tăng \(\alpha\) và giảm \(\beta\).
-3. Đợt xung cao hơn sàn cố định sẽ bị trừ thiếu và lọt qua, còn các khung sau đó có thể bị trừ quá mức; cần chỉ cập nhật \(\widehat{|N|}\) khi VAD xác nhận không có tiếng nói.
+1. Hàm `max` trả về đối số thứ hai khi đối số thứ nhất nhỏ hơn (và rõ ràng khi $$\vert Y\vert  - \alpha\widehat{\vert N\vert } < 0 < \beta\vert Y\vert $$); $$\beta\vert Y\vert $$ chính là tỷ lệ biên độ nhiễu tối thiểu được giữ lại để tránh tạo hố phổ cứng.
+2. Ước lượng nền nhiễu từ đoạn đầu chỉ có nhiễu, sau đó nghe kỹ phần đuôi nhiễu khi tăng $$\alpha$$ và giảm $$\beta$$.
+3. Đợt xung cao hơn sàn cố định sẽ bị trừ thiếu và lọt qua, còn các khung sau đó có thể bị trừ quá mức; cần chỉ cập nhật $$\widehat{\vert N\vert }$$ khi VAD xác nhận không có tiếng nói.
 4. Có thể giữ tầng tiền xử lý dừng chi phí thấp khi nhiễu ù rất ổn định và mô hình mạng nơ-ron cần tiết kiệm tải; nên tắt nếu tầng tiền xử lý khoét hố phổ hoặc gây méo khiến mô hình 48 kHz phía sau nhận diện sai cấu trúc tiếng nói.
 
 ## Đọc thêm

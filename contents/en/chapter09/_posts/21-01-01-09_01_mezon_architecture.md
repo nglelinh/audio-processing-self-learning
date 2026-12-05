@@ -137,13 +137,13 @@ Audit the exact memory and timing budget of one active 48 kHz mono voice track r
 
 | Subsystem | Unit / Shape | Latency Contribution | Memory Footprint |
 | :--- | :--- | :--- | :--- |
-| Input/Output SPSC Ring Buffers | $$2 	imes 2048$$ `f32` samples | $$10.0	ext{ ms}$$ (1-hop prefill) | $$16	ext{ KB}$$ |
-| STFT / iSTFT OLA Buffers | $$N=960, H=480$$ | $$20.0	ext{ ms}$$ (window) | $$12	ext{ KB}$$ |
-| Neural Lookahead + Streaming State | $$L=1$$ frame + conv/GRU caches | $$10.0	ext{ ms}$$ | $$64	ext{ KB}$$ |
-| Quantized Weights + WASM Runtime | INT8 ONNX + SIMD128 engine | $$0	ext{ ms}$$ (per-frame $$2.4	ext{ ms}$$) | $$8.5	ext{ MB}$$ |
-| **Total Active Track Budget** | — | **$$40.0	ext{ ms}$$ total NS delay** | **$$< 9	ext{ MB}$$ RAM** |
+| Input/Output SPSC Ring Buffers | $$2 \times 2048$$ `f32` samples | $$10.0\text{ ms}$$ (1-hop prefill) | $$16\text{ KB}$$ |
+| STFT / iSTFT OLA Buffers | $$N=960, H=480$$ | $$20.0\text{ ms}$$ (window) | $$12\text{ KB}$$ |
+| Neural Lookahead + Streaming State | $$L=1$$ frame + conv/GRU caches | $$10.0\text{ ms}$$ | $$64\text{ KB}$$ |
+| Quantized Weights + WASM Runtime | INT8 ONNX + SIMD128 engine | $$0\text{ ms}$$ (per-frame $$2.4\text{ ms}$$) | $$8.5\text{ MB}$$ |
+| **Total Active Track Budget** | — | **$$40.0\text{ ms}$$ total NS delay** | **$$< 9\text{ MB}$$ RAM** |
 
-Notice how cleanly every constraint holds: $$40	ext{ ms}$$ NS delay leaves $$110	ext{ ms}$$ for AEC + Opus + network + jitter buffer (staying under 150 ms!), while $$2.4	ext{ ms}$$ compute per 10 ms hop yields $$\mathrm{RTF} = 0.24$$ with 7.6 ms of headroom!
+Notice how cleanly every constraint holds: $$40\text{ ms}$$ NS delay leaves $$110\text{ ms}$$ for AEC + Opus + network + jitter buffer (staying under 150 ms!), while $$2.4\text{ ms}$$ compute per 10 ms hop yields $$\mathrm{RTF} = 0.24$$ with 7.6 ms of headroom!
 
 ### Explanation: Four Architectural Invariants That Keep Voice Calls Stable
 

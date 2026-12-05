@@ -53,7 +53,7 @@ Xét tín hiệu cực ngắn chỉ gồm 2 mẫu khác không: $$x[0] = 1,\ x[1
    - $$k = 1\ (\omega_1 = \pi/2):$$ $$X[1] = 1 + e^{-j\pi/2} = \mathbf{1 - j}$$ (biên độ $$\sqrt{2} \approx 1.414$$).
    - $$k = 2\ (\omega_2 = \pi):$$ $$X[2] = 1 + e^{-j\pi} = 1 - 1 = \mathbf{0}$$.
    - $$k = 3\ (\omega_3 = 3\pi/2):$$ $$X[3] = 1 + e^{-j3\pi/2} = \mathbf{1 + j}$$ (biên độ $$\sqrt{2} \approx 1.414$$).
-3. **So sánh với DFT cỡ $$N = 2$$ (không đệm 0):** Nếu chỉ lấy $$N = 2$$ điểm ($$\omega = 0, \pi$$), ta chỉ thấy $$X = [2, 0]$$ — bỏ lỡ hoàn toàn giá trị $$1 \mp j$$ nằm giữa! Đệm số 0 lên $$N = 4$$ hay $$N = 8$$ làm lộ rõ hình dáng đường cong $$2|\cos(\omega/2)|$$ của DTFT mà không thêm chút thông tin mới nào vào tín hiệu gốc!
+3. **So sánh với DFT cỡ $$N = 2$$ (không đệm 0):** Nếu chỉ lấy $$N = 2$$ điểm ($$\omega = 0, \pi$$), ta chỉ thấy $$X = [2, 0]$$ — bỏ lỡ hoàn toàn giá trị $$1 \mp j$$ nằm giữa! Đệm số 0 lên $$N = 4$$ hay $$N = 8$$ làm lộ rõ hình dáng đường cong $$2\vert \cos(\omega/2)\vert $$ của DTFT mà không thêm chút thông tin mới nào vào tín hiệu gốc!
 
 ---
 
@@ -73,23 +73,23 @@ Xét tín hiệu cực ngắn chỉ gồm 2 mẫu khác không: $$x[0] = 1,\ x[1
 | 12–28 | DTFT và góc nhìn cửa sổ hóa như phép tích chập trên miền tần số |
 | 28–42 | Công thức DFT và thiết kế thí nghiệm kiểm chứng zero-padding |
 | 42–52 | Tính đối xứng của tín hiệu thực và lưu ý về tích chập vòng |
-| 52–60 | Bài tập gắn với cách chọn kích thước \(N\) theo hướng DeepFilterNet |
+| 52–60 | Bài tập gắn với cách chọn kích thước $$N$$ theo hướng DeepFilterNet |
 
 ## Giải thích cốt lõi
 
 | Tên | Miền thời gian | Miền tần số | Trong mã nguồn NS |
 |-----|----------------|-------------|-------------------|
 | CTFT | Liên tục | Liên tục | Lý thuyết |
-| DTFT | Rời rạc vô hạn | Liên tục, chu kỳ \(2\pi\) | Lý thuyết |
+| DTFT | Rời rạc vô hạn | Liên tục, chu kỳ $$2\pi$$ | Lý thuyết |
 | DFS | Rời rạc tuần hoàn | Rời rạc tuần hoàn | Ít gọi tên trực tiếp |
-| DFT/FFT | Vector dài \(N\) | \(N\) bin | **Xuất hiện mọi nơi** |
+| DFT/FFT | Vector dài $$N$$ | $$N$$ bin | **Xuất hiện mọi nơi** |
 | STFT | Các khung cửa sổ | DFT trên từng khung | **Xương sống của NS** |
 
 $$
 X[k]=\sum_{n=0}^{N-1}x[n]e^{-j2\pi kn/N}
 $$
 
-DFT thực chất là phép lấy mẫu DTFT của một dãy hữu hạn tại các điểm tần số \(\omega_k=2\pi k/N\). Thay trực tiếp vào tổng DTFT, ta thu được:
+DFT thực chất là phép lấy mẫu DTFT của một dãy hữu hạn tại các điểm tần số $$\omega_k=2\pi k/N$$. Thay trực tiếp vào tổng DTFT, ta thu được:
 
 $$
 X(e^{j\omega})\Big|_{\omega=2\pi k/N}
@@ -97,25 +97,25 @@ X(e^{j\omega})\Big|_{\omega=2\pi k/N}
 =X[k].
 $$
 
-Phép lấy mẫu này không tạo thêm thông tin mới giữa các bin. Phép nhân từng phần tử giữa hai DFT tương ứng với **tích chập vòng (circular convolution)** độ dài \(N\) trong miền thời gian — vì vậy để thực hiện tích chập tuyến tính trên tín hiệu dài, hệ thống cần các sơ đồ như OLA hoặc OLS.
+Phép lấy mẫu này không tạo thêm thông tin mới giữa các bin. Phép nhân từng phần tử giữa hai DFT tương ứng với **tích chập vòng (circular convolution)** độ dài $$N$$ trong miền thời gian — vì vậy để thực hiện tích chập tuyến tính trên tín hiệu dài, hệ thống cần các sơ đồ như OLA hoặc OLS.
 
-Cắt đoạn tín hiệu bằng cửa sổ chữ nhật dài \(L\) gây hiện tượng nhòe phổ (spectral smearing) với độ rộng búp chính (main lobe) tỷ lệ khoảng \(1/L\). Đệm số 0 (zero-padding) chỉ làm dày thêm các điểm lấy mẫu của DTFT chứ **không** cải thiện độ phân giải tần số thực của đoạn quan sát.
+Cắt đoạn tín hiệu bằng cửa sổ chữ nhật dài $$L$$ gây hiện tượng nhòe phổ (spectral smearing) với độ rộng búp chính (main lobe) tỷ lệ khoảng $$1/L$$. Đệm số 0 (zero-padding) chỉ làm dày thêm các điểm lấy mẫu của DTFT chứ **không** cải thiện độ phân giải tần số thực của đoạn quan sát.
 
-Với tín hiệu đầu vào thực, phổ thỏa mãn tính đối xứng liên hợp \(X[k]=X^*[N-k]\), nên phần thông tin không dư thừa chỉ nằm trong các bin \(0..N/2\). Việc thay đổi kích thước \(N\) giữa giai đoạn huấn luyện và giai đoạn suy luận trên một mô hình tạo mặt nạ mạng nơ-ron là lỗi cấu hình nghiêm trọng.
+Với tín hiệu đầu vào thực, phổ thỏa mãn tính đối xứng liên hợp $$X[k]=X^*[N-k]$$, nên phần thông tin không dư thừa chỉ nằm trong các bin $$0..N/2$$. Việc thay đổi kích thước $$N$$ giữa giai đoạn huấn luyện và giai đoạn suy luận trên một mô hình tạo mặt nạ mạng nơ-ron là lỗi cấu hình nghiêm trọng.
 
-Ví dụ: ở \(f_s=48\,\mathrm{kHz}\) với \(N=960\) (20 ms), khoảng cách giữa hai bin là \(\Delta f=50\,\mathrm{Hz}\); ở 16 kHz với \(N=512\), ta có \(\Delta f=31.25\,\mathrm{Hz}\).
+Ví dụ: ở $$f_s=48\,\mathrm{kHz}$$ với $$N=960$$ (20 ms), khoảng cách giữa hai bin là $$\Delta f=50\,\mathrm{Hz}$$; ở 16 kHz với $$N=512$$, ta có $$\Delta f=31.25\,\mathrm{Hz}$$.
 
 ## Ví dụ có số
 
-Ở tần số lấy mẫu 16 kHz với \(N=512\), thành phần 1 kHz rơi đúng vào bin 32 vì \(1000/31.25=32\); tuy nhiên năng lượng vẫn có thể lan sang các bin kế cận do búp phổ của cửa sổ, nên mặt nạ khử nhiễu cần có độ mượt theo tần số. Xét 64 mẫu của âm đơn 1 kHz ở 16 kHz: tín hiệu đi hết \(1000\times 64/16000=4\) chu kỳ, nên DFT 64 điểm đạt đỉnh tại bin 4. Khi đệm số 0 lên 512 điểm, chính 64 mẫu đó sẽ đạt đỉnh tại bin 32. Bước nhảy tần số giữa các bin giảm từ 250 Hz xuống 31.25 Hz, nhưng độ rộng búp chính tính theo Hz vẫn bị giới hạn bởi 64 mẫu quan sát ban đầu (cỡ 250 Hz). Ở tần số mặc định 48 kHz, bẫy tương tự xảy ra khi đệm số 0 một khung 10 ms rồi cho rằng bước bin mịn hơn mang lại "độ phân giải pitch tốt hơn" trong khi thời lượng quan sát thực tế từ micro không hề tăng.
+Ở tần số lấy mẫu 16 kHz với $$N=512$$, thành phần 1 kHz rơi đúng vào bin 32 vì $$1000/31.25=32$$; tuy nhiên năng lượng vẫn có thể lan sang các bin kế cận do búp phổ của cửa sổ, nên mặt nạ khử nhiễu cần có độ mượt theo tần số. Xét 64 mẫu của âm đơn 1 kHz ở 16 kHz: tín hiệu đi hết $$1000\times 64/16000=4$$ chu kỳ, nên DFT 64 điểm đạt đỉnh tại bin 4. Khi đệm số 0 lên 512 điểm, chính 64 mẫu đó sẽ đạt đỉnh tại bin 32. Bước nhảy tần số giữa các bin giảm từ 250 Hz xuống 31.25 Hz, nhưng độ rộng búp chính tính theo Hz vẫn bị giới hạn bởi 64 mẫu quan sát ban đầu (cỡ 250 Hz). Ở tần số mặc định 48 kHz, bẫy tương tự xảy ra khi đệm số 0 một khung 10 ms rồi cho rằng bước bin mịn hơn mang lại "độ phân giải pitch tốt hơn" trong khi thời lượng quan sát thực tế từ micro không hề tăng.
 
 ## Bẫy thường gặp
 
 1. Hiểu nhầm zero-padding là kỹ thuật siêu phân giải tần số.
 2. Quên sự khác biệt giữa tích chập vòng và tích chập tuyến tính.
-3. So sánh biên độ \(|X[k]|\) ở các kích thước \(N\) khác nhau mà không chuẩn hóa.
+3. So sánh biên độ $$\vert X[k]\vert $$ ở các kích thước $$N$$ khác nhau mà không chuẩn hóa.
 4. Làm phá vỡ tính đối xứng liên hợp của phổ rồi gọi iFFT và chỉ giữ lại phần thực.
-5. Dùng hai giá trị \(N\) khác nhau giữa lúc huấn luyện và lúc triển khai.
+5. Dùng hai giá trị $$N$$ khác nhau giữa lúc huấn luyện và lúc triển khai.
 
 ## Mini-lab
 
@@ -134,23 +134,23 @@ print(peak64, peak512, fs / n_win, fs / 512)
 
 **Kết quả kỳ vọng.** `4 32 250.0 31.25`. Chỉ số đỉnh thay đổi do lưới tần số dày hơn, nhưng độ dài đoạn quan sát thực tế không đổi.
 
-**Lỗi thường gặp.** Diễn giải đỉnh tại bin 32 ở \(N=512\) là "tín hiệu sắc nét hơn"; so sánh trực tiếp chiều cao đỉnh `|rfft|` giữa hai kích thước mà không thống nhất chuẩn hóa; hoặc quên rằng sóng cosine đúng bin vẫn có một thành phần đối xứng ở tần số âm mà `rfft` không hiển thị riêng.
+**Lỗi thường gặp.** Diễn giải đỉnh tại bin 32 ở $$N=512$$ là "tín hiệu sắc nét hơn"; so sánh trực tiếp chiều cao đỉnh `|rfft|` giữa hai kích thước mà không thống nhất chuẩn hóa; hoặc quên rằng sóng cosine đúng bin vẫn có một thành phần đối xứng ở tần số âm mà `rfft` không hiển thị riêng.
 
 ## Bài tập nhỏ
 
-1. Tìm chỉ số bin gần 1 kHz nhất ở \(f_s=16\,\mathrm{kHz}\) với \(N=512\).
+1. Tìm chỉ số bin gần 1 kHz nhất ở $$f_s=16\,\mathrm{kHz}$$ với $$N=512$$.
 2. Tóm tắt trong một câu sự khác nhau giữa zero-padding và tăng độ dài cửa sổ.
 3. Giữa một âm đơn rơi đúng bin và một âm đơn nằm giữa hai bin, trường hợp nào gây rò phổ nhiều hơn khi dùng cửa sổ chữ nhật?
-4. Vì sao STFT cần bước nhảy hop \(R<N\) thay vì chỉ tính các khối DFT rời nhau không chồng lấp?
-5. Nếu trọng số mô hình yêu cầu đầu vào gồm 513 bin biên độ, kích thước \(N\) của real-FFT là bao nhiêu?
+4. Vì sao STFT cần bước nhảy hop $$R<N$$ thay vì chỉ tính các khối DFT rời nhau không chồng lấp?
+5. Nếu trọng số mô hình yêu cầu đầu vào gồm 513 bin biên độ, kích thước $$N$$ của real-FFT là bao nhiêu?
 
 ### Gợi ý đáp án
 
-1. Khoảng cách bin là \(\Delta f=16000/512=31.25\,\mathrm{Hz}\), nên 1 kHz rơi chính xác vào bin \(32\).
+1. Khoảng cách bin là $$\Delta f=16000/512=31.25\,\mathrm{Hz}$$, nên 1 kHz rơi chính xác vào bin $$32$$.
 2. Zero-padding chỉ nội suy dày thêm các điểm mẫu trên cùng một DTFT, còn kéo dài cửa sổ mới thực sự thu hẹp búp chính của phổ.
 3. Âm đơn rơi đúng bin trùng khớp với một vector cơ sở nên dưới cửa sổ chữ nhật chỉ tập trung vào một bin duy nhất; âm nằm giữa hai bin bị gián đoạn khi nối tuần hoàn nên sinh ra rò phổ.
-4. Bước nhảy \(R<N\) tạo vùng chồng lấp giúp phép ISTFT thỏa điều kiện cộng chồng lấp không đổi (COLA); các khối DFT nối tiếp với \(R=N\) sẽ để lại vết gián đoạn ở biên khung.
-5. Phép real-FFT lưu giữ \(N/2+1\) bin không dư thừa, do đó 513 bin tương ứng với \(N=1024\).
+4. Bước nhảy $$R<N$$ tạo vùng chồng lấp giúp phép ISTFT thỏa điều kiện cộng chồng lấp không đổi (COLA); các khối DFT nối tiếp với $$R=N$$ sẽ để lại vết gián đoạn ở biên khung.
+5. Phép real-FFT lưu giữ $$N/2+1$$ bin không dư thừa, do đó 513 bin tương ứng với $$N=1024$$.
 
 ## Đọc thêm
 

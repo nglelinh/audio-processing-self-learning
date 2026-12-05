@@ -134,14 +134,14 @@ for shape in [(1, 3, 224, 224), (1, 1, 96), (96,)]:
 Suppose a streaming denoiser processes 10 ms frames (100 frames/s) with input `[1, 1, 257]` (`f32`), output `[1, 1, 257]` (`f32`), and state `[1, 128]` (`f32`):
 
 1. **Raw I/O payload per frame:**
-   $$(257 + 257 + 128 + 128)	ext{ floats} 	imes 4	ext{ bytes} = 770 	imes 4 = 3{,}080	ext{ bytes} pprox 3.0	ext{ KB/frame}.$$
-   At 100 frames/s, that is only $$308	ext{ KB/s}$$ of tensor data—tiny!
+   $$(257 + 257 + 128 + 128)\text{ floats} \times 4\text{ bytes} = 770 \times 4 = 3{,}080\text{ bytes} \approx 3.0\text{ KB/frame}.$$
+   At 100 frames/s, that is only $$308\text{ KB/s}$$ of tensor data—tiny!
 2. **Runtime comparison for a 1.2 MB streaming model:**
 
 | Dimension | ONNX Runtime (WASM / Native) | `tract` (Pure Rust) |
 | :--- | :--- | :--- |
 | **WASM / Binary Overhead** | ~3–8 MB (gzipped ~1–2.5 MB) | ~0.5–1.5 MB (lean Rust crate) |
-| **Startup Plan Optimization** | Session graph optimization + arena alloc | `with_input_fact` $$	o$$ `into_optimized()` |
+| **Startup Plan Optimization** | Session graph optimization + arena alloc | `with_input_fact` $$\to$$ `into_optimized()` |
 | **Per-Frame Allocation Risk** | Low with `IOBinding` / reused buffers | Zero-alloc possible with reusable `TVec` |
 | **Best Fit** | Broad ops, GPU/NPU EPs, JS/TS teams | Pure Rust SDKs, tight WASM size budgets |
 
@@ -151,8 +151,7 @@ Notice the trap: even though the tensor payload is only 3 KB, if a JS wrapper al
 
 1. **Fix opset version and freeze static frame shapes:** Avoid dynamic sequence axes (`seq_len = "T"`) for streaming inference; locking `seq_len = 1` unlocks stronger operator fusion and simpler memory planning.
 2. **Keep STFT/iSTFT outside the ONNX graph:** Complex FFT operators have uneven support across ORT/tract/WASM backends; run STFT/iSTFT in clean Rust/C++/WASM DSP code and pass real-valued magnitude/complex pairs into ONNX.
-3. **Verify numerical parity immediately after export:** Compare PyTorch output vs. ORT/tract output on the same frame and assert $$\max\lvert y_{	ext{onnx}} - y_{	ext{torch}}
-vert < 10^{-5}$$ before integrating into audio callbacks.
+3. **Verify numerical parity immediately after export:** Compare PyTorch output vs. ORT/tract output on the same frame and assert $$\max\lvert y_{\text{onnx}} - y_{\text{torch}}\rvert < 10^{-5}$$ before integrating into audio callbacks.
 4. **Measure cold-start load time as well as per-frame RTF:** Downloading a 10 MB WASM runtime + compiling it on a slow mobile connection can delay call join by seconds.
 
 **Quick check.** Why does exporting a streaming denoiser with static input shape `[1, 1, 257]` generally run faster and allocate less memory than exporting with dynamic shape `[batch, time, 257]`?

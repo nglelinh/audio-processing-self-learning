@@ -136,8 +136,8 @@ Suppose a maintainer wants to upgrade `onnxruntime-web` from `v1.17` to `v1.20` 
 
 | Audit Check | Before (`v1.17`) | After (`v1.20`) | Pass Rule | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Streaming Parity (`max |Δ|`)** | $$3.2	imes 10^{-6}$$ | $$2.8	imes 10^{-6}$$ | $$< 10^{-5}$$ | **Pass** |
-| **WASM SIMD Bundle (Brotli)** | $$1.45	ext{ MB}$$ | $$1.52	ext{ MB}$$ | $$\le +10\%$$ | **Pass (+4.8%)** |
+| **Streaming Parity (`max |Δ|`)** | $$3.2\times 10^{-6}$$ | $$2.8\times 10^{-6}$$ | $$< 10^{-5}$$ | **Pass** |
+| **WASM SIMD Bundle (Brotli)** | $$1.45\text{ MB}$$ | $$1.52\text{ MB}$$ | $$\le +10\%$$ | **Pass (+4.8%)** |
 | **$$\mathrm{RTF}_{p99}$$ (48 kHz 10 ms hop)** | $$0.38$$ | $$0.34$$ | $$\le 0.40$$ | **Pass (-10.5% faster!)** |
 | **All Lab & Exercise Scripts** | 26 / 26 passing | 26 / 26 passing | 100% pass | **Pass** |
 

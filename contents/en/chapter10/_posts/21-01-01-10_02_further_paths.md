@@ -122,18 +122,18 @@ One of the hottest technologies in 2024–2026 audio AI is **Residual Vector Qua
 
 Suppose a neural encoder downsamples 24 kHz audio by a stride of $$320$$ samples per frame:
 1. **Token frame rate:**
-   $$f_{	ext{tok}} = rac{24{,}000}{320} = 75	ext{ frames/second}.$$
-2. **Bits per codebook:** Each RVQ codebook has $$V = 1{,}024 = 2^{10}$$ entries $$\implies \log_2(1{,}024) = \mathbf{10	ext{ bits}}$$ per token.
+   $$f_{\text{tok}} = \frac{24{,}000}{320} = 75\text{ frames/second}.$$
+2. **Bits per codebook:** Each RVQ codebook has $$V = 1{,}024 = 2^{10}$$ entries $$\implies \log_2(1{,}024) = \mathbf{10\text{ bits}}$$ per token.
 3. **Total bitrate across $$Q$$ residual codebooks:**
-   $$	ext{Bitrate} = Q 	imes 10	ext{ bits} 	imes 75	ext{ Hz} = 750\,Q	ext{ bits/s}.$$
+   $$\text{Bitrate} = Q \times 10\text{ bits} \times 75\text{ Hz} = 750\,Q\text{ bits/s}.$$
 
 | Codebooks $$Q$$ | Bitrate (kbps) | Compression Ratio vs. 24 kHz 16-bit PCM (384 kbps) | Typical Use Case |
 | :--- | :--- | :--- | :--- |
-| $$Q = 2$$ | $$1.5	ext{ kbps}$$ | **$$256	imes$$** | Ultra-low-bitrate speech / voice LLM |
-| $$Q = 4$$ | $$3.0	ext{ kbps}$$ | **$$128	imes$$** | Clean conversational voice |
-| $$Q = 8$$ | $$6.0	ext{ kbps}$$ | **$$64	imes$$** | High-fidelity speech & music |
+| $$Q = 2$$ | $$1.5\text{ kbps}$$ | **$$256\times$$** | Ultra-low-bitrate speech / voice LLM |
+| $$Q = 4$$ | $$3.0\text{ kbps}$$ | **$$128\times$$** | Clean conversational voice |
+| $$Q = 8$$ | $$6.0\text{ kbps}$$ | **$$64\times$$** | High-fidelity speech & music |
 
-Compare that with raw uncompressed 24 kHz 16-bit PCM ($$24{,}000 	imes 16 = 384	ext{ kbps}$$): **64× to 256× compression** into discrete tokens ready for a Transformer!
+Compare that with raw uncompressed 24 kHz 16-bit PCM ($$24{,}000 \times 16 = 384\text{ kbps}$$): **64× to 256× compression** into discrete tokens ready for a Transformer!
 
 ### Explanation: How to Pick Your Next Audio Specialization Strategically
 

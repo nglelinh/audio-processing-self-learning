@@ -121,19 +121,18 @@ Benchmark the exact same 48 kHz streaming DeepFilterNet-style model (10 ms hop =
 
 | Deployment Target | Vector Width | Mean Frame Time | p99 Frame Time | $$\mathrm{RTF}_{p99}$$ | Battery / CPU Headroom |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Browser WASM (Scalar)** | 1 × `f32` | $$7.8	ext{ ms}$$ | $$12.5	ext{ ms}$$ | $$1.25$$ | **Fails real-time!** |
-| **Browser WASM (`simd128`)** | 4 × `f32` | $$2.2	ext{ ms}$$ | $$3.8	ext{ ms}$$ | $$0.38$$ | Comfortable for browser |
-| **Native Rust `df-core` (`AVX2`)** | 8 × `f32` + FMA | **$$0.6	ext{ ms}$$** | **$$1.1	ext{ ms}$$** | **$$0.11$$** | **3.5× faster than WASM!** |
+| **Browser WASM (Scalar)** | 1 × `f32` | $$7.8\text{ ms}$$ | $$12.5\text{ ms}$$ | $$1.25$$ | **Fails real-time!** |
+| **Browser WASM (`simd128`)** | 4 × `f32` | $$2.2\text{ ms}$$ | $$3.8\text{ ms}$$ | $$0.38$$ | Comfortable for browser |
+| **Native Rust `df-core` (`AVX2`)** | 8 × `f32` + FMA | **$$0.6\text{ ms}$$** | **$$1.1\text{ ms}$$** | **$$0.11$$** | **3.5× faster than WASM!** |
 
-At $$0.6	ext{ ms}$$ per 10 ms frame, a single native CPU core can even denoise **8–10 concurrent audio streams** on a media server—or run on a laptop all day with virtually zero battery impact!
+At $$0.6\text{ ms}$$ per 10 ms frame, a single native CPU core can even denoise **8–10 concurrent audio streams** on a media server—or run on a laptop all day with virtually zero battery impact!
 
 ### Explanation: Four Rules for Building a Native Rust Audio Core
 
 1. **Never let a Rust `panic!` unwind across an `extern "C"` FFI boundary:** Unwinding into C/C++/Swift is immediate undefined behavior! Wrap FFI entry points with `std::panic::catch_unwind` or return explicit integer error codes (`0 = OK`, `-1 = InvalidLen`).
 2. **Audit real-time heap allocations with a custom test allocator:** In integration tests, wrap the global allocator with an allocation counter and assert `allocations == 0` across 1,000 calls to `process_frame()`.
 3. **Keep FFI calls coarse-grained (one hop per call):** Crossing FFI once every 480 samples (100 times/sec) has negligible overhead; crossing once per sample (48,000 times/sec) wastes cycles on boundary transitions.
-4. **Share bit-exact golden test vectors between Python, Rust Native, and WASM:** Running the exact same 5-second `.wav` fixture through all three targets and asserting $$\max\lvert\Delta
-vert < 10^{-5}$$ guarantees zero drift across platforms.
+4. **Share bit-exact golden test vectors between Python, Rust Native, and WASM:** Running the exact same 5-second `.wav` fixture through all three targets and asserting $$\max\lvert\Delta\rvert < 10^{-5}$$ guarantees zero drift across platforms.
 
 **Quick check.** Why does passing a raw pointer + length `(*mut f32, usize)` across an `extern "C"` FFI boundary require checking for null pointers and verifying `len == 480` *before* constructing a Rust `&mut [f32]` slice?
 

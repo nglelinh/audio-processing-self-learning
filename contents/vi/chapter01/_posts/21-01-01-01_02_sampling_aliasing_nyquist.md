@@ -15,7 +15,7 @@ Mọi track WebRTC và mọi lượt suy luận của DeepFilterNet đều giả
 
 ![Phổ bị sao chép theo mỗi sample rate; các bản sao chồng khi tín hiệu quá rộng]({{ site.imgurl }}/generated/sampling-nyquist.png)
 
-*Hình. Quá trình lấy mẫu lặp lại phổ theo chu kỳ \(f_s\) Hz; phần chồng lấn giữa các bản sao là aliasing mà bộ khử nhiễu mạng nơ-ron không thể khôi phục ngược lại.*
+*Hình. Quá trình lấy mẫu lặp lại phổ theo chu kỳ $$f_s$$ Hz; phần chồng lấn giữa các bản sao là aliasing mà bộ khử nhiễu mạng nơ-ron không thể khôi phục ngược lại.*
 
 
 Bạn hẳn từng xem video quay bánh xe ô tô đang lao nhanh về phía trước nhưng trên màn hình lại thấy nan hoa quay ngược chậm rãi — đó chính là **hiện tượng chồng phổ (aliasing)** trong thị giác do tốc độ khung hình máy quay quá chậm so với tốc độ quay của bánh xe! Trong âm thanh số, điều y hệt xảy ra khi ta chuyển sóng áp suất liên tục thành dãy số rời rạc: nếu tần số lấy mẫu $$f_s$$ không đủ nhanh, các âm cao tần (như tiếng chũm chọe hay tiếng rít kim loại) không biến mất mà **gấp ngược xuống thành những âm giả méo mó** nằm ngay giữa dải giọng nói!
@@ -77,20 +77,20 @@ Giả sử micro thu được một tiếng rít cao tần hình sin thuần ở
 
 ## Giải thích cốt lõi
 
-Lấy mẫu lý tưởng tương đương việc nhân tín hiệu liên tục \(x_c(t)\) với một chuỗi xung chu kỳ \(T=1/f_s\), khiến phổ của tín hiệu **lặp lại** sau mỗi \(f_s\) Hz. Nếu các bản sao phổ chồng lấn lên nhau, hiện tượng **aliasing** sẽ xảy ra và không một bộ lọc số nào có thể tách ngược lại một cách duy nhất.
+Lấy mẫu lý tưởng tương đương việc nhân tín hiệu liên tục $$x_c(t)$$ với một chuỗi xung chu kỳ $$T=1/f_s$$, khiến phổ của tín hiệu **lặp lại** sau mỗi $$f_s$$ Hz. Nếu các bản sao phổ chồng lấn lên nhau, hiện tượng **aliasing** sẽ xảy ra và không một bộ lọc số nào có thể tách ngược lại một cách duy nhất.
 
-Trên lưới lấy mẫu \(t=n/f_s\), ta có:
+Trên lưới lấy mẫu $$t=n/f_s$$, ta có:
 
 $$
 \cos\!\left(2\pi\frac{f}{f_s}n\right)
 =\cos\!\left(2\pi\frac{f-mf_s}{f_s}n\right)
 $$
 
-vì \(2\pi m n\) là một số nguyên lần chu kỳ. Ta gập tần số đại diện về đoạn \([0,f_s/2]\). Chẳng hạn, một sóng cosine 7 kHz lấy mẫu ở 8 kHz (chọn \(m=1\)) sẽ gập về \(|7000-8000|=1000\,\mathrm{Hz}\): hai sóng cosine này tạo ra chính xác cùng một dãy mẫu. Với hàm sine, dấu sẽ đảo ngược: \(\sin(2\pi\cdot 7n/8)=-\sin(2\pi\cdot 1n/8)\) do tính lẻ của hàm sine dưới phép dịch vòng. Ở đây, "trùng khớp" nghĩa là các giá trị mẫu bằng nhau hoàn toàn, không chỉ "nghe gần giống".
+vì $$2\pi m n$$ là một số nguyên lần chu kỳ. Ta gập tần số đại diện về đoạn $$[0,f_s/2]$$. Chẳng hạn, một sóng cosine 7 kHz lấy mẫu ở 8 kHz (chọn $$m=1$$) sẽ gập về $$\vert 7000-8000\vert =1000\,\mathrm{Hz}$$: hai sóng cosine này tạo ra chính xác cùng một dãy mẫu. Với hàm sine, dấu sẽ đảo ngược: $$\sin(2\pi\cdot 7n/8)=-\sin(2\pi\cdot 1n/8)$$ do tính lẻ của hàm sine dưới phép dịch vòng. Ở đây, "trùng khớp" nghĩa là các giá trị mẫu bằng nhau hoàn toàn, không chỉ "nghe gần giống".
 
-Nếu tín hiệu \(x_c\) có băng thông giới hạn ở \(B\) Hz, ta phải chọn \(f_s>2B\) (**tốc độ Nyquist** là \(2B\), còn **tần số Nyquist** là \(f_s/2\)).
+Nếu tín hiệu $$x_c$$ có băng thông giới hạn ở $$B$$ Hz, ta phải chọn $$f_s>2B$$ (**tốc độ Nyquist** là $$2B$$, còn **tần số Nyquist** là $$f_s/2$$).
 
-Sau khi lấy mẫu, tần số góc chuẩn hóa là \(\omega=2\pi f/f_s\). Mốc \(\omega=\pi\) luôn tương ứng với tần số Nyquist trên trục số, nhưng giá trị Hz thực tế phụ thuộc vào \(f_s\). Do đó, cùng một tập hệ số bộ lọc FIR sẽ có tần số cắt (Hz) khác nhau khi chạy ở 16 kHz so với 48 kHz.
+Sau khi lấy mẫu, tần số góc chuẩn hóa là $$\omega=2\pi f/f_s$$. Mốc $$\omega=\pi$$ luôn tương ứng với tần số Nyquist trên trục số, nhưng giá trị Hz thực tế phụ thuộc vào $$f_s$$. Do đó, cùng một tập hệ số bộ lọc FIR sẽ có tần số cắt (Hz) khác nhau khi chạy ở 16 kHz so với 48 kHz.
 
 | Tần số lấy mẫu | Tần số Nyquist | Ứng dụng điển hình |
 |------|---------|----------------|
@@ -104,7 +104,7 @@ Trước bộ chuyển đổi ADC luôn cần một bộ lọc thông thấp (LP
 
 ## Ví dụ có số
 
-Một âm đơn 5 kHz lấy mẫu ở \(f_s=8\,\mathrm{kHz}\) sẽ bị alias thành 3 kHz. Với khung dài 20 ms, số mẫu ở 16 kHz là \(L_{16k}=320\), còn ở 48 kHz là \(L_{48k}=960\). Chi phí tính toán xấp xỉ tỷ lệ thuận với số mẫu mỗi giây — chuyển từ 16 kHz lên 48 kHz có thể làm tăng khoảng 3 lần lưu lượng tính toán STFT nếu giữ nguyên độ dài cửa sổ theo giây.
+Một âm đơn 5 kHz lấy mẫu ở $$f_s=8\,\mathrm{kHz}$$ sẽ bị alias thành 3 kHz. Với khung dài 20 ms, số mẫu ở 16 kHz là $$L_{16k}=320$$, còn ở 48 kHz là $$L_{48k}=960$$. Chi phí tính toán xấp xỉ tỷ lệ thuận với số mẫu mỗi giây — chuyển từ 16 kHz lên 48 kHz có thể làm tăng khoảng 3 lần lưu lượng tính toán STFT nếu giữ nguyên độ dài cửa sổ theo giây.
 
 ## Bẫy thường gặp
 
@@ -137,18 +137,18 @@ print(np.round(high[:8], 6).tolist())
 ## Bài tập nhỏ
 
 1. Xác định tần số Nyquist tại 48 kHz và 16 kHz.
-2. Tìm tần số alias của một âm đơn 10 kHz khi lấy mẫu ở \(f_s=16\,\mathrm{kHz}\).
+2. Tìm tần số alias của một âm đơn 10 kHz khi lấy mẫu ở $$f_s=16\,\mathrm{kHz}$$.
 3. Tính số mẫu trong 10 ms ở các tần số lấy mẫu 8 kHz, 16 kHz và 48 kHz.
 4. Viết danh mục kiểm tra 4 bước để chuyển đổi an toàn tín hiệu 48 kHz mono Float32 sang đầu vào cho mô hình 16 kHz.
-5. Giải thích vì sao cùng một mốc \(\omega=\pi\) lại tương ứng với các tần số Hz khác nhau khi \(f_s\) thay đổi.
+5. Giải thích vì sao cùng một mốc $$\omega=\pi$$ lại tương ứng với các tần số Hz khác nhau khi $$f_s$$ thay đổi.
 
 ### Gợi ý đáp án
 
-1. Tần số Nyquist bằng \(f_s/2\): đạt 24 kHz ở 48 kHz và 8 kHz ở 16 kHz.
-2. Âm 10 kHz tại \(f_s=16\,\mathrm{kHz}\) gập một lần về \(16-10=6\,\mathrm{kHz}\).
+1. Tần số Nyquist bằng $$f_s/2$$: đạt 24 kHz ở 48 kHz và 8 kHz ở 16 kHz.
+2. Âm 10 kHz tại $$f_s=16\,\mathrm{kHz}$$ gập một lần về $$16-10=6\,\mathrm{kHz}$$.
 3. Khoảng thời gian 10 ms tương ứng với 80, 160 và 480 mẫu.
 4. Xác nhận đầu vào là mono `float` 48 kHz; áp dụng lọc thông thấp gần 8 kHz; giảm mẫu theo hệ số 3; kiểm chứng rằng sóng sin 1 kHz vẫn giữ đúng 1 kHz và năng lượng trên 8 kHz đã được triệt tiêu.
-5. Mốc \(\omega=\pi\) tương ứng với nửa chu kỳ trên mỗi mẫu, tức \(f_s/2\) Hz. Tần số số \(\omega\) đã được chuẩn hóa theo \(f_s\), còn tần số vật lý (Hz) thì không.
+5. Mốc $$\omega=\pi$$ tương ứng với nửa chu kỳ trên mỗi mẫu, tức $$f_s/2$$ Hz. Tần số số $$\omega$$ đã được chuẩn hóa theo $$f_s$$, còn tần số vật lý (Hz) thì không.
 
 ## Đọc thêm
 
@@ -158,5 +158,5 @@ print(np.round(high[:8], 6).tolist())
 
 ## Video tham khảo
 
-- [Aliasing and the Sampling Theorem Simplified](https://www.youtube.com/watch?v=KuaannH5pnM) — Barry Van Veen, tiếng Anh. **Xem trước.** Minh họa cách phổ liên tục gập vào khoảng \(2\pi\) — chính cơ chế tạo ra lỗi aliasing khi lệch tần số lấy mẫu.
+- [Aliasing and the Sampling Theorem Simplified](https://www.youtube.com/watch?v=KuaannH5pnM) — Barry Van Veen, tiếng Anh. **Xem trước.** Minh họa cách phổ liên tục gập vào khoảng $$2\pi$$ — chính cơ chế tạo ra lỗi aliasing khi lệch tần số lấy mẫu.
 - [Xiph.Org Video Presentations: Digital Show & Tell](https://xiph.org/video/vid2.shtml) — Xiph.Org, tiếng Anh. Trang video chính thức của Xiph.Org giải thích về lấy mẫu, độ sâu bit và khôi phục tín hiệu, giúp phân biệt giới hạn thực của tần số lấy mẫu với hiểu nhầm về dạng sóng "bậc thang".

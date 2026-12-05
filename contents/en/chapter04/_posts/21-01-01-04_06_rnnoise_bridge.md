@@ -140,20 +140,20 @@ PY
 
 ### Worked Numerical Example: Quantifying RNNoise’s 21× Dimensionality Compression
 
-Compare a naive full-band 48 kHz STFT mask network against RNNoise’s Bark-band front-end (frame size $$N = 960$$, hop $$H = 480 = 10	ext{ ms}$$):
+Compare a naive full-band 48 kHz STFT mask network against RNNoise’s Bark-band front-end (frame size $$N = 960$$, hop $$H = 480 = 10\text{ ms}$$):
 
-- **Full-band linear STFT:** Number of unique frequency bins is $$rac{N}{2} + 1 = rac{960}{2} + 1 = 481$$ bins. A single dense projection from 481 bins to a hidden layer of width 128 requires:
-  $$481 	imes 128 = 61{,}568	ext{ weights/MACs per frame}.$$
+- **Full-band linear STFT:** Number of unique frequency bins is $$\frac{N}{2} + 1 = \frac{960}{2} + 1 = 481$$ bins. A single dense projection from 481 bins to a hidden layer of width 128 requires:
+  $$481 \times 128 = 61{,}568\text{ weights/MACs per frame}.$$
 - **RNNoise Bark-band front-end:** Compresses 481 bins into **22 Bark band energies** (plus pitch features $$\implies$$ 42 total features). Projecting 42 features to a hidden layer of width 24–96 requires only:
-  $$42 	imes 96 = 4{,}032	ext{ weights/MACs per frame}$$
-  —a **15.3× reduction** in the very first layer alone, and a **$$481 / 22 pprox 21.9	imes$$** compression of the output gain head!
+  $$42 \times 96 = 4{,}032\text{ weights/MACs per frame}$$
+  —a **15.3× reduction** in the very first layer alone, and a **$$481 / 22 \approx 21.9\times$$** compression of the output gain head!
 
-Look at how a Bark band gain works on one band (say Band 5 covering bins $$k=12\dots 16$$): if the GRU predicts gain $$g_5 = 0.25$$ ($$-12.0	ext{ dB}$$), all 5 complex STFT bins in that band are scaled by $$0.25$$, suppressing noise energy by $$g_5^2 = 0.0625$$ (16× power reduction) while preserving original phase.
+Look at how a Bark band gain works on one band (say Band 5 covering bins $$k=12\dots 16$$): if the GRU predicts gain $$g_5 = 0.25$$ ($$-12.0\text{ dB}$$), all 5 complex STFT bins in that band are scaled by $$0.25$$, suppressing noise energy by $$g_5^2 = 0.0625$$ (16× power reduction) while preserving original phase.
 
 ### Explanation: What RNNoise Teaches—and Where It Stops
 
 1. **Let physics handle what physics already solved:** FFTs, perceptual frequency warping, and pitch tracking are exact, zero-parameter operations; offloading them to DSP frees the neural network’s tiny capacity to focus purely on separating speech from non-stationary noise.
-2. **Real-valued band gains cannot fix phase distortion:** At high SNR ($$> 10	ext{ dB}$$), noisy phase barely matters. At low SNR ($$0	ext{ dB}$$ or below), keeping noisy phase introduces audible roughness—motivating complex-valued masks and deep filtering.
+2. **Real-valued band gains cannot fix phase distortion:** At high SNR ($$> 10\text{ dB}$$), noisy phase barely matters. At low SNR ($$0\text{ dB}$$ or below), keeping noisy phase introduces audible roughness—motivating complex-valued masks and deep filtering.
 3. **Multi-task VAD stabilizes noise estimation:** Training the network to jointly predict speech presence (VAD) and band gains prevents the denoiser from aggressively chopping off quiet word endings.
 4. **Use RNNoise as your engineering baseline:** Before shipping a 5 MB model, measure whether a 100 KB RNNoise-style hybrid already meets your product’s quality bar on your target hardware.
 

@@ -86,7 +86,7 @@ AEC:  e = y − ĥ ∗ x
 NS:   chạy trên e, không chạy trên y thô
 ```
 
-Chính phần dư sau phép trừ này mới là đầu vào thực tế của bộ khử nhiễu phía sau. Khi bộ hủy vọng hoạt động đúng, \(e\) có dạng hỗn hợp cộng tính như hình minh họa: tiếng nói đầu gần cộng với phần chưa bị triệt tiêu (nhiễu nền và tiếng vọng dư nhỏ hơn). Lưu ý hình minh họa chỉ biểu diễn hỗn hợp cộng tính đó chứ không vẽ đường truyền âm học trong phòng.
+Chính phần dư sau phép trừ này mới là đầu vào thực tế của bộ khử nhiễu phía sau. Khi bộ hủy vọng hoạt động đúng, $$e$$ có dạng hỗn hợp cộng tính như hình minh họa: tiếng nói đầu gần cộng với phần chưa bị triệt tiêu (nhiễu nền và tiếng vọng dư nhỏ hơn). Lưu ý hình minh họa chỉ biểu diễn hỗn hợp cộng tính đó chứ không vẽ đường truyền âm học trong phòng.
 
 ![Tiếng sạch, nhiễu cộng, và tổng của chúng — dạng phần dư sau khi echo đã bị trừ]({{ site.imgurl }}/generated/noise-mixture.png)
 
@@ -162,9 +162,9 @@ print("residual echo power", np.round(residual_echo ** 2, 4))
 print("measured error power", np.round(err ** 2, 4))
 ```
 
-**Kết quả kỳ vọng.** Công suất vọng dư giữ ở mức nhỏ: `[0, 0.0001, 0.0025, 0.0025, 0.0002, 0.0036]`. Công suất lỗi đo được trùng khớp ở mọi khung trừ khung 3, nơi giọng nói đầu gần đẩy tổng công suất lên `0.7225` dù vọng dư thực sự vẫn chỉ là `0.0025`. Nếu tiếp tục cập nhật \(\hat{h}\) tại khung này, bộ lọc sẽ nhầm giọng người nói là tiếng vọng.
+**Kết quả kỳ vọng.** Công suất vọng dư giữ ở mức nhỏ: `[0, 0.0001, 0.0025, 0.0025, 0.0002, 0.0036]`. Công suất lỗi đo được trùng khớp ở mọi khung trừ khung 3, nơi giọng nói đầu gần đẩy tổng công suất lên `0.7225` dù vọng dư thực sự vẫn chỉ là `0.0025`. Nếu tiếp tục cập nhật $$\hat{h}$$ tại khung này, bộ lọc sẽ nhầm giọng người nói là tiếng vọng.
 
-**Lỗi thường gặp.** Nếu hai mảng công suất trùng nhau ở khung 3 thì `near` vẫn bằng 0 và chưa có tình huống double-talk; nếu công suất vọng dư lớn ở mọi khung có tín hiệu far-end thì ước lượng \(\hat{h}\) đang lệch xa \(h\); dùng trực tiếp công suất lỗi làm nền nhiễu cho độ lợi Wiener sẽ đè mất giọng đầu gần.
+**Lỗi thường gặp.** Nếu hai mảng công suất trùng nhau ở khung 3 thì `near` vẫn bằng 0 và chưa có tình huống double-talk; nếu công suất vọng dư lớn ở mọi khung có tín hiệu far-end thì ước lượng $$\hat{h}$$ đang lệch xa $$h$$; dùng trực tiếp công suất lỗi làm nền nhiễu cho độ lợi Wiener sẽ đè mất giọng đầu gần.
 
 ## Bài tập
 
@@ -175,8 +175,8 @@ print("measured error power", np.round(err ** 2, 4))
 
 ### Gợi ý đáp án
 
-1. Khối NS mạng nơ-ron đặt trên tín hiệu dư \(e\) ngay sau \(\hat{h}\); trên trình duyệt, vị trí này thường nằm sau AEC của nền tảng và trước bộ mã hóa.
-2. Độ lệch 40 ms đẩy tiếng vọng ra ngoài cửa sổ các hệ số tap đang ước lượng \(h\), khiến \(e\) vẫn còn nguyên tiếng vọng và bộ lọc thích nghi hội tụ sai độ trễ.
+1. Khối NS mạng nơ-ron đặt trên tín hiệu dư $$e$$ ngay sau $$\hat{h}$$; trên trình duyệt, vị trí này thường nằm sau AEC của nền tảng và trước bộ mã hóa.
+2. Độ lệch 40 ms đẩy tiếng vọng ra ngoài cửa sổ các hệ số tap đang ước lượng $$h$$, khiến $$e$$ vẫn còn nguyên tiếng vọng và bộ lọc thích nghi hội tụ sai độ trễ.
 3. Tra cứu cấu hình mức NS và công tắc AEC trên `AudioProcessing`; vì tên trường có thể đổi giữa các bản phát hành, cần ghi lại mã phiên bản tài liệu đã đối chiếu.
 4. Đầu xa nói trong khi đầu gần im là bài kiểm tra AEC; đầu gần nói trong môi trường ồn khi đầu xa im là bài kiểm tra NS; âm lượng nhảy đột ngột khi một phía ngừng nói thường xuất phát từ AGC.
 

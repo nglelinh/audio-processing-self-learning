@@ -141,7 +141,7 @@ for deg in (0, 45):
 
 **Kết quả kỳ vọng.** Tại góc broadside (0°): `0.0 µs`, tương đương `0.0` mẫu. Tại góc 45°: khoảng `41.2 µs`, tương đương khoảng `1.98` mẫu ở 48 kHz. Có thể thấy delay-and-sum ở 48 kHz đòi hỏi phép dịch phân số mẫu (fractional delay) chứ không phải bộ lọc nhiều tap cỡ cả căn phòng.
 
-**Lỗi thường gặp.** Truyền trực tiếp đơn vị độ vào `np.sin` mà quên đổi sang radian sẽ cho kết quả vô nghĩa (góc 45° không còn gần 2 mẫu); quên nhân \(\sin\theta\) và lấy \(d/c\) cho mọi góc sẽ làm góc broadside cho kết quả giống góc dọc trục (endfire); nếu đổi sang 16 kHz thì góc 45° chỉ tương ứng khoảng 0.66 mẫu, nên giả định 48 kHz phải được thể hiện rõ trong mã nguồn.
+**Lỗi thường gặp.** Truyền trực tiếp đơn vị độ vào `np.sin` mà quên đổi sang radian sẽ cho kết quả vô nghĩa (góc 45° không còn gần 2 mẫu); quên nhân $$\sin\theta$$ và lấy $$d/c$$ cho mọi góc sẽ làm góc broadside cho kết quả giống góc dọc trục (endfire); nếu đổi sang 16 kHz thì góc 45° chỉ tương ứng khoảng 0.66 mẫu, nên giả định 48 kHz phải được thể hiện rõ trong mã nguồn.
 
 ## Bài tập
 
@@ -152,7 +152,7 @@ for deg in (0, 45):
 
 ### Gợi ý đáp án
 
-1. Độ trễ ở góc broadside bằng 0; ở góc 45°, \(\tau=d\sin\theta/c\approx 41.2\,\mu\mathrm{s}\), tương đương gần 2 mẫu ở 48 kHz.
+1. Độ trễ ở góc broadside bằng 0; ở góc 45°, $$\tau=d\sin\theta/c\approx 41.2\,\mu\mathrm{s}$$, tương đương gần 2 mẫu ở 48 kHz.
 2. Bộ hậu lọc mạng nơ-ron được gắn ngay sau đầu ra đơn kênh của GSC (sau phép trừ của nhánh thích nghi).
 3. Delay-and-sum gộp hai tín hiệu micro thành một dạng sóng đơn kênh duy nhất, nên đồ thị ONNX mono hiện có không cần thêm đầu vào thứ hai.
 4. Tầng cổ điển khai thác thông tin không gian từ nhiều micro (tạo hướng triệt tiêu hoặc dùng tính độc lập thống kê), còn tầng mạng nơ-ron vẫn đóng vai trò bộ tăng cường đơn kênh xử lý phần nhiễu dư lọt qua tầng không gian.

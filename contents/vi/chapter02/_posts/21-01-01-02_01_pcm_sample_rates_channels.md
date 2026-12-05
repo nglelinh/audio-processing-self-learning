@@ -11,7 +11,7 @@ lesson_type: required
 draft: false
 ---
 
-Bộ khử nhiễu mạng nơ-ron nhận đầu vào là tensor, trong khi micro cung cấp luồng PCM. Định dạng bộ đệm, tần số lấy mẫu và cách bố trí kênh là những điểm tích hợp dễ gặp lỗi nhất ngay cả trước khi mô hình chạy. Sai \(f_s\) không chỉ làm âm thanh "tối" đi mà còn khiến năng lượng bị gập qua tần số Nyquist: một âm đơn 7 kHz lấy mẫu ở 8 kHz sẽ trùng khớp hoàn toàn về giá trị mẫu với âm 1 kHz, và không mặt nạ STFT nào có thể gỡ ngược phép gập đó.
+Bộ khử nhiễu mạng nơ-ron nhận đầu vào là tensor, trong khi micro cung cấp luồng PCM. Định dạng bộ đệm, tần số lấy mẫu và cách bố trí kênh là những điểm tích hợp dễ gặp lỗi nhất ngay cả trước khi mô hình chạy. Sai $$f_s$$ không chỉ làm âm thanh "tối" đi mà còn khiến năng lượng bị gập qua tần số Nyquist: một âm đơn 7 kHz lấy mẫu ở 8 kHz sẽ trùng khớp hoàn toàn về giá trị mẫu với âm 1 kHz, và không mặt nạ STFT nào có thể gỡ ngược phép gập đó.
 
 
 Trước khi bất kỳ thuật toán FFT hay mạng nơ-ron nào chạm tới giọng nói của bạn, micro và mạch chuyển đổi tương tự–số (ADC) đã phải biến sóng áp suất không khí liên tục thành một dòng các con số rời rạc gọi là **PCM (Pulse-Code Modulation)**. Nếu bạn chọn sai định dạng PCM — chẳng hạn gộp sai kênh stereo, quên chuẩn hóa số nguyên 16-bit `int16` về số thực `float32` trong đoạn $$[-1, 1]$$, hoặc trộn nhầm tệp 16 kHz vào mô hình 48 kHz — toàn bộ hệ thống khử nhiễu phía sau sẽ phát ra tiếng ré chói tai hoặc giọng trầm chậm đi đúng 3 lần!
@@ -71,7 +71,7 @@ Mỗi khi tăng thêm **1 bit** độ sâu, dải động sạch của bản ghi
 
 ![Lấy mẫu 8 kHz: sine 1 kHz là duy nhất, sine 7 kHz rơi đúng các mẫu đó và alias thành 1 kHz]({{ site.imgurl }}/generated/sampling-nyquist.png)
 
-*Hình. Với \(f_s=8\,\mathrm{kHz}\), tần số gập là 4 kHz, nên âm 7 kHz và âm 1 kHz tạo ra cùng một dãy mẫu.*
+*Hình. Với $$f_s=8\,\mathrm{kHz}$$, tần số gập là 4 kHz, nên âm 7 kHz và âm 1 kHz tạo ra cùng một dãy mẫu.*
 
 ## Giải thích cốt lõi
 
@@ -81,8 +81,8 @@ Mỗi khi tăng thêm **1 bit** độ sâu, dải động sạch của bản ghi
 
 | Định dạng | Miền giá trị | Ghi chú |
 |-----------|--------------|---------|
-| `int16` (`s16`) | \([-32768,32767]\) | Phổ biến trong WebRTC, tệp WAV; cần lưu ý thứ tự byte (endian) |
-| `float32` | Thường trong \([-1,1]\) FS | Chuẩn của `AudioBuffer` trong Web Audio |
+| `int16` (`s16`) | $$[-32768,32767]$$ | Phổ biến trong WebRTC, tệp WAV; cần lưu ý thứ tự byte (endian) |
+| `float32` | Thường trong $$[-1,1]$$ FS | Chuẩn của `AudioBuffer` trong Web Audio |
 | `int32` / 24-bit trong container | Ít dùng trên nhánh xử lý thời gian thực | Nên chuyển đổi một lần ở biên hệ thống |
 
 $$
@@ -98,13 +98,13 @@ N_{\mathrm{samples}} = t\cdot f_s,\qquad
 N_{\mathrm{bytes}} = N_{\mathrm{samples}}\cdot C\cdot B
 $$
 
-Trong đó \(C\) là số kênh và \(B\) là số byte trên mỗi mẫu (2 với `s16`, 4 với `f32`).
+Trong đó $$C$$ là số kênh và $$B$$ là số byte trên mỗi mẫu (2 với `s16`, 4 với `f32`).
 
-**Ví dụ:** Một đoạn 20 ms ở 48 kHz, stereo `s16` có kích thước \(0.02\cdot48000\cdot2\cdot2=3840\) byte. Đoạn 20 ms mono `float32` cũng có đúng 3840 byte — cùng kích thước bộ đệm nhưng khác hoàn toàn bố cục dữ liệu; nếu chỉ kiểm tra `byteLength`, cả hai đều vượt qua. Một quantum 128 mẫu của Web Audio kéo dài \(2.67\,\mathrm{ms}\) ở 48 kHz và \(8\,\mathrm{ms}\) ở 16 kHz, không phải "10 ms".
+**Ví dụ:** Một đoạn 20 ms ở 48 kHz, stereo `s16` có kích thước $$0.02\cdot48000\cdot2\cdot2=3840$$ byte. Đoạn 20 ms mono `float32` cũng có đúng 3840 byte — cùng kích thước bộ đệm nhưng khác hoàn toàn bố cục dữ liệu; nếu chỉ kiểm tra `byteLength`, cả hai đều vượt qua. Một quantum 128 mẫu của Web Audio kéo dài $$2.67\,\mathrm{ms}$$ ở 48 kHz và $$8\,\mathrm{ms}$$ ở 16 kHz, không phải "10 ms".
 
 ### Tần số Nyquist và lý do 16 kHz không phải phép giảm mẫu miễn phí
 
-Theo định lý lấy mẫu (Oppenheim & Schafer), tín hiệu giới hạn băng thông với phổ triệt tiêu từ \(f_s/2\) trở lên mới được xác định duy nhất từ các mẫu rời rạc. Hình minh họa cho thấy trường hợp vi phạm: ở \(f_s=8\,\mathrm{kHz}\), ta có:
+Theo định lý lấy mẫu (Oppenheim & Schafer), tín hiệu giới hạn băng thông với phổ triệt tiêu từ $$f_s/2$$ trở lên mới được xác định duy nhất từ các mẫu rời rạc. Hình minh họa cho thấy trường hợp vi phạm: ở $$f_s=8\,\mathrm{kHz}$$, ta có:
 
 $$
 \sin(2\pi\cdot 7000\cdot n/f_s)=-\sin(2\pi\cdot 1000\cdot n/f_s).
@@ -125,23 +125,23 @@ Hạ tần số từ 48 kHz xuống 16 kHz chỉ hợp lệ sau khi đã lọc t
 - **Stereo interleaved:** mẫu hai kênh xen kẽ `LRLRLR...`
 - **Planar:** toàn bộ kênh trái L nối tiếp bởi kênh phải R (hoặc lưu qua hai con trỏ riêng biệt)
 
-Đưa thẳng dữ liệu stereo interleaved vào FFT mono sẽ sinh ra các tần số giả theo đúng cơ chế gập phổ ở hình minh họa, vì dãy xen kẽ `L,R,L,R` dồn năng lượng về gần \(f_s/2\). Cần tách kênh hoặc gộp kênh tường minh trước khi nhân hàm cửa sổ.
+Đưa thẳng dữ liệu stereo interleaved vào FFT mono sẽ sinh ra các tần số giả theo đúng cơ chế gập phổ ở hình minh họa, vì dãy xen kẽ `L,R,L,R` dồn năng lượng về gần $$f_s/2$$. Cần tách kênh hoặc gộp kênh tường minh trước khi nhân hàm cửa sổ.
 
 ### Gộp kênh (downmix) cho khử nhiễu tiếng nói
 
 Cần chọn một quy tắc nhất quán và ghi rõ trong tài liệu:
 
-1. **Trung bình cộng:** \(m=(L+R)/2\) (lưu ý trường hợp hai kênh tương quan hoặc ngược pha nhau).
+1. **Trung bình cộng:** $$m=(L+R)/2$$ (lưu ý trường hợp hai kênh tương quan hoặc ngược pha nhau).
 2. **Chọn riêng kênh trái hoặc phải:** phù hợp khi biết rõ vị trí phần cứng micro của sản phẩm.
 3. **Trộn theo năng lượng:** ít dùng trong xử lý thời gian thực.
 
-Không nên tính trung bình sau khi đã chạy khử nhiễu độc lập trên hai kênh L và R nếu không có cơ chế xử lý không gian, vì pha giữa hai kênh sẽ bị lệch. Đặc biệt, với tín hiệu stereo ngược pha \(L=-R\) (thường gặp trong tín hiệu kiểm thử hoặc một số cấu hình micro mid-side), phép lấy trung bình cho kết quả bằng 0 tuyệt đối — mô hình "xử lý xong" nhưng đầu ra hoàn toàn im lặng.
+Không nên tính trung bình sau khi đã chạy khử nhiễu độc lập trên hai kênh L và R nếu không có cơ chế xử lý không gian, vì pha giữa hai kênh sẽ bị lệch. Đặc biệt, với tín hiệu stereo ngược pha $$L=-R$$ (thường gặp trong tín hiệu kiểm thử hoặc một số cấu hình micro mid-side), phép lấy trung bình cho kết quả bằng 0 tuyệt đối — mô hình "xử lý xong" nhưng đầu ra hoàn toàn im lặng.
 
 ### Đồng hồ lấy mẫu
 
 `AudioContext.sampleRate` trên trình duyệt có thể là 44100 Hz, 48000 Hz hoặc giá trị khác, còn track từ `getUserMedia` có thể đã qua bước lấy mẫu lại của trình duyệt. Hãy luôn **đọc trực tiếp** `sampleRate` thay vì gán cứng, và đặt một bộ lấy mẫu lại chất lượng tốt ở biên khối khử nhiễu để đưa về đúng tần số lấy mẫu của mô hình.
 
-Tần số 44.1 kHz là bẫy phổ biến trên các DAC tiêu dùng. Nếu dữ liệu 44.1 kHz bị gắn nhãn nhầm là 48 kHz, toàn bộ phổ sẽ bị dịch theo tỷ lệ \(44100/48000\approx 0.919\), khiến các họa âm rơi sai băng ERB. Giải pháp đúng là đọc tần số lấy mẫu thực của context và lấy mẫu lại đúng một lần.
+Tần số 44.1 kHz là bẫy phổ biến trên các DAC tiêu dùng. Nếu dữ liệu 44.1 kHz bị gắn nhãn nhầm là 48 kHz, toàn bộ phổ sẽ bị dịch theo tỷ lệ $$44100/48000\approx 0.919$$, khiến các họa âm rơi sai băng ERB. Giải pháp đúng là đọc tần số lấy mẫu thực của context và lấy mẫu lại đúng một lần.
 
 ### Kỳ vọng định dạng của Mezon / WebRTC (thông tin công khai)
 
@@ -149,7 +149,7 @@ Tích hợp trên trình duyệt thường nhận luồng `Float32` từ Web Aud
 
 ## Ví dụ có số
 
-Một giây âm thanh mono `f32` ở 16 kHz chiếm \(16000\cdot4=64000\) byte. Một đoạn 10 ms mono `s16` ở 16 kHz chiếm \(0.010\cdot16000\cdot2=320\) byte, tương đương 160 mẫu — đây là kích thước hop cổ điển, khác với quantum 128 mẫu.
+Một giây âm thanh mono `f32` ở 16 kHz chiếm $$16000\cdot4=64000$$ byte. Một đoạn 10 ms mono `s16` ở 16 kHz chiếm $$0.010\cdot16000\cdot2=320$$ byte, tương đương 160 mẫu — đây là kích thước hop cổ điển, khác với quantum 128 mẫu.
 
 Các mẫu `s16` sát ngưỡng ±32767 dễ sinh họa âm méo mà bộ khử nhiễu có thể nhận nhầm là tiếng nói hoặc nhiễu; do đó nên giữ khoảng dự trữ biên độ trước khối NS.
 
@@ -158,7 +158,7 @@ Nếu 960 khung stereo interleaved ở 48 kHz bị đọc nhầm thành 960 mẫ
 ## Bẫy thường gặp
 
 1. Mặc định thứ tự byte luôn là little-endian (LE) khi đọc tệp thô.
-2. Để giá trị `float` vượt ngoài đoạn \([-1,1]\) sau xử lý, gây méo tín hiệu ở đầu ra (sink).
+2. Để giá trị `float` vượt ngoài đoạn $$[-1,1]$$ sau xử lý, gây méo tín hiệu ở đầu ra (sink).
 3. Gán cứng tần số lấy mẫu 48 kHz trong mã nguồn.
 4. Đầu vào stereo bị cắt bỏ ngầm một nửa bộ đệm do tính sai kích thước.
 5. Nhầm phần tiêu đề (header) của tệp WAV với dữ liệu PCM thô từ callback.
@@ -184,25 +184,25 @@ print("20 ms stereo s16 @ 48 kHz", nbytes(0.020, 48000, 2, 2))
 print("10 ms mono s16 @ 16 kHz", nbytes(0.010, 16000, 1, 2))
 ```
 
-**Kết quả kỳ vọng.** `alias_err` cỡ \(10^{-14}\) (xấp xỉ 0), còn hai kích thước bộ đệm lần lượt là `3840` và `320` byte.
+**Kết quả kỳ vọng.** `alias_err` cỡ $$10^{-14}$$ (xấp xỉ 0), còn hai kích thước bộ đệm lần lượt là `3840` và `320` byte.
 
-**Lỗi thường gặp.** Dùng `linspace` khiến điểm cuối bị lệch hoặc trùng sẽ đẩy sai số alias từ mức làm tròn số lên \(O(1)\); quên nhân số kênh `channels` hoặc dùng nhầm 4 byte cho `s16` sẽ cho ra 7680 hoặc 640 và gây lệch kích thước giữa WAV với worklet; nếu `alias_err` ra khoảng 2, nghĩa là bạn đã so `s7` với `s1` mà quên dấu trừ của phép gập pha — giá trị mẫu trùng khớp về độ lớn nhưng ngược dấu, đó chính là aliasing.
+**Lỗi thường gặp.** Dùng `linspace` khiến điểm cuối bị lệch hoặc trùng sẽ đẩy sai số alias từ mức làm tròn số lên $$O(1)$$; quên nhân số kênh `channels` hoặc dùng nhầm 4 byte cho `s16` sẽ cho ra 7680 hoặc 640 và gây lệch kích thước giữa WAV với worklet; nếu `alias_err` ra khoảng 2, nghĩa là bạn đã so `s7` với `s1` mà quên dấu trừ của phép gập pha — giá trị mẫu trùng khớp về độ lớn nhưng ngược dấu, đó chính là aliasing.
 
 ## Bài tập nhỏ
 
 1. Tính số byte của đoạn âm thanh 10 ms mono `s16` ở 16 kHz.
 2. Viết mã giả (pseudocode) gộp kênh stereo interleaved sang mono bằng trung bình cộng.
-3. Giải thích vì sao tín hiệu stereo ngược pha \((L=-R)\) gây sự cố với phép gộp kênh trung bình.
+3. Giải thích vì sao tín hiệu stereo ngược pha $$(L=-R)$$ gây sự cố với phép gộp kênh trung bình.
 4. Nêu ba vị trí trên đường truyền WebRTC nơi `sampleRate` có thể khác nhau.
 5. Chuyển đổi giá trị `s16` bằng −16000 sang chuẩn `float` Full Scale bằng phép chia cho 32768.
 
 ### Gợi ý đáp án
 
-1. Số mẫu là \(0.010\times16000=160\), nhân với 2 byte mỗi mẫu cho 320 byte.
+1. Số mẫu là $$0.010\times16000=160$$, nhân với 2 byte mỗi mẫu cho 320 byte.
 2. Đọc từng cặp mẫu `(L, R)` đã giải mã và xuất `(L+R)/2` ở kiểu số thực; không tính trung bình trực tiếp trên từng byte thô.
 3. Trung bình của hai kênh ngược pha bằng 0 tại mọi mẫu, khiến mô hình chỉ nhận được khoảng lặng.
 4. Thiết bị thu (micro/driver), `AudioContext` của trình duyệt và tần số lấy mẫu gốc của mô hình (48 kHz, 16 kHz hoặc 44.1 kHz).
-5. \(-16000/32768\approx -0.488\).
+5. $$-16000/32768\approx -0.488$$.
 
 ## Đọc thêm
 
