@@ -85,7 +85,7 @@ proc.destroy();
 
 ### Assets
 
-`df_bg.wasm` is the WASM build described in the README (`wasm-pack`, SIMD flags for ≥ 1.2.0). `DeepFilterNet3_onnx.tar.gz` is the upstream archive. The 1.3.0 changelog records a tract **0.23.3** bump for that WASM path. CDN layout is lesson 07-03. Repository: [mezonai/mezon-noise-suppression](https://github.com/mezonai/mezon-noise-suppression).
+`df_bg.wasm` is the WASM build described in the README (`wasm-pack`, SIMD flags for ≥ 1.2.0). `DeepFilterNet3_onnx.tar.gz` is the upstream archive. The 1.3.0 changelog records a tract **0.23.3** bump for that WASM path. CDN layout is lesson 07-03. Repository: mezonai/mezon-noise-suppression.
 
 ## API to course idea
 
@@ -238,10 +238,10 @@ Notice the product engineering math: if 85% of users hit Tier 1–2, 12% hit Tie
 
 ## Further reading
 
-- npm [deepfilternet3-noise-filter](https://www.npmjs.com/package/deepfilternet3-noise-filter) and [GitHub](https://github.com/mezonai/mezon-noise-suppression).
-- Upstream [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet), including Schröter et al., ICASSP 2022, arXiv:2110.05588.
+- npm [deepfilternet3-noise-filter](https://www.npmjs.com/package/deepfilternet3-noise-filter) and GitHub.
+- Upstream DeepFilterNet, including Schröter et al., ICASSP 2022, arXiv:2110.05588.
 - LiveKit [TrackProcessor / setProcessor on LocalAudioTrack](https://docs.livekit.io/transport/media/publish/).
-- [tract](https://github.com/sonos/tract) and [ONNX Runtime](https://onnxruntime.ai/docs/) for the runtime side of Chapter 06.
+- tract and [ONNX Runtime](https://onnxruntime.ai/docs/) for the runtime side of Chapter 06.
 
 ## Video tham khảo
 

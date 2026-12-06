@@ -40,7 +40,7 @@ You should be able to choose classical DSP, neural speech enhancement, or produc
 
 ## Path A — classical depth
 
-Re-implement overlap-add until a sine reconstructs within a tolerance you print. Read SpeexDSP (<https://github.com/xiph/speexdsp>) or WebRTC APM (<https://webrtc.googlesource.com/src/+/refs/heads/main/modules/audio_processing/>) far enough to say what the noise suppressor block is responsible for, as distinct from AEC. On a stereo file you recorded, describe one beamforming failure (a talker off to the side, a noisy reference mic) without claiming a new algorithm.
+Re-implement overlap-add until a sine reconstructs within a tolerance you print. Read SpeexDSP or WebRTC APM (<https://webrtc.googlesource.com/src/+/refs/heads/main/modules/audio_processing/>) far enough to say what the noise suppressor block is responsible for, as distinct from AEC. On a stereo file you recorded, describe one beamforming failure (a talker off to the side, a noisy reference mic) without claiming a new algorithm.
 
 Exit ticket: a note, `path-a/when-classical.md`, that shows one clip where a simple spectral gate or Wiener-style gain beats a heavy model on RTF and does not embarrass the listening note. Include SI-SDR only if you still have the clean reference.
 

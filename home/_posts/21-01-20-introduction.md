@@ -38,4 +38,4 @@ Work is aligned with **Mezon** noise suppression: GitHub `mezonai/mezon-noise-su
 
 ## Feedback
 
-Open issues on [GitHub](https://github.com/nglelinh/audio-noise-suppression-self-learning) or contact Nguyen Le Linh (`nglelinh@gmail.com`).
+Open issues on GitHub or contact Nguyen Le Linh (`nglelinh@gmail.com`).

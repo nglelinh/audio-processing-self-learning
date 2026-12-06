@@ -156,7 +156,7 @@ print(peak64, peak512, fs / n_win, fs / 512)
 
 - Oppenheim & Schafer — mối quan hệ giữa DTFT, DFS và DFT.
 - Julius O. Smith, *Mathematics of the DFT*, https://ccrma.stanford.edu/~jos/mdft/ — trình bày chi tiết về DFT, DTFT và zero-padding.
-- DeepFilterNet (arXiv:2110.05588) và kho mã nguồn https://github.com/Rikorose/DeepFilterNet cho cấu hình độ dài khung thực tế; tài liệu công khai của RNNoise là mốc đối chiếu cho cấu hình FFT ngắn hơn.
+- DeepFilterNet (arXiv:2110.05588) và kho mã nguồn cho cấu hình độ dài khung thực tế; tài liệu công khai của RNNoise là mốc đối chiếu cho cấu hình FFT ngắn hơn.
 
 ## Video tham khảo
 

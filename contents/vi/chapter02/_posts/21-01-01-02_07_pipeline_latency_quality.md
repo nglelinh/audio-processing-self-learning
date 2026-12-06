@@ -208,7 +208,7 @@ print("RTF if process() takes 12 ms", rtf(12.0, hop_ms))
 
 ## Đọc thêm
 
-- Cấu hình định khung thời gian thực của DeepFilterNet: [arXiv:2110.05588](https://arxiv.org/abs/2110.05588) và [github.com/Rikorose/DeepFilterNet](https://github.com/Rikorose/DeepFilterNet).
+- Cấu hình định khung thời gian thực của DeepFilterNet: [arXiv:2110.05588](https://arxiv.org/abs/2110.05588).
 - Tổng quan WebRTC APM: [modules/audio_processing](https://webrtc.googlesource.com/src/+/refs/heads/main/modules/audio_processing/).
 - Hướng dẫn tối ưu hiệu năng AudioWorklet trên MDN — mối quan hệ giữa quantum và bước nhảy hop.
 

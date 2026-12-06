@@ -56,7 +56,7 @@ Theo README của gói, có hai tệp chính:
 | `pkg/df_bg.wasm` (dưới base hoặc dưới `v2/`) | Module WASM (có bật SIMD ở các phiên bản hỗ trợ) |
 | `models/DeepFilterNet3_onnx.tar.gz` | Gói mô hình DeepFilterNet3 từ kho nguồn gốc |
 
-Đường dẫn kho nguồn gốc: [DeepFilterNet3_onnx.tar.gz](https://github.com/Rikorose/DeepFilterNet/blob/main/models/DeepFilterNet3_onnx.tar.gz). Lưu ý rằng CDN chỉ phân phối **trọng số và mã nhị phân**, hoàn toàn không tiếp nhận âm thanh người dùng; mọi bước suy luận đều diễn ra cục bộ trên thiết bị, không bao giờ thêm tính năng tải PCM lên máy chủ “để gỡ lỗi” trên bản sản phẩm.
+Đường dẫn kho nguồn gốc: DeepFilterNet3_onnx.tar.gz. Lưu ý rằng CDN chỉ phân phối **trọng số và mã nhị phân**, hoàn toàn không tiếp nhận âm thanh người dùng; mọi bước suy luận đều diễn ra cục bộ trên thiết bị, không bao giờ thêm tính năng tải PCM lên máy chủ “để gỡ lỗi” trên bản sản phẩm.
 
 Trong cặp tệp này, đồ thị ONNX (định dạng trao đổi đồ thị) nằm trong tệp `.tar.gz`, còn tối ưu SIMD (một lệnh xử lý nhiều dữ liệu) nằm trong tệp WASM; AudioWorklet (callback xử lý âm thanh trên luồng thời gian thực) chỉ bắt đầu hoạt động sau khi cả hai tệp đã tải xong.
 
@@ -203,7 +203,7 @@ https://example.com/df3/v2/models/DeepFilterNet3_onnx.tar.gz
 
 - README của gói, mục *Custom CDN*: [deepfilternet3-noise-filter](https://www.npmjs.com/package/deepfilternet3-noise-filter).
 - Tài liệu MDN về [HTTP caching](https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching) và [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS).
-- Gói mô hình nguồn gốc [DeepFilterNet3_onnx.tar.gz](https://github.com/Rikorose/DeepFilterNet/blob/main/models/DeepFilterNet3_onnx.tar.gz).
+- Gói mô hình nguồn gốc DeepFilterNet3_onnx.tar.gz.
 - Chương 06 về lượng tử hóa, SIMD và quy trình đóng gói cho đúng cặp tệp này.
 
 ## Video tham khảo

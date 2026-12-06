@@ -208,7 +208,7 @@ print(f"remaining_ms={budget_ms - window_ms - hop_ms:.1f} rtf={8/20:.2f}")
 ## Further reading
 
 - WebRTC Audio Processing Module (APM) documentation — noise suppression overview.
-- Schröter et al., DeepFilterNet (arXiv:2110.05588), DeepFilterNet2 (arXiv:2205.05474), DeepFilterNet3 (arXiv:2305.08227) — introductions for why causal enhancement is the product problem. Repo: https://github.com/Rikorose/DeepFilterNet.
+- Schröter et al., DeepFilterNet (arXiv:2110.05588), DeepFilterNet2 (arXiv:2205.05474), DeepFilterNet3 (arXiv:2305.08227) — introductions for why causal enhancement is the product problem.
 - DNS Challenge overview pages (dataset and track motivation).
 
 ## Video tham khảo

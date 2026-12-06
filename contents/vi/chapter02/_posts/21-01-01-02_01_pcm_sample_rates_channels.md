@@ -209,7 +209,7 @@ print("10 ms mono s16 @ 16 kHz", nbytes(0.010, 16000, 1, 2))
 - Oppenheim & Schafer, *Discrete-Time Signal Processing* — lấy mẫu và tần số Nyquist.
 - Tài liệu Web Audio về `AudioBuffer` và bộ đệm trong `AudioWorkletProcessor`.
 - Ràng buộc media track của WebRTC và tài liệu định dạng PCM.
-- Cấu hình định khung toàn băng của DeepFilterNet: [arXiv:2110.05588](https://arxiv.org/abs/2110.05588), [github.com/Rikorose/DeepFilterNet](https://github.com/Rikorose/DeepFilterNet).
+- Cấu hình định khung toàn băng của DeepFilterNet: [arXiv:2110.05588](https://arxiv.org/abs/2110.05588).
 
 ## Video tham khảo
 

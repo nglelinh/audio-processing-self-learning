@@ -122,7 +122,7 @@ Extract from docs/papers:
 
 Translate to ms and hops/s using Ch. 01–02 formulas before integration testing with `deepfilternet3-noise-filter` or ORT.
 
-**Published DeepFilterNet grid.** The framework is specified for rates up to 48 kHz, and the reported full-band setup uses $$N_{\mathrm{FFT}}=960$$ (20 ms at 48 kHz) with 50% overlap, so $$R=480$$ (10 ms). See Schröter et al., [arXiv:2110.05588](https://arxiv.org/abs/2110.05588), and the reference configuration in [Rikorose/DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) (`sr=48000`, `fft_size=960`, `hop_size=480`). The window is part of that checkpoint: whatever analysis/synthesis pair the library applies, hop and window must match the model. The npm package `deepfilternet3-noise-filter` 1.3.0 follows the same 48 kHz full-band contract. Swapping in a 16 kHz hop, a Blackman window, or a centered offline STFT does not “improve quality”; it feeds the ERB filterbank a different grid than the weights expect.
+**Published DeepFilterNet grid.** The framework is specified for rates up to 48 kHz, and the reported full-band setup uses $$N_{\mathrm{FFT}}=960$$ (20 ms at 48 kHz) with 50% overlap, so $$R=480$$ (10 ms). See Schröter et al., [arXiv:2110.05588](https://arxiv.org/abs/2110.05588), and the reference configuration in Rikorose/DeepFilterNet (`sr=48000`, `fft_size=960`, `hop_size=480`). The window is part of that checkpoint: whatever analysis/synthesis pair the library applies, hop and window must match the model. The npm package `deepfilternet3-noise-filter` 1.3.0 follows the same 48 kHz full-band contract. Swapping in a 16 kHz hop, a Blackman window, or a centered offline STFT does not “improve quality”; it feeds the ERB filterbank a different grid than the weights expect.
 
 That setup also reports a small convolutional look-ahead ($$l_{\mathrm{DNN}}=2$$ frames and $$l_{\mathrm{DF}}=1$$ frame). At a 10 ms hop those frames sit on top of the 20 ms window. Copy them from the checkpoint.
 
@@ -216,7 +216,7 @@ print("max abs error", err)
 
 ## Further reading
 
-- DeepFilterNet, DeepFilterNet2, DeepFilterNet3 papers — STFT, ERB, deep filtering sections. Start at [arXiv:2110.05588](https://arxiv.org/abs/2110.05588) and the reference code [github.com/Rikorose/DeepFilterNet](https://github.com/Rikorose/DeepFilterNet).
+- DeepFilterNet, DeepFilterNet2, DeepFilterNet3 papers — STFT, ERB, deep filtering sections. Start at [arXiv:2110.05588](https://arxiv.org/abs/2110.05588).
 - Julius O. Smith, *Spectral Audio Signal Processing* — STFT and ISTFT definitions consistent with the windows.
 - Oppenheim & Schafer — filter banks / STFT connections.
 

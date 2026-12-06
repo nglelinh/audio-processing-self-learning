@@ -197,7 +197,7 @@ Look at the crucial systems insight revealed by this table:
 
 - MDN, [AudioWorklet](https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet) and the `AudioWorkletProcessor.process` reference.
 - Lesson 05-01 for RTF and the 10 ms hop budget; lesson 05-03 for the ring that absorbs the 3.75 quanta.
-- [mezonai/mezon-noise-suppression](https://github.com/mezonai/mezon-noise-suppression) for `DeepFilterNoiseFilterProcessor` and `setSuppressionLevel` as a product surface, not as this lesson’s code.
+- mezonai/mezon-noise-suppression for `DeepFilterNoiseFilterProcessor` and `setSuppressionLevel` as a product surface, not as this lesson’s code.
 
 ## Video tham khảo
 

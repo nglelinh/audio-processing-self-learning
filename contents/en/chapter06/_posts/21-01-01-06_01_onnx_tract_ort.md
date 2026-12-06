@@ -177,8 +177,8 @@ Notice the trap: even though the tensor payload is only 3 KB, if a JS wrapper al
 ## Further reading
 
 - [ONNX Runtime documentation](https://onnxruntime.ai/docs/), including quantization and Web topics used in the next lessons.
-- [tract](https://github.com/sonos/tract), the Rust inference library named in the package’s 1.3.0 notes.
-- npm [`deepfilternet3-noise-filter`](https://www.npmjs.com/package/deepfilternet3-noise-filter) and the [repository](https://github.com/mezonai/mezon-noise-suppression). Optional instructor checkout, not a course edit target: `/Users/nguyenlelinh/ncc/mezon-noise-suppression`.
+- tract, the Rust inference library named in the package’s 1.3.0 notes.
+- npm [`deepfilternet3-noise-filter`](https://www.npmjs.com/package/deepfilternet3-noise-filter) and the repository. Optional instructor checkout, not a course edit target: `/Users/nguyenlelinh/ncc/mezon-noise-suppression`.
 - DeepFilterNet export discussions. Verify any community ONNX file before you depend on it.
 
 ## Video tham khảo

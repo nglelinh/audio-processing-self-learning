@@ -206,7 +206,7 @@ Notice that Chrome enforces a hard cap on simultaneous active `AudioContext` ins
 ## Further reading
 
 - LiveKit: [TrackProcessor / setProcessor on LocalAudioTrack](https://docs.livekit.io/transport/media/publish/), and the docs home [https://docs.livekit.io/](https://docs.livekit.io/).
-- [mezonai/mezon-noise-suppression](https://github.com/mezonai/mezon-noise-suppression) and the [npm package](https://www.npmjs.com/package/deepfilternet3-noise-filter).
+- mezonai/mezon-noise-suppression and the [npm package](https://www.npmjs.com/package/deepfilternet3-noise-filter).
 - Chapter 05 for the worklet quantum and Chapter 06 for SIMD compile failures during `init`.
 
 ## Video tham khảo

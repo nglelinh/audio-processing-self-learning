@@ -35,12 +35,10 @@ $ git push origin bugfix/chapter01-fix-typo
 
 ### (6) Open a Pull Request to `main` on GitHub. See GitHub Docs for details:
 
-- [Creating a pull request](<https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request>)
 
 ---
 
 ## 2. Requesting Content Changes
 
-- You can open an [Issue](https://github.com/your-username/your-repo-name/issues) on the GitHub repository.
 
 ---

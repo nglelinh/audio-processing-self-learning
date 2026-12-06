@@ -10,6 +10,5 @@ hidden: true
 ### Nguyen Le Linh
 
 - Email: nglelinh@gmail.com
-- GitHub: https://github.com/nglelinh
 
-For technical issues, open a GitHub issue on [audio-noise-suppression-self-learning](https://github.com/nglelinh/audio-noise-suppression-self-learning).
+For technical issues, open a GitHub issue on audio-noise-suppression-self-learning.

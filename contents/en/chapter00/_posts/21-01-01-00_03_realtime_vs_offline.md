@@ -196,7 +196,7 @@ print(f"quantum_ms={quantum_ms:.2f} quanta_per_hop={hop/128:.2f}")
 
 ## Further reading
 
-- DeepFilterNet2 (arXiv:2205.05474) and DeepFilterNet3 (arXiv:2305.08227) — real-time and causal sections. Code: https://github.com/Rikorose/DeepFilterNet.
+- DeepFilterNet2 (arXiv:2205.05474) and DeepFilterNet3 (arXiv:2305.08227) — real-time and causal sections.
 - WebRTC APM processing graph overview (where NS sits among AEC/AGC).
 - MDN AudioWorklet documentation (callback timing constraints).
 

@@ -168,8 +168,8 @@ PY
 
 - Schröter et al., ICASSP 2022, [arXiv:2110.05588](https://arxiv.org/abs/2110.05588).
 - Schröter et al., DeepFilterNet2, IWAENC 2022, [arXiv:2205.05474](https://arxiv.org/abs/2205.05474).
-- Schröter et al., Interspeech 2023, [arXiv:2305.08227](https://arxiv.org/abs/2305.08227) (README dự án gắn trích dẫn này với DeepFilterNet3). Kho mã nguồn: [Rikorose/DeepFilterNet](https://github.com/Rikorose/DeepFilterNet).
-- Valin, [arXiv:1709.08243](https://arxiv.org/abs/1709.08243), [xiph/rnnoise](https://github.com/xiph/rnnoise); tài liệu tổng quan DNS Challenge cho quy ước trộn dữ liệu.
+- Schröter et al., Interspeech 2023, [arXiv:2305.08227](https://arxiv.org/abs/2305.08227) (README dự án gắn trích dẫn này với DeepFilterNet3). Kho mã nguồn: Rikorose/DeepFilterNet.
+- Valin, [arXiv:1709.08243](https://arxiv.org/abs/1709.08243), xiph/rnnoise; tài liệu tổng quan DNS Challenge cho quy ước trộn dữ liệu.
 
 ## Video tham khảo
 

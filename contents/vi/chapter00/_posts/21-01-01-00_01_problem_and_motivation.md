@@ -190,7 +190,7 @@ print(f"remaining_ms={budget_ms - window_ms - hop_ms:.1f} rtf={8/20:.2f}")
 ## Đọc thêm
 
 - Tài liệu WebRTC Audio Processing Module (APM) — mục noise suppression.
-- Schröter và cộng sự, DeepFilterNet (arXiv:2110.05588), DeepFilterNet2 (arXiv:2205.05474), DeepFilterNet3 (arXiv:2305.08227) — phần mở đầu giải thích vì sao khử nhiễu nhân quả là một bài toán sản phẩm. Kho mã nguồn: https://github.com/Rikorose/DeepFilterNet.
+- Schröter và cộng sự, DeepFilterNet (arXiv:2110.05588), DeepFilterNet2 (arXiv:2205.05474), DeepFilterNet3 (arXiv:2305.08227) — phần mở đầu giải thích vì sao khử nhiễu nhân quả là một bài toán sản phẩm.
 - Trang tổng quan DNS Challenge (bộ dữ liệu và các hạng mục đánh giá).
 
 ## Video tham khảo

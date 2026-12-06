@@ -55,7 +55,7 @@ From the package README:
 | `pkg/df_bg.wasm` under the base or under `v2/` | SIMD WASM glue for versions that enable it |
 | `models/DeepFilterNet3_onnx.tar.gz` | Upstream DeepFilterNet3 archive |
 
-Upstream pointer: [DeepFilterNet3_onnx.tar.gz](https://github.com/Rikorose/DeepFilterNet/blob/main/models/DeepFilterNet3_onnx.tar.gz). The CDN serves **weights and code**, not user audio. Inference stays on device. Do not add an upload of PCM “for debugging” on a production client.
+Upstream pointer: DeepFilterNet3_onnx.tar.gz. The CDN serves **weights and code**, not user audio. Inference stays on device. Do not add an upload of PCM “for debugging” on a production client.
 
 ## Configuring the base
 
@@ -207,7 +207,7 @@ Even better: if you store the pre-compiled `WebAssembly.Module` (where supported
 
 - Package README, Custom CDN: [deepfilternet3-noise-filter](https://www.npmjs.com/package/deepfilternet3-noise-filter).
 - MDN [HTTP caching](https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching) and [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS).
-- Upstream [DeepFilterNet3_onnx.tar.gz](https://github.com/Rikorose/DeepFilterNet/blob/main/models/DeepFilterNet3_onnx.tar.gz).
+- Upstream DeepFilterNet3_onnx.tar.gz.
 - Chapter 06 for quantization, SIMD, and packaging of the same pair.
 
 ## Video tham khảo

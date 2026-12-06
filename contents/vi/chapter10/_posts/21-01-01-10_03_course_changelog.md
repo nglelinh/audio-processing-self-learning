@@ -63,11 +63,11 @@ bundle exec jekyll serve
 bundle exec jekyll build
 ```
 
-Địa chỉ trang xuất bản là `https://nglelinh.github.io/audio-processing-self-learning/`. Nếu chèn hình bằng đường dẫn tương đối thay vì `site.imgurl`, ảnh có thể hiển thị trên máy cục bộ nhưng bị lỗi 404 khi xuất bản. Sau khi build xong, hãy mở thử một bài thuộc Chương 08 và một bài thuộc Chương 10 để xác nhận URL ảnh đều chứa `/audio-processing-self-learning/img/generated/`.
+Địa chỉ trang xuất bản là `https://audio-processing-self-learning.pages.dev/`. Nếu chèn hình bằng đường dẫn tương đối thay vì `site.imgurl`, ảnh có thể hiển thị trên máy cục bộ nhưng bị lỗi 404 khi xuất bản. Sau khi build xong, hãy mở thử một bài thuộc Chương 08 và một bài thuộc Chương 10 để xác nhận URL ảnh đều chứa `/audio-processing-self-learning/img/generated/`.
 
 ## Quản trị nội dung và ranh giới kho sản phẩm
 
-Mọi thay đổi về khung chương trình cần được ghi nhận trong `COURSE_OUTLINE.md`. Quy ước trích dẫn chuẩn được lưu trong `AGENTS.md`, xoay quanh các nguồn chính thức: DeepFilterNet (cùng DeepFilterNet2/3), DNS Challenge, WebRTC APM, SpeexDSP, RNNoise, SI-SDR, DNSMOS, ONNX Runtime và `tract` (các tên mô hình khảo sát chỉ giữ ở mức điểm tên). Các bài học chỉ tham khảo tài liệu công khai của [mezonai/mezon-noise-suppression](https://github.com/mezonai/mezon-noise-suppression) và không nhận bản vá trực tiếp tại đó; mọi thử nghiệm của học viên đều thực hiện trên nhánh fork cá nhân hoặc thư mục `capstone/`.
+Mọi thay đổi về khung chương trình cần được ghi nhận trong `COURSE_OUTLINE.md`. Quy ước trích dẫn chuẩn được lưu trong `AGENTS.md`, xoay quanh các nguồn chính thức: DeepFilterNet (cùng DeepFilterNet2/3), DNS Challenge, WebRTC APM, SpeexDSP, RNNoise, SI-SDR, DNSMOS, ONNX Runtime và `tract` (các tên mô hình khảo sát chỉ giữ ở mức điểm tên). Các bài học chỉ tham khảo tài liệu công khai của mezonai/mezon-noise-suppression và không nhận bản vá trực tiếp tại đó; mọi thử nghiệm của học viên đều thực hiện trên nhánh fork cá nhân hoặc thư mục `capstone/`.
 
 ## Mẫu phiếu theo dõi bảo trì (Issue)
 

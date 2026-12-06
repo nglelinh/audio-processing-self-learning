@@ -109,7 +109,7 @@ Bộ giải mã đường bao chỉ cần xuất 32 độ lợi thay vì 481 (t�
 
 Các tap lọc chỉ được phép truy cập các khung nằm trong giới hạn nhìn trước đã khai báo. Trạng thái ẩn của GRU, bộ chuẩn hóa trượt 1 giây và bộ đệm các khung phổ quá khứ đều là trạng thái streaming (bài 05-04); việc xóa chúng giữa cuộc gọi sẽ gây tiếng lách tách hoặc lọt một đoạn nhiễu ngắn.
 
-Cấu hình và trọng số chính thức nằm tại [Rikorose/DeepFilterNet](https://github.com/Rikorose/DeepFilterNet). Công cụ dòng lệnh `deepFilter` trong gói `deepfilternet` mặc định sử dụng trọng số DeepFilterNet3, còn bản biên dịch Rust `deep-filter` yêu cầu tệp WAV 48 kHz. Gói npm `deepfilternet3-noise-filter` ([mezonai/mezon-noise-suppression](https://github.com/mezonai/mezon-noise-suppression)) chạy đồ thị ONNX/WASM trong AudioWorklet (`DeepFilterNet3Core`, `DeepFilterNoiseFilterProcessor`) và không cam kết khớp từng bit với CLI.
+Cấu hình và trọng số chính thức nằm tại Rikorose/DeepFilterNet. Công cụ dòng lệnh `deepFilter` trong gói `deepfilternet` mặc định sử dụng trọng số DeepFilterNet3, còn bản biên dịch Rust `deep-filter` yêu cầu tệp WAV 48 kHz. Gói npm `deepfilternet3-noise-filter` (mezonai/mezon-noise-suppression) chạy đồ thị ONNX/WASM trong AudioWorklet (`DeepFilterNet3Core`, `DeepFilterNoiseFilterProcessor`) và không cam kết khớp từng bit với CLI.
 
 ## Danh mục kiểm tra trước khi gọi một hệ thống là DeepFilterNet
 
@@ -178,7 +178,7 @@ PY
 
 - Schröter et al., ICASSP 2022, [arXiv:2110.05588](https://arxiv.org/abs/2110.05588) — độ lợi ERB, deep filtering và bảng số liệu 1,778 M tham số / 0,348 GMAC.
 - Mack & Habets, “Deep Filtering,” *IEEE Signal Processing Letters*, 2020 — nền tảng bộ lọc phức đa khung được DeepFilterNet kế thừa.
-- README tại [Rikorose/DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) cho hướng dẫn CLI `deepFilter` và model card.
+- README tại Rikorose/DeepFilterNet cho hướng dẫn CLI `deepFilter` và model card.
 - Bài tiếp theo: những thay đổi cốt lõi của DeepFilterNet2 và trích dẫn năm 2023 gắn với DeepFilterNet3.
 
 ## Video tham khảo

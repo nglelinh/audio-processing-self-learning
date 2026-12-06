@@ -215,7 +215,7 @@ print(peak64, peak512, fs / n_win, fs / 512)
 
 - Oppenheim & Schafer — relationships among DTFT/DFS/DFT.
 - Julius O. Smith, *Mathematics of the DFT*, https://ccrma.stanford.edu/~jos/mdft/ — DFT, DTFT, and zero-padding.
-- DeepFilterNet (arXiv:2110.05588) and the reference repo https://github.com/Rikorose/DeepFilterNet for the frame length the weights actually saw. RNNoise’s public docs are the classical comparison for a smaller FFT.
+- DeepFilterNet (arXiv:2110.05588) and the reference repo for the frame length the weights actually saw. RNNoise’s public docs are the classical comparison for a smaller FFT.
 
 ## Video tham khảo
 

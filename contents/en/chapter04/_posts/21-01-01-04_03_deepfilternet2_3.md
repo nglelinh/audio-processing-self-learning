@@ -64,7 +64,7 @@ The Voicebank+Demand row labeled DeepFilterNet3 is PESQ 3.17, CSIG 4.34, CBAK 3.
 
 ### Wrapper, ONNX, rooms
 
-`deepfilternet3-noise-filter` 1.3.0 ([mezonai/mezon-noise-suppression](https://github.com/mezonai/mezon-noise-suppression)) runs ONNX/WASM in an AudioWorklet: `DeepFilterNet3Core`, `DeepFilterNoiseFilterProcessor`, suppression 0–100 via `setSuppressionLevel`. Do not claim bit-exact agreement with the CLI or the paper table. A wrapper that changes hop, look-ahead, or sample rate is a different system.
+`deepfilternet3-noise-filter` 1.3.0 (mezonai/mezon-noise-suppression) runs ONNX/WASM in an AudioWorklet: `DeepFilterNet3Core`, `DeepFilterNoiseFilterProcessor`, suppression 0–100 via `setSuppressionLevel`. Do not claim bit-exact agreement with the CLI or the paper table. A wrapper that changes hop, look-ahead, or sample rate is a different system.
 
 Export is PyTorch → ONNX → ONNX Runtime, WASM, or tract → AudioWorklet or a native callback. The GRU state must be a graph input and output. A dynamic axis that eats the whole file is an offline model. The first paper’s simulated RT60 stops at 1 s. Over-suppression in a real room is often that data gap. Listen (Chapter 08) before you grow the net.
 
@@ -114,8 +114,8 @@ PY
 
 - Schröter et al., DeepFilterNet2, IWAENC 2022, [arXiv:2205.05474](https://arxiv.org/abs/2205.05474).
 - Schröter et al., Interspeech 2023, [arXiv:2305.08227](https://arxiv.org/abs/2305.08227), the README’s DeepFilterNet3 citation.
-- [Rikorose/DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) for checkpoints and `deepFilter`.
-- [mezonai/mezon-noise-suppression](https://github.com/mezonai/mezon-noise-suppression) for the AudioWorklet packaging only.
+- Rikorose/DeepFilterNet for checkpoints and `deepFilter`.
+- mezonai/mezon-noise-suppression for the AudioWorklet packaging only.
 
 ## Video tham khảo
 

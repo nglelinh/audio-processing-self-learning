@@ -222,7 +222,7 @@ print("RTF if process() takes 12 ms", rtf(12.0, hop_ms))
 
 ## Further reading
 
-- DeepFilterNet real-time framing, [arXiv:2110.05588](https://arxiv.org/abs/2110.05588) and [github.com/Rikorose/DeepFilterNet](https://github.com/Rikorose/DeepFilterNet).
+- DeepFilterNet real-time framing, [arXiv:2110.05588](https://arxiv.org/abs/2110.05588).
 - WebRTC APM overview: [modules/audio_processing](https://webrtc.googlesource.com/src/+/refs/heads/main/modules/audio_processing/).
 - MDN AudioWorklet performance guidance — quanta versus your hop.
 

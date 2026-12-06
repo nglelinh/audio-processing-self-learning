@@ -170,7 +170,7 @@ double-prefix risk
 
 - README của gói, mục *Custom CDN Configuration*: [deepfilternet3-noise-filter](https://www.npmjs.com/package/deepfilternet3-noise-filter).
 - [Tài liệu ONNX Runtime](https://onnxruntime.ai/docs/) về định dạng tệp mô hình đã tối ưu hóa.
-- Tệp trọng số gốc [DeepFilterNet3_onnx.tar.gz](https://github.com/Rikorose/DeepFilterNet/blob/main/models/DeepFilterNet3_onnx.tar.gz).
+- Tệp trọng số gốc DeepFilterNet3_onnx.tar.gz.
 - Chương 07 về quy trình nạp mô hình qua `TrackProcessor` của LiveKit và chính sách xử lý khi CDN gặp sự cố.
 
 ## Video tham khảo

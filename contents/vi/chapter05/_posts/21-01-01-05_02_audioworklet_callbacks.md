@@ -187,7 +187,7 @@ PY
 
 - MDN, [AudioWorklet](https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet) và tài liệu tham chiếu `AudioWorkletProcessor.process`.
 - Bài 05-01 về RTF và ngân sách hop 10 ms; bài 05-03 về ring buffer dùng để hấp thụ độ lệch 3,75 quantum mỗi hop.
-- Kho mã [mezonai/mezon-noise-suppression](https://github.com/mezonai/mezon-noise-suppression) tham khảo giao diện sản phẩm với `DeepFilterNoiseFilterProcessor` và `setSuppressionLevel` (không phải mã nguồn của bài học này).
+- Kho mã mezonai/mezon-noise-suppression tham khảo giao diện sản phẩm với `DeepFilterNoiseFilterProcessor` và `setSuppressionLevel` (không phải mã nguồn của bài học này).
 
 ## Video tham khảo
 

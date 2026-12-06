@@ -206,7 +206,7 @@ print(f"ffts_per_s={ffts_per_s:.0f} algo_delay_ms={win_ms:.1f}")
 
 ## Further reading
 
-- DeepFilterNet (arXiv:2110.05588), DeepFilterNet2 (arXiv:2205.05474), DeepFilterNet3 (arXiv:2305.08227) — STFT and real-time configuration sections. Reference code: https://github.com/Rikorose/DeepFilterNet.
+- DeepFilterNet (arXiv:2110.05588), DeepFilterNet2 (arXiv:2205.05474), DeepFilterNet3 (arXiv:2305.08227) — STFT and real-time configuration sections.
 - MDN AudioWorkletProcessor documentation.
 - WebRTC APM overview (processing in framed blocks).
 

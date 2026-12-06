@@ -88,7 +88,7 @@ AudioWorklet (callback xử lý âm thanh trên luồng thời gian thực) chí
 
 ### Tệp tài nguyên
 
-Tệp `df_bg.wasm` là bản dựng WASM (WebAssembly — mã nhị phân chạy trong trình duyệt) được biên dịch bằng `wasm-pack` (có bật cờ SIMD từ bản ≥ 1.2.0), đi kèm gói mô hình nguồn gốc `DeepFilterNet3_onnx.tar.gz`. Ghi chú phát hành bản 1.3.0 nêu việc nâng cấp `tract` lên **0.23.3** cho đường WASM này. Cấu trúc đường dẫn CDN (mạng phân phối nội dung) được trình bày chi tiết ở bài 07-03. Kho mã nguồn: [mezonai/mezon-noise-suppression](https://github.com/mezonai/mezon-noise-suppression).
+Tệp `df_bg.wasm` là bản dựng WASM (WebAssembly — mã nhị phân chạy trong trình duyệt) được biên dịch bằng `wasm-pack` (có bật cờ SIMD từ bản ≥ 1.2.0), đi kèm gói mô hình nguồn gốc `DeepFilterNet3_onnx.tar.gz`. Ghi chú phát hành bản 1.3.0 nêu việc nâng cấp `tract` lên **0.23.3** cho đường WASM này. Cấu trúc đường dẫn CDN (mạng phân phối nội dung) được trình bày chi tiết ở bài 07-03. Kho mã nguồn: mezonai/mezon-noise-suppression.
 
 Lưu ý rằng SIMD (một lệnh xử lý nhiều dữ liệu) là thuộc tính của tệp nhị phân WASM khi biên dịch, không phải một tham số truyền vào constructor.
 
@@ -236,10 +236,10 @@ setProcessor -> LiveKit LocalAudioTrack
 
 ## Đọc thêm
 
-- Trang npm [deepfilternet3-noise-filter](https://www.npmjs.com/package/deepfilternet3-noise-filter) và kho [GitHub](https://github.com/mezonai/mezon-noise-suppression).
-- Dự án gốc [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet), bao gồm bài báo Schröter và cộng sự (ICASSP 2022, arXiv:2110.05588).
+- Trang npm [deepfilternet3-noise-filter](https://www.npmjs.com/package/deepfilternet3-noise-filter) và kho GitHub.
+- Dự án gốc DeepFilterNet, bao gồm bài báo Schröter và cộng sự (ICASSP 2022, arXiv:2110.05588).
 - Tài liệu LiveKit về [TrackProcessor / setProcessor on LocalAudioTrack](https://docs.livekit.io/transport/media/publish/).
-- [tract](https://github.com/sonos/tract) và [ONNX Runtime](https://onnxruntime.ai/docs/) cho tầng runtime ở Chương 06.
+- tract và [ONNX Runtime](https://onnxruntime.ai/docs/) cho tầng runtime ở Chương 06.
 
 ## Video tham khảo
 

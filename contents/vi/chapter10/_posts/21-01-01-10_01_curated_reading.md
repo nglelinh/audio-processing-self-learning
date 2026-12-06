@@ -28,24 +28,19 @@ Sau bài học này, bạn sẽ chọn được 3 liên kết từ danh mục ch
 - Schröter, Escalante-B., Rosenkranz, Maier. *“DeepFilterNet: A Low Complexity Speech Enhancement Framework for Full-Band Audio based on Deep Filtering.”* ICASSP 2022. <https://arxiv.org/abs/2110.05588>
 - Schröter và cộng sự. *“DeepFilterNet2: Towards Real-Time Speech Enhancement on Embedded Devices for Full-Band Audio.”* <https://arxiv.org/abs/2205.05474> (bài báo Interspeech 2023 sau này trích dẫn công trình này theo hội nghị IWAENC 2022).
 - Schröter, Escalante-B., Rosenkranz, Maier. *“DeepFilterNet: Perceptually Motivated Real-Time Speech Enhancement.”* Interspeech 2023. <https://arxiv.org/abs/2305.08227> — đây là trích dẫn của mô hình DeepFilterNet3 mà README kho gốc sử dụng (các bảng kết quả bên trong gọi tên DeepFilterNet3 dù tiêu đề bài báo không thêm số “3”).
-- Mã nguồn và hướng dẫn gói trọng số mô hình: <https://github.com/Rikorose/DeepFilterNet>
 
 **Các mô hình nền tảng và runtime suy luận:**
 
-- RNNoise: <https://github.com/xiph/rnnoise> và Valin, *“A Hybrid DSP/Deep Learning Approach to Real-Time Full-Band Speech Enhancement,”* <https://arxiv.org/abs/1709.08243>
+- RNNoise: Valin, *“A Hybrid DSP/Deep Learning Approach to Real-Time Full-Band Speech Enhancement,”* <https://arxiv.org/abs/1709.08243>
 - WebRTC APM: <https://webrtc.googlesource.com/src/+/refs/heads/main/modules/audio_processing/>
-- SpeexDSP: <https://github.com/xiph/speexdsp>
 - Tài liệu ONNX Runtime: <https://onnxruntime.ai/docs/>
-- Thư viện suy luận Rust `tract`: <https://github.com/sonos/tract>
 
 **Đánh giá chất lượng và tích hợp sản phẩm:**
 
 - Le Roux, Wisdom, Erdogan, Hershey. *“SDR – Half-baked or Well Done?”* ICASSP 2019 — nền tảng của SI-SDR (không thay thế kiểm thử lắng nghe).
-- Dữ liệu và mô hình nền DNS Challenge: <https://github.com/microsoft/DNS-Challenge>
 - DNSMOS / DNSMOS P.835: Reddy, Gopal, Cutler (Interspeech 2021 và ICASSP 2022) — bộ dự đoán không xâm nhập; khóa học không đặt ngưỡng điểm đạt chính thức.
 - Tài liệu LiveKit: <https://docs.livekit.io/>
 - Gói npm `deepfilternet3-noise-filter` 1.3.0: <https://www.npmjs.com/package/deepfilternet3-noise-filter>
-- Kho mã nguồn sản phẩm (chỉ dùng để đọc tham khảo, không gửi bản vá bài tập vào đây): <https://github.com/mezonai/mezon-noise-suppression>
 
 ## Mẫu thẻ đọc tài liệu
 

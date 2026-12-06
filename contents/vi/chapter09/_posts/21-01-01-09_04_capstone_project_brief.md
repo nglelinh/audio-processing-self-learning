@@ -11,7 +11,7 @@ lesson_type: required
 draft: false
 ---
 
-Dự án cuối khóa (capstone) gồm một bản thiết kế hoàn chỉnh, một bản demo có số liệu đo đạc trên tập mẫu nhỏ và một câu chuyện tích hợp API công khai có cơ sở bảo vệ rõ ràng. Dự án không phải bản vá gửi trực tiếp vào kho sản phẩm chung [mezonai/mezon-noise-suppression](https://github.com/mezonai/mezon-noise-suppression); bạn cần triển khai trên nhánh fork cá nhân hoặc trong cấu trúc thư mục `capstone/` được tạo ở bài lab này.
+Dự án cuối khóa (capstone) gồm một bản thiết kế hoàn chỉnh, một bản demo có số liệu đo đạc trên tập mẫu nhỏ và một câu chuyện tích hợp API công khai có cơ sở bảo vệ rõ ràng. Dự án không phải bản vá gửi trực tiếp vào kho sản phẩm chung mezonai/mezon-noise-suppression; bạn cần triển khai trên nhánh fork cá nhân hoặc trong cấu trúc thư mục `capstone/` được tạo ở bài lab này.
 
 ![Bản đồ đánh giá cho báo cáo capstone]({{ site.imgurl }}/generated/eval-metric-map.png)
 

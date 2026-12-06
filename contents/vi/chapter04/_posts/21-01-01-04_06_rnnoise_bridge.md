@@ -13,7 +13,7 @@ draft: false
 
 Năm 2017, giữa làn sóng mạng học sâu hàng chục triệu tham số đòi hỏi GPU đắt tiền, kỹ sư âm thanh Jean-Marc Valin (đồng tác giả codec Opus) đặt ra một câu hỏi táo bạo: *nếu ta để DSP cổ điển làm phần việc mà toán học đã giải rất tốt — chia băng tần cảm thụ và lọc lược cao độ — rồi chỉ giao cho một mạng nơ-ron tí hon đúng việc duy nhất mà DSP luôn chật vật (ước lượng độ lợi từng băng theo ngữ cảnh), thì kết quả sẽ nhẹ đến mức nào?* Câu trả lời là **RNNoise**: chỉ 87.503 trọng số, nằm gọn trong bộ nhớ đệm L2 và chạy trên CPU laptop với vỏn vẹn 1,3% tải một nhân!
 
-**RNNoise** (Jean-Marc Valin, arXiv:1709.08243; [xiph/rnnoise](https://github.com/xiph/rnnoise)) kết hợp tầng tiền xử lý theo băng Bark, một bộ lọc lược cao độ (pitch comb filter) và một mạng GRU nhỏ dự đoán 22 hệ số độ lợi. Dù không đạt mức điểm Voicebank+Demand như DeepFilterNet3 (PESQ 3,17 trong arXiv:2305.08227), RNNoise minh họa trọn vẹn cùng một triết lý kiến trúc — ước lượng đường bao thô kết hợp tầng xử lý họa âm — với các con số đủ nhỏ để bạn kiểm chứng trực tiếp bằng tay.
+**RNNoise** (Jean-Marc Valin, arXiv:1709.08243; xiph/rnnoise) kết hợp tầng tiền xử lý theo băng Bark, một bộ lọc lược cao độ (pitch comb filter) và một mạng GRU nhỏ dự đoán 22 hệ số độ lợi. Dù không đạt mức điểm Voicebank+Demand như DeepFilterNet3 (PESQ 3,17 trong arXiv:2305.08227), RNNoise minh họa trọn vẹn cùng một triết lý kiến trúc — ước lượng đường bao thô kết hợp tầng xử lý họa âm — với các con số đủ nhỏ để bạn kiểm chứng trực tiếp bằng tay.
 
 **Mạch bài học:** Triết lý lai DSP + Học sâu của Valin → Kiến thức cần nhớ (Thang Bark & cửa sổ Vorbis, Bộ lọc lược cao độ, Hàm mất mát nén mũ & làm mượt độ lợi) → 22 băng Bark & 42 đặc trưng đầu vào → Kiến trúc GRU 215 đơn vị & ngân sách 40 Mflop/s → Giải thích tính tay trọn vẹn độ lợi $$g_b$$, hệ số lược $$\alpha_b$$, hàm mất mát và 3 bước làm mượt → So sánh DF3, Mini-lab và Bài tập.
 
@@ -172,7 +172,6 @@ PY
 ## Đọc thêm
 
 - Valin, “A Hybrid DSP/Deep Learning Approach to Real-Time Full-Band Speech Enhancement,” [arXiv:1709.08243](https://arxiv.org/abs/1709.08243) (công bố tại IEEE MMSP 2018 và được DeepFilterNet trích dẫn).
-- Mã nguồn và trọng số lượng tử hóa 8-bit: [github.com/xiph/rnnoise](https://github.com/xiph/rnnoise).
 - Bộ khử MMSE của SpeexDSP — mốc đối chiếu cổ điển trong cùng bài báo.
 - Schröter et al., [arXiv:2110.05588](https://arxiv.org/abs/2110.05588) và [arXiv:2205.05474](https://arxiv.org/abs/2205.05474) — đối chiếu 32 băng ERB và bảng PESQ 2,33 so với 3,08.
 

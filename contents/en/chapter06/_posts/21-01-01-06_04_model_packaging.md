@@ -178,7 +178,7 @@ Add a `0.45 MB` Brotli-compressed WASM SIMD runtime, and the entire INT8 package
 
 - Package README, Custom CDN Configuration: [deepfilternet3-noise-filter](https://www.npmjs.com/package/deepfilternet3-noise-filter).
 - [ONNX Runtime documentation](https://onnxruntime.ai/docs/) on optimized model artifacts.
-- Upstream archive [DeepFilterNet3_onnx.tar.gz](https://github.com/Rikorose/DeepFilterNet/blob/main/models/DeepFilterNet3_onnx.tar.gz).
+- Upstream archive DeepFilterNet3_onnx.tar.gz.
 - Chapter 07 for LiveKit `TrackProcessor` loading and CDN failure policy.
 
 ## Video tham khảo

@@ -227,7 +227,7 @@ print("10 ms mono s16 @ 16 kHz", nbytes(0.010, 16000, 1, 2))
 - Oppenheim & Schafer, *Discrete-Time Signal Processing* — sampling and the Nyquist frequency.
 - Web Audio API `AudioBuffer` / `AudioWorkletProcessor` buffer formats.
 - WebRTC media track constraints and PCM notes.
-- DeepFilterNet full-band framing: [arXiv:2110.05588](https://arxiv.org/abs/2110.05588), [github.com/Rikorose/DeepFilterNet](https://github.com/Rikorose/DeepFilterNet).
+- DeepFilterNet full-band framing: [arXiv:2110.05588](https://arxiv.org/abs/2110.05588).
 
 ## Video tham khảo
 

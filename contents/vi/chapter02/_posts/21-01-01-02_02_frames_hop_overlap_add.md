@@ -227,7 +227,7 @@ print("peak deviation", float(np.max(np.abs(mid - mid[0]))))
 
 - Oppenheim & Schafer — STFT, dãy bộ lọc (filterbank) và OLA.
 - Julius O. Smith, *Spectral Audio Signal Processing* — điều kiện COLA và các đồng nhất thức của cửa sổ Hann.
-- Cấu hình định khung DeepFilterNet: [arXiv:2110.05588](https://arxiv.org/abs/2110.05588), [github.com/Rikorose/DeepFilterNet](https://github.com/Rikorose/DeepFilterNet).
+- Cấu hình định khung DeepFilterNet: [arXiv:2110.05588](https://arxiv.org/abs/2110.05588).
 
 ## Video tham khảo
 

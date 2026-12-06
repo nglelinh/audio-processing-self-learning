@@ -46,24 +46,19 @@ DeepFilterNet family:
 - Schröter, Escalante-B., Rosenkranz, Maier. “DeepFilterNet: A Low Complexity Speech Enhancement Framework for Full-Band Audio based on Deep Filtering.” ICASSP 2022. <https://arxiv.org/abs/2110.05588>
 - Schröter et al. “DeepFilterNet2: Towards Real-Time Speech Enhancement on Embedded Devices for Full-Band Audio.” <https://arxiv.org/abs/2205.05474> (the later Interspeech 2023 write-up cites this paper as IWAENC 2022).
 - Schröter, Escalante-B., Rosenkranz, Maier. “DeepFilterNet: Perceptually Motivated Real-Time Speech Enhancement.” Interspeech 2023. <https://arxiv.org/abs/2305.08227> — this is the DeepFilterNet3 model citation used by the upstream README. The results table in that paper names DeepFilterNet3; the paper title itself does not add a “3.”
-- Code and model archive instructions: <https://github.com/Rikorose/DeepFilterNet>
 
 Teaching bridges and runtimes:
 
-- RNNoise: <https://github.com/xiph/rnnoise> and Valin, “A Hybrid DSP/Deep Learning Approach to Real-Time Full-Band Speech Enhancement,” <https://arxiv.org/abs/1709.08243>
+- RNNoise: Valin, “A Hybrid DSP/Deep Learning Approach to Real-Time Full-Band Speech Enhancement,” <https://arxiv.org/abs/1709.08243>
 - WebRTC APM: <https://webrtc.googlesource.com/src/+/refs/heads/main/modules/audio_processing/>
-- SpeexDSP: <https://github.com/xiph/speexdsp>
 - ONNX Runtime docs: <https://onnxruntime.ai/docs/>
-- tract: <https://github.com/sonos/tract>
 
 Evaluation and product:
 
 - Le Roux, Wisdom, Erdogan, Hershey. “SDR – Half-baked or Well Done?” ICASSP 2019. Use it for SI-SDR, not as a listening test.
-- DNS Challenge data and baselines: <https://github.com/microsoft/DNS-Challenge>
 - DNSMOS / DNSMOS P.835: Reddy, Gopal, Cutler, Interspeech 2021 and ICASSP 2022. Non-intrusive. No official score threshold lives in this course.
 - LiveKit docs: <https://docs.livekit.io/>
 - npm `deepfilternet3-noise-filter` 1.3.0: <https://www.npmjs.com/package/deepfilternet3-noise-filter>
-- Product repo (read, do not submit course patches here): <https://github.com/mezonai/mezon-noise-suppression>
 
 ## Card template
 

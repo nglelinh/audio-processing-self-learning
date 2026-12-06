@@ -84,7 +84,7 @@ Chapters **01** and **02** are first-class modules (seven lessons each), not a D
 
 Aligned artifacts named in this course:
 
-- Repository: https://github.com/mezonai/mezon-noise-suppression (`mezonai/mezon-noise-suppression`)
+- Repository: (`mezonai/mezon-noise-suppression`)
 - npm package: `deepfilternet3-noise-filter` **1.3.0**
 - Public classes named on that surface: `DeepFilterNet3Core`, `DeepFilterNoiseFilterProcessor`
 - Public control: `setSuppressionLevel(0–100)`
@@ -193,7 +193,7 @@ for p95_ms in (6.0, 12.0):
 
 1. No DSP and no WebAudio means the full path. Strong DSP and new neural SE means the fast path, including the 01-07 checklist rather than a total skip.
 2. The seven titles are the `title:` fields of `contents/en/chapter01/_posts/`, orders 1 through 7, from continuous Fourier intuition through the pitfalls checklist.
-3. DeepFilterNet arXiv:2110.05588, DeepFilterNet2 arXiv:2205.05474, DeepFilterNet3 arXiv:2305.08227, plus the public README at https://github.com/mezonai/mezon-noise-suppression. The reference implementation is https://github.com/Rikorose/DeepFilterNet.
+3. DeepFilterNet arXiv:2110.05588, DeepFilterNet2 arXiv:2205.05474, DeepFilterNet3 arXiv:2305.08227.
 4. Name the machine, the rate (48 kHz full-band if you mean the product default), mono or the downmix rule, and a tail statistic such as p95 RTF. “Sounds cleaner” is not the criterion.
 
 ## Further reading

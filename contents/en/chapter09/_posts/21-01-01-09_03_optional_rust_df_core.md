@@ -59,7 +59,7 @@ Suggested milestones, in order:
 
 1. **Passthrough backend.** `process` returns the input samples. The README title says passthrough. Tests check length and a copy, not a noise floor.
 2. **Asset errors.** A missing tar or ONNX path fails with a clear error. It does not silently pass audio and print “enhanced.”
-3. **Load a real runtime.** [tract](https://github.com/sonos/tract) or ONNX Runtime ([onnxruntime.ai/docs](https://onnxruntime.ai/docs/)) runs the same DeepFilterNet3 archive the CDN serves. Upstream [libDF](https://github.com/Rikorose/DeepFilterNet) is the other honest option. Pick one and pin the version.
+3. **Load a real runtime.** tract or ONNX Runtime ([onnxruntime.ai/docs](https://onnxruntime.ai/docs/)) runs the same DeepFilterNet3 archive the CDN serves. Upstream libDF is the other honest option. Pick one and pin the version.
 4. **Framing.** Document hop, window, and sample rate next to the WASM path. Do not invent a private Mezon API to do it.
 5. **Golden files.** One noisy wav through the public WASM path, one through your CLI. Compare with SI-SDR **between the two estimates**, after alignment, and report the float. Also listen. High SI-SDR between them means they match each other, not that either matches clean speech.
 6. **Stop conditions.** If you only finished step 1, the demo script says “passthrough, noise suppression is not running.”

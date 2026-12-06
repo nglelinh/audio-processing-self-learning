@@ -161,8 +161,8 @@ for shape in [(1, 3, 224, 224), (1, 1, 96), (96,)]:
 ## Đọc thêm
 
 - [Tài liệu ONNX Runtime](https://onnxruntime.ai/docs/), bao gồm các phần về lượng tử hóa và triển khai Web dùng ở các bài kế tiếp.
-- [tract](https://github.com/sonos/tract), thư viện suy luận viết bằng Rust được đề cập trong ghi chú phát hành bản 1.3.0.
-- Gói npm [`deepfilternet3-noise-filter`](https://www.npmjs.com/package/deepfilternet3-noise-filter) và [kho mã nguồn](https://github.com/mezonai/mezon-noise-suppression).
+- tract, thư viện suy luận viết bằng Rust được đề cập trong ghi chú phát hành bản 1.3.0.
+- Gói npm [`deepfilternet3-noise-filter`](https://www.npmjs.com/package/deepfilternet3-noise-filter) và kho mã nguồn.
 - Các thảo luận về xuất mô hình DeepFilterNet sang ONNX (luôn tự kiểm chứng tệp ONNX từ cộng đồng trước khi sử dụng).
 
 ## Video tham khảo

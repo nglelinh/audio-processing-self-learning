@@ -11,7 +11,7 @@ lesson_type: required
 draft: false
 ---
 
-A single SI-SDR mean is how enhancement papers get quoted and how products get surprised. The Microsoft DNS Challenge ([microsoft/DNS-Challenge](https://github.com/microsoft/DNS-Challenge)) is the public pattern this course copies in miniature: synthetic pairs where intrusive metrics are legal, real recordings where they are not, a listening slice, and a systems column so realtime software cannot hide behind a quality table. Challenge editions change their metric menus. Pin the year or the paper you follow. Do not claim you “beat the DNS Challenge” unless you ran that year’s blind set with that year’s protocol.
+A single SI-SDR mean is how enhancement papers get quoted and how products get surprised. The Microsoft DNS Challenge (microsoft/DNS-Challenge) is the public pattern this course copies in miniature: synthetic pairs where intrusive metrics are legal, real recordings where they are not, a listening slice, and a systems column so realtime software cannot hide behind a quality table. Challenge editions change their metric menus. Pin the year or the paper you follow. Do not claim you “beat the DNS Challenge” unless you ran that year’s blind set with that year’s protocol.
 
 ![Evaluation map: intrusive SI-SDR, non-intrusive DNSMOS, and listening tests]({{ site.imgurl }}/generated/eval-metric-map.png)
 

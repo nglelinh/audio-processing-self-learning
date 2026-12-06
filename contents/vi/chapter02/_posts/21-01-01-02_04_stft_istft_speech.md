@@ -136,7 +136,7 @@ Bài kiểm thử đơn vị bắt buộc trước khi bật mô hình: cho tín
 
 Khi đọc tài liệu hoặc bài báo, hãy trích xuất đầy đủ: $$f_s$$, dạng cửa sổ và độ dài $$L$$ / kích thước FFT $$N$$, bước nhảy hop $$R$$, số khung nhìn trước nhân quả và giả định mono. Sau đó quy đổi sang mili giây và số hop/giây bằng các công thức của Chương 01–02 trước khi tích hợp `deepfilternet3-noise-filter` hay ONNX Runtime.
 
-**Lưới STFT đã công bố của DeepFilterNet.** Framework hỗ trợ tần số lấy mẫu lên đến 48 kHz; cấu hình toàn băng công bố sử dụng $$N_{\mathrm{FFT}}=960$$ (20 ms ở 48 kHz) với chồng lấp 50%, tức $$R=480$$ (10 ms) — xem Schröter và cộng sự ([arXiv:2110.05588](https://arxiv.org/abs/2110.05588)) cùng cấu hình tham chiếu tại [Rikorose/DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) (`sr=48000`, `fft_size=960`, `hop_size=480`). Hàm cửa sổ gắn liền với checkpoint đã huấn luyện nên hop và cửa sổ phải khớp tuyệt đối. Gói npm `deepfilternet3-noise-filter` 1.3.0 cũng tuân theo giao ước toàn băng 48 kHz này. Việc tự ý đổi sang hop 16 kHz, cửa sổ Blackman hay STFT ngoại tuyến căn giữa không hề "tăng chất lượng" mà sẽ cung cấp cho dãy lọc ERB một lưới khác hẳn lưới mà trọng số đã học.
+**Lưới STFT đã công bố của DeepFilterNet.** Framework hỗ trợ tần số lấy mẫu lên đến 48 kHz; cấu hình toàn băng công bố sử dụng $$N_{\mathrm{FFT}}=960$$ (20 ms ở 48 kHz) với chồng lấp 50%, tức $$R=480$$ (10 ms) — xem Schröter và cộng sự ([arXiv:2110.05588](https://arxiv.org/abs/2110.05588)) cùng cấu hình tham chiếu tại Rikorose/DeepFilterNet (`sr=48000`, `fft_size=960`, `hop_size=480`). Hàm cửa sổ gắn liền với checkpoint đã huấn luyện nên hop và cửa sổ phải khớp tuyệt đối. Gói npm `deepfilternet3-noise-filter` 1.3.0 cũng tuân theo giao ước toàn băng 48 kHz này. Việc tự ý đổi sang hop 16 kHz, cửa sổ Blackman hay STFT ngoại tuyến căn giữa không hề "tăng chất lượng" mà sẽ cung cấp cho dãy lọc ERB một lưới khác hẳn lưới mà trọng số đã học.
 
 Cấu hình công bố đó cũng ghi nhận độ trễ nhìn trước tích chập nhỏ ($$l_{\mathrm{DNN}}=2$$ khung và $$l_{\mathrm{DF}}=1$$ khung). Với hop 10 ms, các khung nhìn trước này cộng thêm vào độ trễ của cửa sổ 20 ms — hãy đối chiếu trực tiếp với cấu hình của checkpoint cụ thể.
 
@@ -201,7 +201,7 @@ print("max abs error", err)
 
 ## Đọc thêm
 
-- Các bài báo DeepFilterNet, DeepFilterNet2, DeepFilterNet3 về STFT, đặc trưng ERB và deep filtering: bắt đầu tại [arXiv:2110.05588](https://arxiv.org/abs/2110.05588) và kho mã [github.com/Rikorose/DeepFilterNet](https://github.com/Rikorose/DeepFilterNet).
+- Các bài báo DeepFilterNet, DeepFilterNet2, DeepFilterNet3 về STFT, đặc trưng ERB và deep filtering: bắt đầu tại [arXiv:2110.05588](https://arxiv.org/abs/2110.05588).
 - Julius O. Smith, *Spectral Audio Signal Processing* — định nghĩa cặp STFT/ISTFT khớp hàm cửa sổ.
 - Oppenheim & Schafer — mối liên hệ giữa dãy bộ lọc (filter bank) và STFT.
 

@@ -11,7 +11,7 @@ lesson_type: required
 draft: false
 ---
 
-**RNNoise** (Jean-Marc Valin, arXiv:1709.08243; [xiph/rnnoise](https://github.com/xiph/rnnoise)) is a Bark-band front-end, a pitch comb, and a small GRU that emits 22 gains. It does not match the DeepFilterNet3 Voicebank+Demand row (PESQ 3.17 in arXiv:2305.08227). It teaches the same shape — coarse bands plus a harmonic stage — with numbers you can check by hand.
+**RNNoise** (Jean-Marc Valin, arXiv:1709.08243; xiph/rnnoise) is a Bark-band front-end, a pitch comb, and a small GRU that emits 22 gains. It does not match the DeepFilterNet3 Voicebank+Demand row (PESQ 3.17 in arXiv:2305.08227). It teaches the same shape — coarse bands plus a harmonic stage — with numbers you can check by hand.
 
 ![DeepFilterNet ERB path, used here as the contrast to RNNoise’s 22 Bark bands and GRU gains]({{ site.imgurl }}/generated/deepfilternet-erb.png)
 
@@ -178,7 +178,6 @@ Look at how a Bark band gain works on one band (say Band 5 covering bins $$k=12\
 ## Further reading
 
 - Valin, “A Hybrid DSP/Deep Learning Approach to Real-Time Full-Band Speech Enhancement,” [arXiv:1709.08243](https://arxiv.org/abs/1709.08243). Published as the 2018 IEEE MMSP paper cited by DeepFilterNet.
-- Source and the 8-bit weights: [github.com/xiph/rnnoise](https://github.com/xiph/rnnoise).
 - SpeexDSP’s MMSE suppressor, the classical baseline in that paper.
 - Schröter et al., [arXiv:2110.05588](https://arxiv.org/abs/2110.05588) and [arXiv:2205.05474](https://arxiv.org/abs/2205.05474), for the 32-band ERB contrast and the PESQ 2.33 versus 3.08 table.
 

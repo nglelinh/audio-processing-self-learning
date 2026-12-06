@@ -95,7 +95,7 @@ Trên bảng Voicebank+Demand, DeepFilterNet3 ghi nhận PESQ 3,17, CSIG 4,34, C
 
 ### Gói bọc, xuất ONNX và điều kiện phòng thực tế
 
-Gói npm `deepfilternet3-noise-filter` 1.3.0 ([mezonai/mezon-noise-suppression](https://github.com/mezonai/mezon-noise-suppression)) chạy ONNX/WASM trong AudioWorklet với bề mặt API gồm `DeepFilterNet3Core`, `DeepFilterNoiseFilterProcessor` và mức khử 0–100 qua `setSuppressionLevel`. Không nên giả định đầu ra khớp từng bit với CLI hay bảng bài báo; bất kỳ sự thay đổi nào về hop, look-ahead hay tần số lấy mẫu đều tạo thành một hệ thống khác.
+Gói npm `deepfilternet3-noise-filter` 1.3.0 (mezonai/mezon-noise-suppression) chạy ONNX/WASM trong AudioWorklet với bề mặt API gồm `DeepFilterNet3Core`, `DeepFilterNoiseFilterProcessor` và mức khử 0–100 qua `setSuppressionLevel`. Không nên giả định đầu ra khớp từng bit với CLI hay bảng bài báo; bất kỳ sự thay đổi nào về hop, look-ahead hay tần số lấy mẫu đều tạo thành một hệ thống khác.
 
 Chuỗi xuất mô hình điển hình là PyTorch → ONNX → ONNX Runtime / WASM / `tract` → AudioWorklet hoặc callback native, trong đó trạng thái ẩn GRU phải được truyền tường minh như đầu vào và đầu ra của đồ thị (một đồ thị trục động nạp cả tệp chỉ là mô hình ngoại tuyến). Vì dữ liệu mô phỏng RT60 của bài báo đầu dừng ở 1 giây, hiện tượng khử quá mức trong phòng thực tế vang lớn thường bắt nguồn từ khoảng trống dữ liệu này — hãy nghe kiểm tra (Chương 08) trước khi tăng kích thước mạng.
 
@@ -145,8 +145,8 @@ PY
 
 - Schröter et al., DeepFilterNet2, IWAENC 2022, [arXiv:2205.05474](https://arxiv.org/abs/2205.05474).
 - Schröter et al., Interspeech 2023, [arXiv:2305.08227](https://arxiv.org/abs/2305.08227) (trích dẫn DeepFilterNet3 trong README).
-- [Rikorose/DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) cho checkpoint và công cụ `deepFilter`.
-- [mezonai/mezon-noise-suppression](https://github.com/mezonai/mezon-noise-suppression) cho phần đóng gói AudioWorklet.
+- Rikorose/DeepFilterNet cho checkpoint và công cụ `deepFilter`.
+- mezonai/mezon-noise-suppression cho phần đóng gói AudioWorklet.
 
 ## Video tham khảo
 

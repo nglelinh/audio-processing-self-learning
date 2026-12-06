@@ -142,7 +142,7 @@ print(f"ffts_per_s={ffts_per_s:.0f} algo_delay_ms={win_ms:.1f}")
 
 ## Đọc thêm
 
-- DeepFilterNet (arXiv:2110.05588), DeepFilterNet2 (arXiv:2205.05474), DeepFilterNet3 (arXiv:2305.08227) — các mục về cấu hình STFT và vận hành thời gian thực. Kho mã tham chiếu: https://github.com/Rikorose/DeepFilterNet.
+- DeepFilterNet (arXiv:2110.05588), DeepFilterNet2 (arXiv:2205.05474), DeepFilterNet3 (arXiv:2305.08227) — các mục về cấu hình STFT và vận hành thời gian thực.
 - Tài liệu MDN về `AudioWorkletProcessor`.
 - Tổng quan WebRTC APM (cơ chế xử lý theo khối khung).
 

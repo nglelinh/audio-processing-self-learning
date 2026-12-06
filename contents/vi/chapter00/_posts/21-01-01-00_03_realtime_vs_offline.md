@@ -157,7 +157,7 @@ print(f"quantum_ms={quantum_ms:.2f} quanta_per_hop={hop/128:.2f}")
 
 ## Đọc thêm
 
-- DeepFilterNet2 (arXiv:2205.05474) và DeepFilterNet3 (arXiv:2305.08227) — các mục về thiết kế thời gian thực / nhân quả. Mã nguồn: https://github.com/Rikorose/DeepFilterNet.
+- DeepFilterNet2 (arXiv:2205.05474) và DeepFilterNet3 (arXiv:2305.08227) — các mục về thiết kế thời gian thực / nhân quả.
 - Tài liệu tổng quan đồ thị xử lý của WebRTC APM.
 - Tài liệu MDN về AudioWorklet (ràng buộc thời gian của callback).
 

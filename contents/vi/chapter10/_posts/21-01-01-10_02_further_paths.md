@@ -23,7 +23,7 @@ Sau bài học này, bạn sẽ chọn được một trong ba hướng đi (DSP
 
 ## Hướng A — Đào sâu xử lý tín hiệu số (DSP) cổ điển
 
-Tự cài đặt lại phép cộng chồng lấp (overlap-add) cho đến khi tín hiệu sóng sin được khôi phục trong đúng dung sai bạn in ra. Đọc mã nguồn SpeexDSP (<https://github.com/xiph/speexdsp>) hoặc WebRTC APM (<https://webrtc.googlesource.com/src/+/refs/heads/main/modules/audio_processing/>) đủ sâu để phân định rõ vai trò của khối khử nhiễu tách biệt khỏi khối khử vọng (AEC). Trên một bản thu stereo tự ghi, phân tích một tình huống thất bại của kỹ thuật tạo chùm tia (beamforming) — ví dụ người nói lệch trục hoặc micro tham chiếu bị nhiễu — mà không cần tự tuyên bố một thuật toán mới.
+Tự cài đặt lại phép cộng chồng lấp (overlap-add) cho đến khi tín hiệu sóng sin được khôi phục trong đúng dung sai bạn in ra. Đọc mã nguồn SpeexDSP hoặc WebRTC APM (<https://webrtc.googlesource.com/src/+/refs/heads/main/modules/audio_processing/>) đủ sâu để phân định rõ vai trò của khối khử nhiễu tách biệt khỏi khối khử vọng (AEC). Trên một bản thu stereo tự ghi, phân tích một tình huống thất bại của kỹ thuật tạo chùm tia (beamforming) — ví dụ người nói lệch trục hoặc micro tham chiếu bị nhiễu — mà không cần tự tuyên bố một thuật toán mới.
 
 **Sản phẩm hoàn thành:** Tệp ghi chú `path-a/when-classical.md` phân tích một trường hợp cụ thể nơi cổng phổ đơn giản hoặc bộ lọc khuếch đại kiểu Wiener vượt trội mô hình mạng nặng về RTF mà không làm suy giảm kết quả nghe thử (chỉ ghi SI-SDR nếu có bản gốc sạch).
 

@@ -96,7 +96,6 @@ Chương **01** và **02** là hai học phần trọng tâm (mỗi chương g�
 
 ### Ngữ cảnh Mezon (thông tin công khai)
 
-- Kho mã nguồn: https://github.com/mezonai/mezon-noise-suppression
 - Gói npm: `deepfilternet3-noise-filter` **1.3.0**
 - Các lớp công khai trên bề mặt API: `DeepFilterNet3Core`, `DeepFilterNoiseFilterProcessor`
 - Tham số điều khiển công khai: `setSuppressionLevel(0–100)`
@@ -157,7 +156,7 @@ for p95_ms in (6.0, 12.0):
 
 1. Nếu chưa có nền tảng DSP và WebAudio, nên đi theo lộ trình đầy đủ. Nếu đã vững DSP nhưng mới làm quen với neural SE, có thể đi theo lộ trình rút gọn nhưng vẫn nên đọc danh mục kiểm tra 01-07 thay vì bỏ hẳn.
 2. Bảy tiêu đề tương ứng với trường `title:` trong `contents/en/chapter01/_posts/`, theo thứ tự từ 1 đến 7 (từ trực giác Fourier liên tục đến danh mục các bẫy thường gặp).
-3. Ba bài báo arXiv:2110.05588, arXiv:2205.05474, arXiv:2305.08227, cùng tệp README tại https://github.com/mezonai/mezon-noise-suppression. Kho mã tham chiếu: https://github.com/Rikorose/DeepFilterNet.
+3. Ba bài báo arXiv:2110.05588, arXiv:2205.05474, arXiv:2305.08227.
 4. Tiêu chí cần ghi rõ cấu hình máy thử nghiệm, tần số lấy mẫu (48 kHz toàn băng nếu bám cấu hình mặc định của sản phẩm), chế độ mono hoặc quy tắc downmix, và một chỉ số phân vị đuôi như p95 RTF. Nhận xét cảm tính như "nghe sạch hơn" không phải là tiêu chí nghiệm thu.
 
 ## Đọc thêm

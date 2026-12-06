@@ -80,11 +80,11 @@ bundle exec jekyll serve
 bundle exec jekyll build
 ```
 
-The published site is `https://nglelinh.github.io/audio-processing-self-learning/`. A figure that uses a relative path without `site.imgurl` will work on one of those hosts and 404 on the other. After a build, open one Chapter 08 page and one Chapter 10 page and confirm the image request URL contains `/audio-processing-self-learning/img/generated/`.
+The published site is `https://audio-processing-self-learning.pages.dev/`. A figure that uses a relative path without `site.imgurl` will work on one of those hosts and 404 on the other. After a build, open one Chapter 08 page and one Chapter 10 page and confirm the image request URL contains `/audio-processing-self-learning/img/generated/`.
 
 ## Advisor loop and the product boundary
 
-Record syllabus requests in `COURSE_OUTLINE.md`. Citation rules live in `AGENTS.md`: DeepFilterNet and DeepFilterNet2/3, the DNS Challenge, WebRTC APM, SpeexDSP, RNNoise, SI-SDR, DNSMOS, ONNX Runtime, and tract. Survey names stay names. Course tasks read [mezonai/mezon-noise-suppression](https://github.com/mezonai/mezon-noise-suppression). They do not require `/Users/nguyenlelinh/ncc/mezon-noise-suppression`, and they do not take patches there. Students experiment in a personal fork or in `capstone/`.
+Record syllabus requests in `COURSE_OUTLINE.md`. Citation rules live in `AGENTS.md`: DeepFilterNet and DeepFilterNet2/3, the DNS Challenge, WebRTC APM, SpeexDSP, RNNoise, SI-SDR, DNSMOS, ONNX Runtime, and tract. Survey names stay names. Course tasks read mezonai/mezon-noise-suppression. They do not require `/Users/nguyenlelinh/ncc/mezon-noise-suppression`, and they do not take patches there. Students experiment in a personal fork or in `capstone/`.
 
 ## Maintenance issue template
 

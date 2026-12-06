@@ -11,7 +11,7 @@ lesson_type: required
 draft: false
 ---
 
-The capstone is a written design, a measured demo on a small clip set, and a public-API story you can defend. It is not a patch to the shared product repository [mezonai/mezon-noise-suppression](https://github.com/mezonai/mezon-noise-suppression). Work in a personal fork or in the `capstone/` tree this lab creates. The instructor path `/Users/nguyenlelinh/ncc/mezon-noise-suppression` is optional local context, not a required checkout and not a place to invent files.
+The capstone is a written design, a measured demo on a small clip set, and a public-API story you can defend. It is not a patch to the shared product repository mezonai/mezon-noise-suppression. Work in a personal fork or in the `capstone/` tree this lab creates. The instructor path `/Users/nguyenlelinh/ncc/mezon-noise-suppression` is optional local context, not a required checkout and not a place to invent files.
 
 ![Evaluation map for the capstone report]({{ site.imgurl }}/generated/eval-metric-map.png)
 

@@ -194,7 +194,7 @@ print("\n".join(f"{i}. {step}" for i, step in enumerate(order, 1)))
 ## Đọc thêm
 
 - Tài liệu LiveKit: [TrackProcessor / setProcessor on LocalAudioTrack](https://docs.livekit.io/transport/media/publish/) và trang chủ [https://docs.livekit.io/](https://docs.livekit.io/).
-- Kho mã nguồn [mezonai/mezon-noise-suppression](https://github.com/mezonai/mezon-noise-suppression) và trang [gói npm](https://www.npmjs.com/package/deepfilternet3-noise-filter).
+- Kho mã nguồn mezonai/mezon-noise-suppression và trang [gói npm](https://www.npmjs.com/package/deepfilternet3-noise-filter).
 - Chương 05 về nhịp quantum của AudioWorklet và Chương 06 về lỗi biên dịch SIMD trong `init`.
 
 ## Video tham khảo

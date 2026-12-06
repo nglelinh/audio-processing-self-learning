@@ -130,8 +130,8 @@ PY
 
 - Schröter et al., ICASSP 2022, [arXiv:2110.05588](https://arxiv.org/abs/2110.05588).
 - Schröter et al., DeepFilterNet2, IWAENC 2022, [arXiv:2205.05474](https://arxiv.org/abs/2205.05474).
-- Schröter et al., Interspeech 2023, [arXiv:2305.08227](https://arxiv.org/abs/2305.08227); the README associates this citation with DeepFilterNet3. Code: [Rikorose/DeepFilterNet](https://github.com/Rikorose/DeepFilterNet).
-- Valin, [arXiv:1709.08243](https://arxiv.org/abs/1709.08243), [xiph/rnnoise](https://github.com/xiph/rnnoise). DNS Challenge overviews for the mixture protocol.
+- Schröter et al., Interspeech 2023, [arXiv:2305.08227](https://arxiv.org/abs/2305.08227); the README associates this citation with DeepFilterNet3. Code: Rikorose/DeepFilterNet.
+- Valin, [arXiv:1709.08243](https://arxiv.org/abs/1709.08243), xiph/rnnoise. DNS Challenge overviews for the mixture protocol.
 
 ## Video tham khảo
 

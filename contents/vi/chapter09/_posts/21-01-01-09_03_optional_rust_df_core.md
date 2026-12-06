@@ -42,7 +42,7 @@ Các mốc triển khai gợi ý theo thứ tự:
 
 1. **Backend passthrough.** Hàm `process` trả về nguyên vẹn mẫu đầu vào. Dòng đầu tệp README ghi rõ trạng thái `passthrough`; các bài kiểm thử chỉ xác nhận độ dài và tính toàn vẹn bản sao, không kiểm tra mức giảm nhiễu.
 2. **Bắt lỗi thiếu tài nguyên.** Khi thiếu đường dẫn tệp `.tar.gz` hoặc `.onnx`, chương trình phải dừng và báo lỗi rõ ràng, không âm thầm cho âm thanh đi thẳng rồi in thông báo “enhanced”.
-3. **Nạp runtime suy luận thực.** Dùng [tract](https://github.com/sonos/tract) hoặc ONNX Runtime ([onnxruntime.ai/docs](https://onnxruntime.ai/docs/)) để chạy cùng gói mô hình DeepFilterNet3 mà CDN phục vụ; lựa chọn thực tế còn lại là [libDF](https://github.com/Rikorose/DeepFilterNet) từ kho nguồn gốc. Hãy chọn một phương án và cố định phiên bản.
+3. **Nạp runtime suy luận thực.** Dùng tract hoặc ONNX Runtime ([onnxruntime.ai/docs](https://onnxruntime.ai/docs/)) để chạy cùng gói mô hình DeepFilterNet3 mà CDN phục vụ; lựa chọn thực tế còn lại là libDF từ kho nguồn gốc. Hãy chọn một phương án và cố định phiên bản.
 4. **Đồng bộ cấu hình khung.** Ghi rõ độ dài hop, kích thước cửa sổ và tần số lấy mẫu song song với bản WASM, không tự đặt thêm API nội bộ cho Mezon.
 5. **Đối chiếu trên tệp chuẩn.** Cho cùng một tệp WAV nhiễu đi qua luồng WASM công khai và qua CLI Rust của bạn, căn chỉnh độ trễ rồi tính SI-SDR **giữa hai tín hiệu đầu ra**, báo cáo giá trị thực và nghe thử. Lưu ý: SI-SDR cao giữa hai bản đầu ra chỉ chứng minh chúng khớp nhau, chưa tự chứng minh bản nào khớp giọng sạch.
 6. **Điểm dừng trung thực.** Nếu bạn chỉ hoàn thành tới bước 1, kịch bản demo phải nói rõ “passthrough, noise suppression is not running”.

@@ -68,7 +68,7 @@ The envelope decoder emits 32 gains, not 481 ($$32/481\approx 0.067$$). The fine
 
 Taps may only touch frames inside the declared look-ahead. GRU state, the 1 s normalizer, and the past spectra are streaming state (05-04). Zeroing them mid-call is a click or a short noise burst.
 
-Configs and weights: [Rikorose/DeepFilterNet](https://github.com/Rikorose/DeepFilterNet). The `deepfilternet` package’s `deepFilter` CLI defaults to DeepFilterNet3 weights. The Rust `deep-filter` binary expects 48 kHz wav. The npm package `deepfilternet3-noise-filter` ([mezonai/mezon-noise-suppression](https://github.com/mezonai/mezon-noise-suppression)) runs ONNX/WASM in an AudioWorklet (`DeepFilterNet3Core`, `DeepFilterNoiseFilterProcessor`) and is not bit-exact with the CLI.
+Configs and weights: Rikorose/DeepFilterNet. The `deepfilternet` package’s `deepFilter` CLI defaults to DeepFilterNet3 weights. The Rust `deep-filter` binary expects 48 kHz wav. The npm package `deepfilternet3-noise-filter` (mezonai/mezon-noise-suppression) runs ONNX/WASM in an AudioWorklet (`DeepFilterNet3Core`, `DeepFilterNoiseFilterProcessor`) and is not bit-exact with the CLI.
 
 ## Checklist before you call it DeepFilterNet
 
@@ -137,7 +137,7 @@ PY
 
 - Schröter et al., ICASSP 2022, [arXiv:2110.05588](https://arxiv.org/abs/2110.05588). ERB gains, deep filtering, the 1.778 M / 0.348 GMAC table.
 - Mack and Habets, “Deep Filtering,” IEEE Signal Processing Letters, 2020, as cited by that paper: the complex multi-frame filter DeepFilterNet adopts.
-- [Rikorose/DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) README for the `deepFilter` CLI and the model card.
+- Rikorose/DeepFilterNet README for the `deepFilter` CLI and the model card.
 - Next lesson: what DeepFilterNet2 and the DeepFilterNet3-associated 2023 citation change, at the same high level.
 
 ## Video tham khảo
