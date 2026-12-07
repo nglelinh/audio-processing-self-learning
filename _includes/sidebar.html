@@ -33,13 +33,6 @@
                 <summary class="sidebar-chapter-summary">
                   <a class="sidebar-chapter-link{% if page.url == node.url %} active{% endif %}" href="{{ node.url | absolute_url }}"{% if page.url == node.url %} aria-current="page"{% endif %}>
                     {{ node.chapter }}. {{ node.title }}
-                    {% if node.lesson_type %}
-                      {% if node.lesson_type == 'required' %}
-                        <span class="lesson-badge required">{% t required %}</span>
-                      {% elsif node.lesson_type == 'optional' %}
-                        <span class="lesson-badge optional">{% t optional %}</span>
-                      {% endif %}
-                    {% endif %}
                   </a>
                   <span class="sidebar-chapter-caret" aria-hidden="true"></span>
                 </summary>
