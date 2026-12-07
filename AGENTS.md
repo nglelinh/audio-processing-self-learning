@@ -18,14 +18,14 @@ Docker: `docker-compose up`
 
 ## Layout
 
-Same as `course-self-learning-template` / `rust-self-learning`:
+Same as `course-self-learning-template`:
 
 - `contents/{en,vi}/chapterXX/_posts/` — lessons
 - `home/_posts/` — introduction, contents, makers
 - `_config.yml` — titles, `baseurl: /audio-processing-self-learning`, author
 - `COURSE_OUTLINE.md` — advisor-facing module map
 
-## Front matter (match template / rust-self-learning)
+## Front matter (match template)
 
 ```yaml
 ---
