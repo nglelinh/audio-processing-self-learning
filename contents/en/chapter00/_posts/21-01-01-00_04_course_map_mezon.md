@@ -3,7 +3,6 @@ layout: post
 title: "00-04 Course map and Mezon product context"
 chapter: "00"
 order: 4
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter00

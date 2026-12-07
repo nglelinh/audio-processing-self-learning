@@ -3,7 +3,6 @@ layout: post
 title: "10-03 Duy trì khóa học này"
 chapter: "10"
 order: 3
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter10

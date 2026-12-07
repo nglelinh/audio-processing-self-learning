@@ -3,7 +3,6 @@ layout: post
 title: "02-03 Windowing and spectral leakage"
 chapter: "02"
 order: 3
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter02

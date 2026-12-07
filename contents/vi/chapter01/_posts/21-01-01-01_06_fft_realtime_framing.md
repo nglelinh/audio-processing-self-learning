@@ -3,7 +3,6 @@ layout: post
 title: "01-06 FFT trong audio khung thời gian thực"
 chapter: "01"
 order: 6
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter01

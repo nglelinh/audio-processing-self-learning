@@ -3,7 +3,6 @@ layout: post
 title: "00-01 Vì sao khử nhiễu thời gian thực quan trọng"
 chapter: "00"
 order: 1
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter00

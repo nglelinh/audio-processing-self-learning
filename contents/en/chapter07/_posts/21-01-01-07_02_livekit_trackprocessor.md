@@ -3,7 +3,6 @@ layout: post
 title: "07-02 LiveKit TrackProcessor patterns"
 chapter: "07"
 order: 2
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter07

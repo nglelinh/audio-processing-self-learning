@@ -3,7 +3,6 @@ layout: post
 title: "05-04 Streaming model state"
 chapter: "05"
 order: 4
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter05

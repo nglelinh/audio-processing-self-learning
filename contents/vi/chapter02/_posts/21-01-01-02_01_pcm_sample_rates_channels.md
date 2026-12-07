@@ -3,7 +3,6 @@ layout: post
 title: "02-01 PCM, tốc độ mẫu và kênh"
 chapter: "02"
 order: 1
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter02

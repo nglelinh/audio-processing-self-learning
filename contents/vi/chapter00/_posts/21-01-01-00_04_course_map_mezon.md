@@ -3,7 +3,6 @@ layout: post
 title: "00-04 Lộ trình khóa học và ngữ cảnh sản phẩm Mezon"
 chapter: "00"
 order: 4
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter00

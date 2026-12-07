@@ -3,7 +3,6 @@ layout: post
 title: "04-01 Tổng quan tăng cường tiếng nói bằng mạng nơ-ron"
 chapter: "04"
 order: 1
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter04

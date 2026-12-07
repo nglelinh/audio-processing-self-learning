@@ -3,7 +3,6 @@ layout: post
 title: "07-01 WebRTC insertion points"
 chapter: "07"
 order: 1
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter07

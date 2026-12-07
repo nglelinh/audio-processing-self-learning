@@ -3,7 +3,6 @@ layout: post
 title: "02-05 Filtering in time vs frequency"
 chapter: "02"
 order: 5
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter02

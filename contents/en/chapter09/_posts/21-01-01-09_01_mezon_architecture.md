@@ -3,7 +3,6 @@ layout: post
 title: "09-01 Mezon NS architecture tour"
 chapter: "09"
 order: 1
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter09

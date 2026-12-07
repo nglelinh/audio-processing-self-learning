@@ -3,7 +3,6 @@ layout: post
 title: "01-01 Continuous Fourier transform intuition"
 chapter: "01"
 order: 1
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter01

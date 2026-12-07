@@ -3,7 +3,6 @@ layout: post
 title: "Conventions"
 chapter: home
 order: 2
-owner: "Your Name"
 ---
 
 ## 1. Directory Convention
@@ -43,7 +42,6 @@ layout: post
 title: Quasi-Newton Methods
 chapter: "18"
 order: 1
-owner: "Your Name"
 lang: en
 categories:
 - chapter18

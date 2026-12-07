@@ -3,7 +3,6 @@ layout: post
 title: "01-04 DFT as matrix / orthonormal basis"
 chapter: "01"
 order: 4
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter01

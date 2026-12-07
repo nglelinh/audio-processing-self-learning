@@ -3,7 +3,6 @@ layout: post
 title: "02-02 Frames, hop size, and overlap-add"
 chapter: "02"
 order: 2
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter02

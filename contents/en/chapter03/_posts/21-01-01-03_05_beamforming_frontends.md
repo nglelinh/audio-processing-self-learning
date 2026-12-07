@@ -3,7 +3,6 @@ layout: post
 title: "03-05 Beamforming / GSC / IVA as front-ends"
 chapter: "03"
 order: 5
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter03

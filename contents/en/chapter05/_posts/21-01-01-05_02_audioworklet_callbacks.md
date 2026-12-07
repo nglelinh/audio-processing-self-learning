@@ -3,7 +3,6 @@ layout: post
 title: "05-02 AudioWorklet and audio callbacks"
 chapter: "05"
 order: 2
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter05

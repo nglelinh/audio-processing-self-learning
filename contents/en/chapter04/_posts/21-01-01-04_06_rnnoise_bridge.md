@@ -3,7 +3,6 @@ layout: post
 title: "04-06 RNNoise as a teaching bridge"
 chapter: "04"
 order: 6
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter04

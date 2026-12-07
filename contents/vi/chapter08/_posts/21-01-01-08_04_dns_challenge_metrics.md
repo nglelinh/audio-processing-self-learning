@@ -3,7 +3,6 @@ layout: post
 title: "08-04 Bộ metric kiểu DNS Challenge"
 chapter: "08"
 order: 4
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter08

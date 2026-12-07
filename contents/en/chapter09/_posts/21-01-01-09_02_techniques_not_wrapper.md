@@ -3,7 +3,6 @@ layout: post
 title: "09-02 Techniques beyond the npm wrapper"
 chapter: "09"
 order: 2
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter09

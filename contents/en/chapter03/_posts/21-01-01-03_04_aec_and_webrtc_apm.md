@@ -3,7 +3,6 @@ layout: post
 title: "03-04 AEC context and WebRTC APM"
 chapter: "03"
 order: 4
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter03

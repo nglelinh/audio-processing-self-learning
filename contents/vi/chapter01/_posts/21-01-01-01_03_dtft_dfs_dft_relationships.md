@@ -3,7 +3,6 @@ layout: post
 title: "01-03 Hệ thống quan hệ DTFT, DFS và DFT"
 chapter: "01"
 order: 3
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter01

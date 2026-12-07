@@ -33,7 +33,6 @@ layout: post
 title: "…"
 chapter: "XX"
 order: N
-owner: "Nguyen Le Linh"
 lang: en   # or vi
 categories:
   - chapterXX

@@ -3,7 +3,6 @@ layout: post
 title: "07-04 Mezon npm surface (techniques, not only wrapper)"
 chapter: "07"
 order: 4
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter07

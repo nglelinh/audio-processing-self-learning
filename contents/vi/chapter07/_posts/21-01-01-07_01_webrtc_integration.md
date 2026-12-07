@@ -3,7 +3,6 @@ layout: post
 title: "07-01 Điểm chèn trong WebRTC"
 chapter: "07"
 order: 1
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter07

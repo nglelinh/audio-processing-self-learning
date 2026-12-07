@@ -3,7 +3,6 @@ layout: post
 title: "04-04 Successors survey: DPDFNet, DeepFilterGAN, HDF-Net"
 chapter: "04"
 order: 4
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter04

@@ -3,7 +3,6 @@ layout: post
 title: "06-04 Packaging models for products"
 chapter: "06"
 order: 4
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter06

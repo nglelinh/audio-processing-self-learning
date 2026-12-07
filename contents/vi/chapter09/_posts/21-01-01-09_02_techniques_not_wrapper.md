@@ -3,7 +3,6 @@ layout: post
 title: "09-02 Kỹ thuật vượt qua npm wrapper"
 chapter: "09"
 order: 2
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter09

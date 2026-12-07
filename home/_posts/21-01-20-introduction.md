@@ -3,7 +3,6 @@ layout: post
 title: introduction
 order: 3
 chapter: home
-owner: Nguyen Le Linh
 ---
 
 # Welcome — Real-Time Audio Noise Suppression
@@ -38,4 +37,3 @@ Work is aligned with **Mezon** noise suppression: GitHub `mezonai/mezon-noise-su
 
 ## Feedback
 
-Contact Nguyen Le Linh (`nglelinh@gmail.com`).

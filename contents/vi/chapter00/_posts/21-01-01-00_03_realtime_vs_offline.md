@@ -3,7 +3,6 @@ layout: post
 title: "00-03 Khử nhiễu thời gian thực và offline"
 chapter: "00"
 order: 3
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter00

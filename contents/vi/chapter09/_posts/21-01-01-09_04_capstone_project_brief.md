@@ -3,7 +3,6 @@ layout: post
 title: "09-04 Đề bài capstone"
 chapter: "09"
 order: 4
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter09

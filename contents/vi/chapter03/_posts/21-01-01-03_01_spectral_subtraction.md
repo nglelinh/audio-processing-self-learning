@@ -3,7 +3,6 @@ layout: post
 title: "03-01 Spectral subtraction"
 chapter: "03"
 order: 1
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter03

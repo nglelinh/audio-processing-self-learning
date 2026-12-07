@@ -3,7 +3,6 @@ layout: post
 title: "09-05 Capstone checklist & demo day"
 chapter: "09"
 order: 5
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter09

@@ -3,7 +3,6 @@ layout: post
 title: "02-04 STFT / ISTFT for speech (DeepFilterNet tie-in)"
 chapter: "02"
 order: 4
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter02

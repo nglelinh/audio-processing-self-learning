@@ -3,7 +3,6 @@ layout: post
 title: "04-03 DeepFilterNet2 and DeepFilterNet3"
 chapter: "04"
 order: 3
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter04

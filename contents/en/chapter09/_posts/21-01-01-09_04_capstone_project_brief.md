@@ -3,7 +3,6 @@ layout: post
 title: "09-04 Capstone project brief"
 chapter: "09"
 order: 4
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter09

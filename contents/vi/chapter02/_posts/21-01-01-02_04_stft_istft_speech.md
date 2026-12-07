@@ -3,7 +3,6 @@ layout: post
 title: "02-04 STFT / ISTFT cho tiếng nói (nối DeepFilterNet)"
 chapter: "02"
 order: 4
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter02

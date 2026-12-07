@@ -3,7 +3,6 @@ layout: post
 title: "08-04 DNS Challenge-style metric suites"
 chapter: "08"
 order: 4
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter08

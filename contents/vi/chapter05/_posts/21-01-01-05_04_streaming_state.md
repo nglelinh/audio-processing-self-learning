@@ -3,7 +3,6 @@ layout: post
 title: "05-04 Trạng thái mô hình streaming"
 chapter: "05"
 order: 4
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter05

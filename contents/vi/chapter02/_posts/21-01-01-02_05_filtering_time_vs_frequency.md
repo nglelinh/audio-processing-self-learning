@@ -3,7 +3,6 @@ layout: post
 title: "02-05 Lọc miền thời gian và miền tần số"
 chapter: "02"
 order: 5
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter02

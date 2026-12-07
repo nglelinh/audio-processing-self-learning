@@ -3,7 +3,6 @@ layout: post
 title: "04-01 Neural speech enhancement overview"
 chapter: "04"
 order: 1
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter04

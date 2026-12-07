@@ -3,7 +3,6 @@ layout: post
 title: "01-05 Thuật toán FFT và độ phức tạp"
 chapter: "01"
 order: 5
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter01

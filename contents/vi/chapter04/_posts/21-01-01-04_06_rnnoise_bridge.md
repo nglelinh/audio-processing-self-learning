@@ -3,7 +3,6 @@ layout: post
 title: "04-06 RNNoise như cầu nối giảng dạy"
 chapter: "04"
 order: 6
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter04

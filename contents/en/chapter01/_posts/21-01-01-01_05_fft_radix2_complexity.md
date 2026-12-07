@@ -3,7 +3,6 @@ layout: post
 title: "01-05 FFT algorithms and complexity"
 chapter: "01"
 order: 5
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter01

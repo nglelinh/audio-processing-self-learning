@@ -3,7 +3,6 @@ layout: post
 title: "03-02 Bộ lọc Wiener cho tiếng nói"
 chapter: "03"
 order: 2
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter03

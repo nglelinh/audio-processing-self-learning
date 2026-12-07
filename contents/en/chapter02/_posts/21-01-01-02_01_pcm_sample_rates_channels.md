@@ -3,7 +3,6 @@ layout: post
 title: "02-01 PCM, sample rates, and channels"
 chapter: "02"
 order: 1
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter02

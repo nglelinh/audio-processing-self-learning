@@ -3,7 +3,6 @@ layout: post
 title: "10-02 Hướng học tiếp"
 chapter: "10"
 order: 2
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter10

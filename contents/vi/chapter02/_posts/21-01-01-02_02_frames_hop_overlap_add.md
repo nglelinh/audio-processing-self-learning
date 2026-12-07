@@ -3,7 +3,6 @@ layout: post
 title: "02-02 Frame, hop và overlap-add"
 chapter: "02"
 order: 2
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter02

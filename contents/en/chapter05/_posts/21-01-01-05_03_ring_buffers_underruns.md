@@ -3,7 +3,6 @@ layout: post
 title: "05-03 Ring buffers and underruns"
 chapter: "05"
 order: 3
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter05

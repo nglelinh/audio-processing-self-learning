@@ -3,7 +3,6 @@ layout: post
 title: "02-03 Cửa sổ và rò phổ"
 chapter: "02"
 order: 3
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter02

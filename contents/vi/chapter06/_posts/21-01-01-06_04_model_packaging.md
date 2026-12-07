@@ -3,7 +3,6 @@ layout: post
 title: "06-04 Đóng gói mô hình cho sản phẩm"
 chapter: "06"
 order: 4
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter06

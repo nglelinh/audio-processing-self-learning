@@ -3,7 +3,6 @@ layout: post
 title: "02-06 Spectrogram: đọc tiếng nói và nhiễu"
 chapter: "02"
 order: 6
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter02

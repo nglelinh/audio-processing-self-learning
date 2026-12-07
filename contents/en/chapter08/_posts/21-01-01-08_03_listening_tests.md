@@ -3,7 +3,6 @@ layout: post
 title: "08-03 Listening tests"
 chapter: "08"
 order: 3
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter08

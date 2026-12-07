@@ -3,7 +3,6 @@ layout: post
 title: "03-03 Theo dõi kiểu Kalman (trực giác)"
 chapter: "03"
 order: 3
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter03

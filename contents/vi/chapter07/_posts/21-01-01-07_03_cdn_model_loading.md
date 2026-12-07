@@ -3,7 +3,6 @@ layout: post
 title: "07-03 Tải mô hình qua CDN"
 chapter: "07"
 order: 3
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter07

@@ -3,7 +3,6 @@ layout: post
 title: "01-03 DTFT, DFS, and DFT relationships"
 chapter: "01"
 order: 3
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter01

@@ -3,7 +3,6 @@ layout: post
 title: "10-01 Curated reading list"
 chapter: "10"
 order: 1
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter10

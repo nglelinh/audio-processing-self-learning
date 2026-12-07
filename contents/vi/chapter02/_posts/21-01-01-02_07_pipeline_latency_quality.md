@@ -3,7 +3,6 @@ layout: post
 title: "02-07 Đánh đổi độ trễ và chất lượng của pipeline"
 chapter: "02"
 order: 7
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter02

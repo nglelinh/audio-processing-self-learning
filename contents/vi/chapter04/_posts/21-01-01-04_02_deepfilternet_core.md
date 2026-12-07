@@ -3,7 +3,6 @@ layout: post
 title: "04-02 DeepFilterNet: ý tưởng deep filtering"
 chapter: "04"
 order: 2
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter04

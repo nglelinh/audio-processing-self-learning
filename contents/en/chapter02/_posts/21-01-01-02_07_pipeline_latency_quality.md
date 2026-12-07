@@ -3,7 +3,6 @@ layout: post
 title: "02-07 Pipeline latency–quality tradeoffs"
 chapter: "02"
 order: 7
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter02

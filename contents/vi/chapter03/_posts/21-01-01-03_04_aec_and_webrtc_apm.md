@@ -3,7 +3,6 @@ layout: post
 title: "03-04 Ngữ cảnh AEC và WebRTC APM"
 chapter: "03"
 order: 4
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter03

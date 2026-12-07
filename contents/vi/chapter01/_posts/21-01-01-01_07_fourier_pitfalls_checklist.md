@@ -3,7 +3,6 @@ layout: post
 title: "01-07 Checklist bẫy Fourier cho kỹ sư"
 chapter: "01"
 order: 7
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter01

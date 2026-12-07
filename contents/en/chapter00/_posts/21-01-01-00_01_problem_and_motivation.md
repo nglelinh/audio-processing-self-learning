@@ -3,7 +3,6 @@ layout: post
 title: "00-01 Why real-time noise suppression matters"
 chapter: "00"
 order: 1
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter00

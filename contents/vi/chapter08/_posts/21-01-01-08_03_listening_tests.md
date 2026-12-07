@@ -3,7 +3,6 @@ layout: post
 title: "08-03 Kiểm thử lắng nghe"
 chapter: "08"
 order: 3
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter08

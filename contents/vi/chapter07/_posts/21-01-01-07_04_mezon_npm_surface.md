@@ -3,7 +3,6 @@ layout: post
 title: "07-04 Bề mặt npm Mezon (kỹ thuật, không chỉ wrapper)"
 chapter: "07"
 order: 4
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter07

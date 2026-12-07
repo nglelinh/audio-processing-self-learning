@@ -3,7 +3,6 @@ layout: post
 title: "01-01 Trực giác biến đổi Fourier liên tục"
 chapter: "01"
 order: 1
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter01

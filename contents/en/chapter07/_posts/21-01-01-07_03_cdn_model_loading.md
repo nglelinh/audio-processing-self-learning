@@ -3,7 +3,6 @@ layout: post
 title: "07-03 CDN model loading"
 chapter: "07"
 order: 3
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter07

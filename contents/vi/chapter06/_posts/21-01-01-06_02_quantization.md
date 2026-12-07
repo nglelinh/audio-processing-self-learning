@@ -3,7 +3,6 @@ layout: post
 title: "06-02 Lượng tử hóa cho mô hình tiếng nói"
 chapter: "06"
 order: 2
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter06

@@ -3,7 +3,6 @@ layout: post
 title: "01-06 FFT in real-time framed audio"
 chapter: "01"
 order: 6
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter01

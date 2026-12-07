@@ -3,7 +3,6 @@ layout: post
 title: "01-02 Lấy mẫu, aliasing và Nyquist"
 chapter: "01"
 order: 2
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter01

@@ -6,7 +6,6 @@ Bilingual (EN + VI) self-learning course for Vietnamese software engineers. Assu
 
 Capstone aligns with [mezonai/mezon-noise-suppression](https://github.com/mezonai/mezon-noise-suppression) (npm [`deepfilternet3-noise-filter`](https://www.npmjs.com/package/deepfilternet3-noise-filter)) — the course teaches **techniques**, not only the wrapper.
 
-- **Author:** Nguyen Le Linh (`nglelinh@gmail.com`)
 - **Site (intended):** https://nglelinh.github.io/audio-processing-self-learning/
 - **Repo:** https://github.com/nglelinh/audio-processing-self-learning
 - **Advisor outline:** [COURSE_OUTLINE.md](COURSE_OUTLINE.md)

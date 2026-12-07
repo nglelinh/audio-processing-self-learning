@@ -3,7 +3,6 @@ layout: post
 title: "10-01 Danh mục đọc có chọn lọc"
 chapter: "10"
 order: 1
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter10

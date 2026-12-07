@@ -3,7 +3,6 @@ layout: post
 title: "02-06 Spectrograms: reading speech and noise"
 chapter: "02"
 order: 6
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter02

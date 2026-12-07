@@ -3,7 +3,6 @@ layout: post
 title: "04-04 Khảo sát kế tục: DPDFNet, DeepFilterGAN, HDF-Net"
 chapter: "04"
 order: 4
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter04

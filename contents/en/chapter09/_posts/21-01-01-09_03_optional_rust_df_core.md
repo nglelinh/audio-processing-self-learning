@@ -3,7 +3,6 @@ layout: post
 title: "09-03 Optional Rust native (df-core) path"
 chapter: "09"
 order: 3
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter09

@@ -3,7 +3,6 @@
 **EN:** Real-Time Audio Noise Suppression: From DSP to DeepFilterNet  
 **VI:** Khử nhiễu âm thanh thời gian thực: Từ DSP đến DeepFilterNet  
 **Audience:** Vietnamese software engineers (intermediate); Fourier & audio DSP taught in depth from scratch.  
-**Author:** Nguyen Le Linh `<nglelinh@gmail.com>`  
 **Product alignment:** `mezonai/mezon-noise-suppression` (npm `deepfilternet3-noise-filter`); local `/Users/nguyenlelinh/ncc/mezon-noise-suppression`.  
 **Site:** `https://nglelinh.github.io/audio-processing-self-learning/`  
 

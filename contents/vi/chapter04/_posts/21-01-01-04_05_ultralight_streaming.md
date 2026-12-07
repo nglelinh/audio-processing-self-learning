@@ -3,7 +3,6 @@ layout: post
 title: "04-05 Mô hình streaming siêu nhẹ"
 chapter: "04"
 order: 5
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter04

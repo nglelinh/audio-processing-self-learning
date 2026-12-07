@@ -3,7 +3,6 @@ layout: post
 title: "04-05 Ultra-light streaming models"
 chapter: "04"
 order: 5
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter04

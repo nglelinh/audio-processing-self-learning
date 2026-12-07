@@ -3,7 +3,6 @@ layout: post
 title: "01-04 DFT như ma trận / cơ sở trực chuẩn"
 chapter: "01"
 order: 4
-owner: "Nguyen Le Linh"
 lang: vi
 categories:
   - chapter01

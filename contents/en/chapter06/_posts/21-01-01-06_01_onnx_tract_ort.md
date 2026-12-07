@@ -3,7 +3,6 @@ layout: post
 title: "06-01 ONNX, tract, and ORT"
 chapter: "06"
 order: 1
-owner: "Nguyen Le Linh"
 lang: en
 categories:
   - chapter06
