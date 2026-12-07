@@ -238,7 +238,7 @@ Notice the product engineering math: if 85% of users hit Tier 1–2, 12% hit Tie
 
 ## Further reading
 
-- npm [deepfilternet3-noise-filter](https://www.npmjs.com/package/deepfilternet3-noise-filter) and GitHub.
+- npm [deepfilternet3-noise-filter](https://www.npmjs.com/package/deepfilternet3-noise-filter).
 - Upstream DeepFilterNet, including Schröter et al., ICASSP 2022, arXiv:2110.05588.
 - LiveKit [TrackProcessor / setProcessor on LocalAudioTrack](https://docs.livekit.io/transport/media/publish/).
 - tract and [ONNX Runtime](https://onnxruntime.ai/docs/) for the runtime side of Chapter 06.

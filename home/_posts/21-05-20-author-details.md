@@ -11,4 +11,3 @@ hidden: true
 
 - Email: nglelinh@gmail.com
 
-For technical issues, open a GitHub issue on audio-noise-suppression-self-learning.

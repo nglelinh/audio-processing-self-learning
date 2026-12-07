@@ -236,7 +236,7 @@ setProcessor -> LiveKit LocalAudioTrack
 
 ## Đọc thêm
 
-- Trang npm [deepfilternet3-noise-filter](https://www.npmjs.com/package/deepfilternet3-noise-filter) và kho GitHub.
+- Trang npm [deepfilternet3-noise-filter](https://www.npmjs.com/package/deepfilternet3-noise-filter).
 - Dự án gốc DeepFilterNet, bao gồm bài báo Schröter và cộng sự (ICASSP 2022, arXiv:2110.05588).
 - Tài liệu LiveKit về [TrackProcessor / setProcessor on LocalAudioTrack](https://docs.livekit.io/transport/media/publish/).
 - tract và [ONNX Runtime](https://onnxruntime.ai/docs/) cho tầng runtime ở Chương 06.
