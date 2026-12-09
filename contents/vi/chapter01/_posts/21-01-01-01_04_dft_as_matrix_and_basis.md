@@ -17,14 +17,14 @@ Gỡ lỗi các hệ thống khử nhiễu đòi hỏi nhìn nhận DFT như m�
 *Hình. Mỗi hàng của ma trận DFT là một thành phần tần số phức như minh họa; mỗi bin phổ là tích trong giữa khung tín hiệu và hàng tương ứng.*
 
 
-Rất nhiều lập trình viên dùng hàm `np.fft.rfft(x)` hằng ngày như một chiếc hộp đen bí ẩn, để rồi bối rối khi thấy năng lượng tín hiệu trước và sau khi biến đổi lệch nhau đúng hệ số $$N$$, hoặc không hiểu tại sao sóng sin lệch nửa bin lại bị nhòe sang cả chục bin xung quanh! Khoảnh khắc mọi sương mù tan biến là khi bạn nhìn **DFT dưới con mắt đại số tuyến tính năm nhất**: DFT không có gì huyền bí — nó đơn giản là **phép nhân một vectơ $$\mathbf{x} \in \mathbb{C}^N$$ với một ma trận quay unita $$\mathbf{F}$$ cỡ $$N \times N$$**!
+Rất nhiều lập trình viên dùng hàm `np.fft.rfft(x)` hằng ngày như một chiếc hộp đen bí ẩn, để rồi bối rối khi thấy năng lượng tín hiệu trước và sau khi biến đổi lệch nhau đúng hệ số $$N$$, hoặc không hiểu tại sao sóng sin lệch nửa bin lại bị nhòe sang cả chục bin xung quanh! Khoảnh khắc mọi sương mù tan biến là khi bạn nhìn **DFT dưới con mắt đại số tuyến tính năm nhất**: DFT không có gì huyền bí — nó đơn giản là **phép nhân một vector $$\mathbf{x} \in \mathbb{C}^N$$ với một ma trận quay unita $$\mathbf{F}$$ cỡ $$N \times N$$**!
 
 ---
 
 ## Kiến thức cần nhớ: Góc nhìn Đại số tuyến tính của DFT đứng trên ba trụ cột nào?
 
 ### 1. Ma trận DFT $$\mathbf{F}$$ và Hệ cơ sở Trực chuẩn
-Phần tử ở hàng $$k$$, cột $$n$$ của ma trận DFT chuẩn hóa (unitary) là $$\frac{1}{\sqrt{N}} e^{-j 2\pi k n / N}$$. Mỗi hàng là một vectơ sóng đơn sắc có độ dài bằng $$1$$, và **hai hàng khác nhau bất kỳ luôn vuông góc tuyệt đối với nhau** ($$\langle \mathbf{f}_k, \mathbf{f}_m\rangle = \delta_{km}$$). Vì vậy, ma trận $$\mathbf{F}_{\text{unitary}}$$ thỏa mãn $$\mathbf{F}^{-1} = \mathbf{F}^H$$ (nghịch đảo chính là chuyển vị liên hợp!).
+Phần tử ở hàng $$k$$, cột $$n$$ của ma trận DFT chuẩn hóa (unitary) là $$\frac{1}{\sqrt{N}} e^{-j 2\pi k n / N}$$. Mỗi hàng là một vector sóng đơn sắc có độ dài bằng $$1$$, và **hai hàng khác nhau bất kỳ luôn vuông góc tuyệt đối với nhau** ($$\langle \mathbf{f}_k, \mathbf{f}_m\rangle = \delta_{km}$$). Vì vậy, ma trận $$\mathbf{F}_{\text{unitary}}$$ thỏa mãn $$\mathbf{F}^{-1} = \mathbf{F}^H$$ (nghịch đảo chính là chuyển vị liên hợp!).
 
 ### 2. Định lý Parseval — Phép bảo toàn năng lượng dùng để kiểm lỗi (Debug)
 Trong không gian Euclid, quay một mũi tên quanh gốc tọa độ không bao giờ làm thay đổi chiều dài của nó. Tương tự, vì DFT là phép quay trong $$\mathbb{C}^N$$, tổng bình phương năng lượng được bảo toàn tuyệt đối (với quy ước phổ biến không chia $$\sqrt{N}$$ của NumPy/SciPy):

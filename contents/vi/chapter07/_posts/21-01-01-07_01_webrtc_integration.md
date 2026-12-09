@@ -28,7 +28,7 @@ Sau bài học này, bạn sẽ biết cách đặt bộ khử nhiễu mạng n�
 
 ### 1. Luồng gửi (Uplink), Luồng nhận (Downlink) và Kiến trúc SFU
 - **Là gì:** Trong WebRTC dùng máy chủ chuyển tiếp có chọn lọc (**SFU — Selective Forwarding Unit** như LiveKit), mỗi máy khách mã hóa micro thành gói Opus gửi lên (uplink) và giải mã gói của người khác phát ra loa (downlink); SFU chỉ định tuyến gói mà không giải mã hay trộn âm.
-- **Nghiên cứu gì:** Khẳng định bộ khử nhiễu phải nằm trên **uplink cục bộ trước khi mã hóa Opus** để mọi người nghe đều nhận âm thanh sạch, tránh tiêu tốn băng thông Opus cho nhiễu và giữ chi phí CPU tỉ lệ theo số người đang nói (publisher) chứ không theo số người nghe.
+- **Nghiên cứu gì:** Khẳng định bộ khử nhiễu phải nằm trên **uplink cục bộ trước khi mã hóa Opus** để mọi người nghe đều nhận âm thanh sạch, tránh tiêu tốn băng thông Opus cho nhiễu và giữ chi phí CPU tỷ lệ theo số người đang nói (publisher) chứ không theo số người nghe.
 
 ### 2. Phối hợp với Audio Processing Module (APM) của trình duyệt
 - **Là gì:** Trình duyệt tích hợp sẵn ba khối DSP chạy gần tầng phần cứng: **AEC** (khử vọng dựa trên tín hiệu tham chiếu loa), **AGC** (tự động cân bằng âm lượng) và **NS** (khử nhiễu cổ điển).

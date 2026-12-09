@@ -24,13 +24,13 @@ Khi bạn nhìn vào dạng sóng (waveform) của một đoạn ghi âm trên m
 ## Kiến thức cần nhớ: Biến đổi Fourier liên tục đứng trên ba trụ cột toán học nào?
 
 ### 1. Phép chiếu trực giao lên họ sóng sin phức $$e^{j 2\pi f t}$$
-Trong đại số tuyến tính, muốn biết vectơ $$\mathbf{v}$$ chứa bao nhiêu thành phần theo hướng $$\mathbf{u}$$, ta lấy tích vô hướng $$\langle \mathbf{v}, \mathbf{u}\rangle$$. **Biến đổi Fourier liên tục (CFT)** làm đúng điều đó cho hàm số $$x(t)$$:
+Trong đại số tuyến tính, muốn biết vector $$\mathbf{v}$$ chứa bao nhiêu thành phần theo hướng $$\mathbf{u}$$, ta lấy tích vô hướng $$\langle \mathbf{v}, \mathbf{u}\rangle$$. **Biến đổi Fourier liên tục (CFT)** làm đúng điều đó cho hàm số $$x(t)$$:
 
 $$
 X(f) = \int_{-\infty}^{\infty} x(t)\,e^{-j 2\pi f t}\,dt.
 $$
 
-Tích phân này "quấn" tín hiệu $$x(t)$$ quanh đường tròn đơn vị với tốc độ quay $$f$$ vòng/giây rồi tìm trọng tâm: nếu $$x(t)$$ thực sự chứa sóng ở tần số $$f$$, các vectơ cộng hưởng cùng hướng tạo ra $$\vert X(f)\vert $$ lớn; nếu không, chúng xoay đều quanh gốc và tự triệt tiêu về $$0$$!
+Tích phân này "quấn" tín hiệu $$x(t)$$ quanh đường tròn đơn vị với tốc độ quay $$f$$ vòng/giây rồi tìm trọng tâm: nếu $$x(t)$$ thực sự chứa sóng ở tần số $$f$$, các vector cộng hưởng cùng hướng tạo ra $$\vert X(f)\vert $$ lớn; nếu không, chúng xoay đều quanh gốc và tự triệt tiêu về $$0$$!
 
 ### 2. Biên độ (Magnitude) và Pha (Phase)
 Kết quả $$X(f) = |X(f)|\,e^{j\angle X(f)}$$ là một **số phức**: môđun $$|X(f)|$$ cho biết *mạnh yếu* của tần số $$f$$, còn góc pha $$\angle X(f)$$ cho biết *thời điểm dịch chuyển* của sóng đó. Trong xử lý tiếng nói, biên độ quyết định âm sắc và cấu trúc formant, còn pha quyết định độ sắc nét của các phụ âm nổ (như /p/, /t/, /k/) và tính tự nhiên của giọng nói.

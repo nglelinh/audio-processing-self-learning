@@ -83,7 +83,7 @@ capstone/notes
 [1.237, -0.237, -0.763, 0.263]
 ```
 
-Đoạn mã trên trộn tín hiệu tham chiếu `s` từ bài 08-01 với véctơ nhiễu 4 mẫu ở mức SNR 10 dB: hệ số `g` chuẩn hóa biên độ nhiễu sao cho $$10\log_{10}(\|s\|^2/\|gn\|^2) = 10$$, và các giá trị in ra là $$s + gn$$ làm tròn đến 3 chữ số thập phân. Kiểm tra lại bằng `find capstone -type f | sort` để chắc chắn tệp `capstone/audio/mix.npy` đã được lưu.
+Đoạn mã trên trộn tín hiệu tham chiếu `s` từ bài 08-01 với vector nhiễu 4 mẫu ở mức SNR 10 dB: hệ số `g` chuẩn hóa biên độ nhiễu sao cho $$10\log_{10}(\|s\|^2/\|gn\|^2) = 10$$, và các giá trị in ra là $$s + gn$$ làm tròn đến 3 chữ số thập phân. Kiểm tra lại bằng `find capstone -type f | sort` để chắc chắn tệp `capstone/audio/mix.npy` đã được lưu.
 
 **Lỗi thường gặp.** Chạy lệnh `mkdir` bên trong bản sao kho sản phẩm chung; tính sai SNR do áp dụng tỉ số biên độ hai lần; quên lệnh `np.save` rồi nộp mỗi cây thư mục rỗng; hoặc nhầm lẫn mảng `[1.237, -0.237, -0.763, 0.263]` là đầu ra của DeepFilterNet (thực tế đây là tín hiệu hỗn hợp có nhiễu).
 

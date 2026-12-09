@@ -14,7 +14,7 @@ Trong thị giác máy tính, lượng tử hóa một mạng phân loại ảnh
 
 **Lượng tử hóa (quantization)** giúp thu nhỏ dung lượng trọng số và thường đẩy nhanh tốc độ suy luận của mô hình tăng cường giọng nói. Điều này ảnh hưởng trực tiếp tới dung lượng tải xuống của bản WASM (WebAssembly — mã nhị phân chạy trong trình duyệt) và hệ số thời gian thực trên CPU. Tuy nhiên, lượng tử hóa không cẩn thận có thể làm méo giọng nói hoặc gây trôi trạng thái hồi tiếp. Rủi ro lớn nhất không nằm ở các trọng số có giá trị lớn mà nằm ở các hệ số khuếch đại (gain) gần 0, vì chúng nhân trực tiếp lên từng bin tần số. Bài học này trình bày lượng tử hóa INT8 ở góc độ kỹ thuật triển khai, cách hiệu chuẩn trên dữ liệu giọng nói thay vì ảnh, kèm một bài lab số học tự kiểm chứng.
 
-**Mạch bài học:** Vì sao tiếng nói nhạy hơn ảnh khi nén xuống INT8 → Kiến thức cần nhớ (Ánh xạ tuyến tính INT8, Độ nhạy tương đối theo thang dB gần 0, Hiệu chuẩn theo miền giọng nói & giữ lớp nhạy cảm ở `float32`) → Công thức lượng tử hóa đối xứng & bảng 4 chế độ (Dynamic, Static PTQ, QAT, Weight-only) → Giải thích tính tay sai số theo dB trên 4 bin gain và so sánh tỉ lệ per-tensor vs. per-channel → Cổng kiểm duyệt phát hành, Mini-lab và Bài tập.
+**Mạch bài học:** Vì sao tiếng nói nhạy hơn ảnh khi nén xuống INT8 → Kiến thức cần nhớ (Ánh xạ tuyến tính INT8, Độ nhạy tương đối theo thang dB gần 0, Hiệu chuẩn theo miền giọng nói & giữ lớp nhạy cảm ở `float32`) → Công thức lượng tử hóa đối xứng & bảng 4 chế độ (Dynamic, Static PTQ, QAT, Weight-only) → Giải thích tính tay sai số theo dB trên 4 bin gain và so sánh tỷ lệ per-tensor vs. per-channel → Cổng kiểm duyệt phát hành, Mini-lab và Bài tập.
 
 ![Trọng số đã lượng tử hóa được đóng vào kho mô hình trước khi trình duyệt tải WASM]({{ site.imgurl }}/generated/onnx-wasm-path.png)
 
@@ -22,7 +22,7 @@ Trong thị giác máy tính, lượng tử hóa một mạng phân loại ảnh
 
 ## Mục tiêu học tập
 
-Sau bài học này, bạn sẽ phân biệt được lượng tử hóa INT8 động và tĩnh, tính được hệ số tỉ lệ đối xứng cùng sai số tuyệt đối lớn nhất trên một véctơ gain, giải thích được vì sao các bin có gain gần 0 gây suy giảm chất lượng nghe rõ rệt nhất, và thiết kế được quy trình kiểm duyệt kết hợp nghe thử A/B với SI-SDR trước khi phát hành trọng số lượng tử hóa.
+Sau bài học này, bạn sẽ phân biệt được lượng tử hóa INT8 động và tĩnh, tính được hệ số tỷ lệ đối xứng cùng sai số tuyệt đối lớn nhất trên một vector gain, giải thích được vì sao các bin có gain gần 0 gây suy giảm chất lượng nghe rõ rệt nhất, và thiết kế được quy trình kiểm duyệt kết hợp nghe thử A/B với SI-SDR trước khi phát hành trọng số lượng tử hóa.
 
 ## Kiến thức cần nhớ: Toán học và cảm thụ âm thanh phía sau lượng tử hóa INT8
 
@@ -36,44 +36,44 @@ Sau bài học này, bạn sẽ phân biệt được lượng tử hóa INT8 đ
 
 ### 3. Hiệu chuẩn (Calibration) và Lượng tử hóa hỗn hợp (Mixed Precision)
 - **Là gì:** Quy trình chạy một tập âm thanh đại diện (khoảng lặng, giọng nhỏ, tạp âm đám đông, SNR thấp) qua mô hình để ước lượng dải động từng lớp (Static PTQ), kết hợp giữ nguyên các lớp nhạy cảm (tầng xuất gain, trạng thái hồi tiếp GRU) ở `float32`.
-- **Nghiên cứu gì:** Tránh hai lỗi chí mạng: dải tỉ lệ bị kéo giãn bởi một giá trị ngoại lai (per-tensor thay vì per-channel) và sai số lượng tử hóa tích lũy thành trôi trạng thái trên cuộc gọi dài.
+- **Nghiên cứu gì:** Tránh hai lỗi chí mạng: dải tỷ lệ bị kéo giãn bởi một giá trị ngoại lai (per-tensor thay vì per-channel) và sai số lượng tử hóa tích lũy thành trôi trạng thái trên cuộc gọi dài.
 
 ## Kế hoạch 60 phút
 
 - **0–10 phút** — Dung lượng tải và hệ số thời gian thực của bản WASM họ DeepFilter.
-- **10–25 phút** — Lượng tử hóa INT8 đối xứng, tỉ lệ theo tensor so với tỉ lệ theo kênh.
+- **10–25 phút** — Lượng tử hóa INT8 đối xứng, tỷ lệ theo tensor so với tỷ lệ theo kênh.
 - **25–40 phút** — Dữ liệu âm thanh hiệu chuẩn và vì sao không thể dùng thống kê của ImageNet.
 - **40–50 phút** — Các bin gain gần 0, nhiễu dư và hiện tượng trôi trạng thái.
 - **50–60 phút** — Thực hành mini-lab, bẫy thường gặp và làm bài tập.
 
 ## Giải thích cốt lõi
 
-### Công thức tỉ lệ lượng tử hóa
+### Công thức tỷ lệ lượng tử hóa
 
-Một giá trị dấu phẩy động $$g$$ được ánh xạ sang mã số nguyên $$q$$ thông qua hệ số tỉ lệ $$s$$ và điểm không (zero-point) tùy chọn $$z$$:
+Một giá trị dấu phẩy động $$g$$ được ánh xạ sang mã số nguyên $$q$$ thông qua hệ số tỷ lệ $$s$$ và điểm không (zero-point) tùy chọn $$z$$:
 
 $$
 g \approx s\,(q - z).
 $$
 
-Với véctơ gain sử dụng lượng tử hóa đối xứng (không có zero-point):
+Với vector gain sử dụng lượng tử hóa đối xứng (không có zero-point):
 
 $$
 s = \frac{\max_i |g_i|}{127}, \qquad q_i = \mathrm{clip}\big(\mathrm{round}(g_i / s), -128, 127\big), \qquad \hat g_i = s\, q_i.
 $$
 
-Khi phép làm tròn hoạt động chuẩn, sai số khôi phục trên mỗi phần tử không vượt quá khoảng nửa bước lượng tử $$s/2$$. Các nhân tính toán GEMM sẽ thực hiện phép nhân trên số nguyên rồi quy đổi ngược về thang số thực. Đối với lớp tích chập (convolution), dùng hệ số tỉ lệ **theo từng kênh (per-channel)** thường vượt trội so với dùng một hệ số duy nhất cho cả tensor, bởi một kênh có giá trị ngoại lai lớn sẽ làm phình hệ số $$s$$ của toàn bộ các kênh còn lại.
+Khi phép làm tròn hoạt động chuẩn, sai số khôi phục trên mỗi phần tử không vượt quá khoảng nửa bước lượng tử $$s/2$$. Các nhân tính toán GEMM sẽ thực hiện phép nhân trên số nguyên rồi quy đổi ngược về thang số thực. Đối với lớp tích chập (convolution), dùng hệ số tỷ lệ **theo từng kênh (per-channel)** thường vượt trội so với dùng một hệ số duy nhất cho cả tensor, bởi một kênh có giá trị ngoại lai lớn sẽ làm phình hệ số $$s$$ của toàn bộ các kênh còn lại.
 
 ### Nơi sai số lượng tử hóa trở thành tạp âm nghe thấy được
 
-Giả sử giá trị gain lớn nhất bằng $$1$$. Khi đó $$s = 1/127 \approx 0.00787$$, và sai số tuyệt đối chỉ ở mức vài phần nghìn. So với một bin có biên độ đầy thang, sai số này không đáng kể; nhưng với một bin có gain thực là $$0.004$$, chỉ một mức mã nguyên đã tương đương toàn bộ tín hiệu. Trong bài mini-lab, véctơ $$[1.0,\ 0.5,\ 0.02,\ 0.004,\ 0.0]$$ được lượng tử hóa thành các mã $$[127,\ 64,\ 3,\ 1,\ 0]$$. Bin $$0.004$$ bị đẩy lên thành $$1/127 \approx 0.00787$$ — tức gần gấp đôi giá trị thật của một bin yếu — trong khi sai số tuyệt đối lớn nhất trên cả véctơ là khoảng $$0.00394$$, xuất phát từ nửa bước làm tròn ở giá trị $$0.5$$ chứ không phải ở bin đầy thang.
+Giả sử giá trị gain lớn nhất bằng $$1$$. Khi đó $$s = 1/127 \approx 0.00787$$, và sai số tuyệt đối chỉ ở mức vài phần nghìn. So với một bin có biên độ đầy thang, sai số này không đáng kể; nhưng với một bin có gain thực là $$0.004$$, chỉ một mức mã nguyên đã tương đương toàn bộ tín hiệu. Trong bài mini-lab, vector $$[1.0,\ 0.5,\ 0.02,\ 0.004,\ 0.0]$$ được lượng tử hóa thành các mã $$[127,\ 64,\ 3,\ 1,\ 0]$$. Bin $$0.004$$ bị đẩy lên thành $$1/127 \approx 0.00787$$ — tức gần gấp đôi giá trị thật của một bin yếu — trong khi sai số tuyệt đối lớn nhất trên cả vector là khoảng $$0.00394$$, xuất phát từ nửa bước làm tròn ở giá trị $$0.5$$ chứ không phải ở bin đầy thang.
 
 Trong khử nhiễu giọng nói, những giá trị gain nhỏ đó đại diện cho các bin bị nhiễu lấn át và các họa âm yếu. Ép một họa âm về mã $$0$$ sẽ khiến nguyên âm nghe mỏng và khô; ngược lại, làm tròn một bin gần im lặng lên 1 mức lượng tử sẽ làm rò rỉ một nền âm đơn điệu (tonal floor) — nguyên nhân phổ biến gây nhiễu nhạc (musical noise). Sai số trọng số trong lớp tích chập còn được các lớp phía sau làm mượt bớt, nhưng sai số ở đầu ra gain lại nhân thẳng vào các bin STFT rồi được cộng dồn ở bước overlap-add. Vì vậy, cần hiệu chuẩn cẩn thận và nghe kiểm tra trực tiếp đầu ra gain, kể cả khi giữ riêng nhánh này ở `float32`.
 
 ## Giải thích: Tính tay sai số lượng tử hóa theo thang dB và bẫy Per-Tensor
 
 ### Phép tính 1: Quy đổi sai số lượng tử hóa INT8 sang decibel trên 4 bin mẫu
-Với $$s = 1/127 \approx 0{,}007874$$, hãy lập bảng kiểm tra từng phần tử của véctơ $$g = [1{,}0,\; 0{,}5,\; 0{,}02,\; 0{,}004]$$ và tính sai số cảm thụ $$\Delta\text{dB} = 20\log_{10}(\hat{g}/g)$$:
+Với $$s = 1/127 \approx 0{,}007874$$, hãy lập bảng kiểm tra từng phần tử của vector $$g = [1{,}0,\; 0{,}5,\; 0{,}02,\; 0{,}004]$$ và tính sai số cảm thụ $$\Delta\text{dB} = 20\log_{10}(\hat{g}/g)$$:
 
 | Gain thật $$g$$ | $$g / s$$ | Mã nguyên $$q$$ | Gain khôi phục $$\hat{g} = s\,q$$ | Sai số tuyệt đối $$\vert \hat{g} - g \vert$$ | Sai số theo dB ($$20\log_{10}(\hat{g}/g)$$) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -104,7 +104,7 @@ Trong quy trình này, ONNX vẫn giữ vai trò định dạng trao đổi đ�
 
 ### Tập hiệu chuẩn phải là giọng nói, không phải ImageNet
 
-Nếu chỉ hiệu chuẩn trên nhiễu trắng (white noise), hệ số tỉ lệ thu được sẽ sai lệch khi gặp tạp âm đám đông (babble) ở quán cà phê hoặc giọng nói gần micro. Tập hiệu chuẩn cần bao phủ đầy đủ các tình huống: khoảng lặng, chỉ có nhiễu, giọng nói gần âm lượng lớn, bản trộn SNR thấp và đoạn mẫu có tiếng vọng dư nếu hệ thống có xử lý vọng. Một phút bản trộn đa dạng kiểu DNS là mức tối thiểu để thực hành; trong môi trường sản phẩm cần tập dữ liệu rộng hơn và được đóng băng cố định. Nếu bỏ qua bước này, mô hình dễ gặp hiện tượng bơm tiếng (pumping) hoặc nhiễu dư gắt mà các phép đo trên giọng sạch không phát hiện ra.
+Nếu chỉ hiệu chuẩn trên nhiễu trắng (white noise), hệ số tỷ lệ thu được sẽ sai lệch khi gặp tạp âm đám đông (babble) ở quán cà phê hoặc giọng nói gần micro. Tập hiệu chuẩn cần bao phủ đầy đủ các tình huống: khoảng lặng, chỉ có nhiễu, giọng nói gần âm lượng lớn, bản trộn SNR thấp và đoạn mẫu có tiếng vọng dư nếu hệ thống có xử lý vọng. Một phút bản trộn đa dạng kiểu DNS là mức tối thiểu để thực hành; trong môi trường sản phẩm cần tập dữ liệu rộng hơn và được đóng băng cố định. Nếu bỏ qua bước này, mô hình dễ gặp hiện tượng bơm tiếng (pumping) hoặc nhiễu dư gắt mà các phép đo trên giọng sạch không phát hiện ra.
 
 ### Các thành phần thường giữ nguyên `float32`
 
@@ -146,7 +146,7 @@ max_abs_error=0.00393701
 
 - Chia nhầm cho $$128$$: biên dương của kiểu INT8 có dấu là $$127$$, nên mã đầy thang phải là $$127$$ chứ không phải $$128$$.
 - Chỉ kiểm tra sai số tương đối trên bin $$1.0$$ rồi kết luận bộ lượng tử hóa vô hại, trong khi bin $$0.004$$ mới là trường hợp tiêu biểu của khử nhiễu giọng nói.
-- Lượng tử hóa trước khi đồng bộ chuẩn hóa STFT, khiến độ lệch dù chỉ một bin tần số bị đóng cứng vào hệ số tỉ lệ.
+- Lượng tử hóa trước khi đồng bộ chuẩn hóa STFT, khiến độ lệch dù chỉ một bin tần số bị đóng cứng vào hệ số tỷ lệ.
 - Nhầm lẫn rằng bài lab minh họa dùng cùng cơ chế zero-point với bộ lượng tử hóa tĩnh của ORT trong sản phẩm; công cụ thực tế có thể dùng lược đồ affine có zero-point, còn bài lab chủ đích dùng lược đồ đối xứng.
 
 ## Bẫy thường gặp
@@ -158,7 +158,7 @@ max_abs_error=0.00393701
 
 ## Bài tập
 
-1. Tính lại hệ số tỉ lệ đối xứng cho tập trọng số nằm trong khoảng $$[-0.8,\ 0.8]$$. Giá trị $$s$$ bằng bao nhiêu và $$0.8$$ ánh xạ sang mã nguyên nào?
+1. Tính lại hệ số tỷ lệ đối xứng cho tập trọng số nằm trong khoảng $$[-0.8,\ 0.8]$$. Giá trị $$s$$ bằng bao nhiêu và $$0.8$$ ánh xạ sang mã nguyên nào?
 2. Liệt kê 8 loại đoạn âm thanh cần có trong một tập hiệu chuẩn sau huấn luyện kiểu Mezon.
 3. Thiết kế một phiếu đánh giá nghe mù so sánh bản `float` với bản INT8, trong đó có ít nhất hai điều kiện kiểm tra vùng gain gần 0 (giọng nói nhỏ và nền nhiễu).
 4. Tra cứu tài liệu chính thức của ONNX Runtime và nêu tên điểm vào (entry point) cho tác vụ lượng tử hóa mà bạn sẽ sử dụng (chưa cần chạy thực tế).

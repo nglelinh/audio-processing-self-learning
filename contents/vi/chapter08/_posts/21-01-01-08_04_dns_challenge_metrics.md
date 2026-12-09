@@ -10,7 +10,7 @@ lesson_type: required
 draft: false
 ---
 
-Hãy thử tưởng tượng một buổi họp duyệt phát hành sản phẩm: kỹ sư ML tự tin chiếu lên màn hình một biểu đồ duy nhất — *"Bản mới tăng +1,2 dB SI-SDR so với bản cũ, đề nghị ship ngay chiều nay!"* Nhưng khi đưa lên bảng tổng hợp đa chiều kiểu DNS Challenge, câu chuyện lập tức đảo ngược: bản mới làm **tỉ lệ lỗi nhận dạng giọng nói (WER) tăng vọt**, thua nghe thử ở phòng yên tĩnh và đẩy **RTF p95 lên 0,92** sát ngưỡng vỡ tiếng! Trong kỹ thuật âm thanh thực chiến, không có một chỉ số vạn năng nào — chỉ có một **hệ thống bảng đo đa trục** đặt tất cả sự đánh đổi lên cùng một mặt bàn.
+Hãy thử tưởng tượng một buổi họp duyệt phát hành sản phẩm: kỹ sư ML tự tin chiếu lên màn hình một biểu đồ duy nhất — *"Bản mới tăng +1,2 dB SI-SDR so với bản cũ, đề nghị ship ngay chiều nay!"* Nhưng khi đưa lên bảng tổng hợp đa chiều kiểu DNS Challenge, câu chuyện lập tức đảo ngược: bản mới làm **tỷ lệ lỗi nhận dạng giọng nói (WER) tăng vọt**, thua nghe thử ở phòng yên tĩnh và đẩy **RTF p95 lên 0,92** sát ngưỡng vỡ tiếng! Trong kỹ thuật âm thanh thực chiến, không có một chỉ số vạn năng nào — chỉ có một **hệ thống bảng đo đa trục** đặt tất cả sự đánh đổi lên cùng một mặt bàn.
 
 Chỉ dựa vào một con số trung bình SI-SDR là cách nhiều bài báo được trích dẫn nhưng cũng là lý do khiến sản phẩm thực tế gặp sự cố ngoài dự kiến. Cuộc thi Microsoft DNS Challenge (microsoft/DNS-Challenge) cung cấp khuôn mẫu đánh giá công khai mà khóa học mô phỏng lại ở quy mô gọn nhẹ: gồm cặp dữ liệu tổng hợp (nơi các chỉ số xâm nhập có hiệu lực), bản ghi thực tế (nơi chỉ số xâm nhập không áp dụng được), lát cắt kiểm thử lắng nghe và cột hiệu năng hệ thống để chi phí thời gian thực không bị che khuất sau bảng chất lượng âm thanh. Do mỗi năm cuộc thi lại điều chỉnh danh mục chỉ số, bạn cần ghi rõ năm hoặc bài báo đang tham chiếu, và không tuyên bố “đạt chuẩn DNS Challenge” nếu chưa chạy đúng tập kiểm thử mù và quy trình của năm đó.
 
@@ -35,7 +35,7 @@ Sau bài học này, bạn sẽ xây dựng được bảng báo cáo 6 cột (m
 - **Nghiên cứu gì:** Đảm bảo hai bảng báo cáo cách nhau 3 tháng vẫn so sánh được chính xác từng hàng, không bị nhiễm số liệu bịa hay lẫn phiên bản runtime.
 
 ### 3. Đánh giá hạ nguồn (Downstream ASR — WER/CER) và Chống quá khớp tập Holdout
-- **Là gì:** Đo thêm tác động của bộ khử nhiễu lên tỉ lệ lỗi từ (WER) hoặc lỗi ký tự (CER) của một bộ nhận dạng giọng nói cố định, đồng thời giữ riêng một tập holdout gồm người nói và bối cảnh chưa từng mở ra khi tinh chỉnh.
+- **Là gì:** Đo thêm tác động của bộ khử nhiễu lên tỷ lệ lỗi từ (WER) hoặc lỗi ký tự (CER) của một bộ nhận dạng giọng nói cố định, đồng thời giữ riêng một tập holdout gồm người nói và bối cảnh chưa từng mở ra khi tinh chỉnh.
 - **Nghiên cứu gì:** Bảo vệ các ứng dụng có phụ đề tự động / ghi chú họp AI khỏi những bộ lọc làm mượt tai người nhưng vô tình xóa mất âm cuối làm hỏng phiên âm.
 
 ## Các hạng mục đánh giá cần duy trì
@@ -84,7 +84,7 @@ Tệp `meta.csv` cần tối thiểu các cột `clip_id,condition,snr_db,clean_
 
 Không tồn tại ngưỡng SI-SDR hay DNSMOS chính thức nào để sao chép thẳng vào CI. Sau khi có số liệu nền (baseline) trên chính tập dữ liệu của mình, bạn có thể đặt một ngưỡng epsilon nội bộ cho kiểm thử hồi quy và ghi chú rõ nguồn gốc nội bộ đó — bảng số liệu trong bài báo khoa học không phải epsilon cho dự án của bạn.
 
-Với nhánh đánh giá ASR tùy chọn: cố định một phiên bản engine ASR, phiên âm cả bản gốc nhiễu lẫn bản đã khử nhiễu theo cùng cấu hình rồi báo cáo mức chênh lệch. Việc bộ khử nhiễu giúp tăng điểm DNSMOS nhưng lại làm xấu đi tỉ lệ lỗi từ (WER) là một thực tế sản phẩm quan trọng, không phải mâu thuẫn cần che giấu.
+Với nhánh đánh giá ASR tùy chọn: cố định một phiên bản engine ASR, phiên âm cả bản gốc nhiễu lẫn bản đã khử nhiễu theo cùng cấu hình rồi báo cáo mức chênh lệch. Việc bộ khử nhiễu giúp tăng điểm DNSMOS nhưng lại làm xấu đi tỷ lệ lỗi từ (WER) là một thực tế sản phẩm quan trọng, không phải mâu thuẫn cần che giấu.
 
 ## Khung báo cáo đánh giá
 
@@ -156,7 +156,7 @@ Con số `13.80` ở đây được lấy từ bài lab 08-01 nhằm minh họa 
 2. Với hàng bản ghi thực tế, để trống trường đường dẫn bản sạch (`clean_path`) thay vì tự tạo tệp tham chiếu giả.
 3. Ví dụ quy tắc minh bạch: “Trên tập golden set 12 đoạn này, báo lỗi CI nếu điểm trung bình DNSMOS theo từng điều kiện giảm quá mức epsilon đã ghi trong báo cáo” — khẳng định rõ epsilon là quy ước nội bộ.
 4. Hai dạng quá khớp phổ biến là chỉ dùng giọng của tác giả và chỉ thử trên bối cảnh quán cà phê; khắc phục bằng cách giữ riêng một tập holdout gồm nhiều người nói khác cùng điều kiện bàn phím hoặc quạt không dùng trong lúc tinh chỉnh.
-5. Tỉ lệ lỗi từ (WER) có thể tăng lên khi bộ khử nhiễu cắt hỏng phụ âm dù các chỉ số âm học khác vẫn cao; do đó vẫn cần duy trì cột ghi chú lắng nghe.
+5. Tỷ lệ lỗi từ (WER) có thể tăng lên khi bộ khử nhiễu cắt hỏng phụ âm dù các chỉ số âm học khác vẫn cao; do đó vẫn cần duy trì cột ghi chú lắng nghe.
 
 ## Video tham khảo
 

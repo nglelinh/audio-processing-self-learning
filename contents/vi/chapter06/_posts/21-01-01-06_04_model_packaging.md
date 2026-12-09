@@ -112,7 +112,7 @@ Gói npm áp dụng giấy phép kép Apache-2.0 hoặc MIT, kế thừa từ d�
 
 ### Phát hành theo từng giai đoạn (staged rollout)
 
-Hãy bắt đầu triển khai thử nghiệm (canary) trên một nhóm nhỏ người dùng máy tính để bàn, theo dõi sát tỉ lệ underrun và lỗi khởi tạo rồi mới mở rộng phạm vi. Cần tách bạch hai nhóm lỗi trong hệ thống log: các lỗi xảy ra lúc khởi động lạnh (như 404, CORS, sai kiểu MIME, lặp tiền tố đường dẫn) thuộc về khâu đóng gói, còn lỗi underrun trong trạng thái chạy ổn định thuộc về ngân sách hệ số thời gian thực.
+Hãy bắt đầu triển khai thử nghiệm (canary) trên một nhóm nhỏ người dùng máy tính để bàn, theo dõi sát tỷ lệ underrun và lỗi khởi tạo rồi mới mở rộng phạm vi. Cần tách bạch hai nhóm lỗi trong hệ thống log: các lỗi xảy ra lúc khởi động lạnh (như 404, CORS, sai kiểu MIME, lặp tiền tố đường dẫn) thuộc về khâu đóng gói, còn lỗi underrun trong trạng thái chạy ổn định thuộc về ngân sách hệ số thời gian thực.
 
 ## Mini-lab
 

@@ -19,8 +19,8 @@ Khi bạn cắt một đoạn ghi âm thành từng lát 20 ms, nhân mỗi lát
 
 ## Kiến thức cần nhớ: Chia khung, Bước nhảy và Overlap-Add đứng trên ba trụ cột nào?
 
-### 1. Bộ ba tham số: Frame Length ($$N$$), Hop Size ($$H$$) và Tỉ lệ chồng lấp
-Mỗi khung thứ $$m$$ bắt đầu tại vị trí $$mH$$ và lấy $$N$$ mẫu: $$x_m[n] = x[mH + n]\cdot w[n]$$. Tỉ lệ chồng lấp là $$1 - H/N$$ (ví dụ $$N = 960,\ H = 480 \implies$$ chồng lấp **50%**; $$H = 240 \implies$$ chồng lấp **75%**). Giảm $$H$$ giúp bám sát biến đổi nhanh của tiếng nói tốt hơn nhưng làm tăng tuyến tính số khung phải chạy FFT mỗi giây.
+### 1. Bộ ba tham số: Frame Length ($$N$$), Hop Size ($$H$$) và Tỷ lệ chồng lấp
+Mỗi khung thứ $$m$$ bắt đầu tại vị trí $$mH$$ và lấy $$N$$ mẫu: $$x_m[n] = x[mH + n]\cdot w[n]$$. Tỷ lệ chồng lấp là $$1 - H/N$$ (ví dụ $$N = 960,\ H = 480 \implies$$ chồng lấp **50%**; $$H = 240 \implies$$ chồng lấp **75%**). Giảm $$H$$ giúp bám sát biến đổi nhanh của tiếng nói tốt hơn nhưng làm tăng tuyến tính số khung phải chạy FFT mỗi giây.
 
 ### 2. Điều kiện Tái tạo Hoàn hảo COLA (Constant Overlap-Add)
 Nếu ta chưa sửa gì trong miền tần số (bộ lọc đồng nhất), tổng các cửa sổ trượt chồng lên nhau phải bằng **đúng một hằng số $$C > 0$$ tại mọi mẫu $$n$$**:

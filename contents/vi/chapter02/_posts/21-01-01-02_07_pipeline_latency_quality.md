@@ -22,7 +22,7 @@ Trong phòng thí nghiệm, bạn có thể đẩy kích thước cửa sổ lê
 ### 1. Giải phẫu tổng độ trễ (Algorithmic + Buffering + Compute Latency)
 Độ trễ một chiều của pipeline không chỉ là thời gian chạy mô hình! Nó gồm 4 phần cộng dồn: (1) **Độ trễ khung STFT/OLA** (thường bằng $$N$$ hoặc $$H$$ tùy cách căn đệm), (2) **Độ trễ nhìn trước (Look-ahead)** nếu dùng tích chập tương lai $$L_{\text{la}}$$ khung, (3) **Độ trễ đệm đồng bộ kích thước khối** (ví dụ nối 128 mẫu AudioWorklet với 480 mẫu hop), và (4) **Thời gian tính toán CPU** $$T_{\text{compute}}$$.
 
-### 2. Tỉ lệ thuận nghịch giữa Bước nhảy $$H$$ và Tải CPU
+### 2. Tỷ lệ thuận nghịch giữa Bước nhảy $$H$$ và Tải CPU
 Giảm bước nhảy $$H$$ đi một nửa (ví dụ từ 10 ms xuống 5 ms, tăng chồng lấp từ 50% lên 75%) giúp giảm độ trễ phản hồi và làm mượt chuyển tiếp âm thanh, nhưng lập tức **nhân đôi số khung mỗi giây** (từ 100 lên 200 khung/giây) — kéo theo tải CPU của cả FFT lẫn mạng nơ-ron tăng đúng **gấp 2 lần**!
 
 ### 3. Thiết kế điểm ngọt thực chiến (Sweet Spot)

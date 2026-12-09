@@ -40,7 +40,7 @@ Sau bài học này, bạn sẽ chọn được hình thức đánh giá phù h�
 
 ## Chọn quy trình khớp với quyết định kỹ thuật
 
-Dùng thử nội bộ (dogfood) — bật bộ khử nhiễu ngay trong các cuộc họp hàng ngày — rất hiệu quả để bắt lỗi treo ứng dụng, CPU tăng vọt hoặc cảm giác khó chịu rõ rệt, nhưng không giúp ước lượng tỉ lệ ưa chuộng giữa hai cấu hình. Kiểm thử AB yêu cầu người nghe chọn thích mẫu A, thích mẫu B hoặc hòa trên từng cặp âm thanh; đây là công cụ chuẩn xác để so sánh mức khử 80 với mức 60, hoặc so sánh bật processor với chế độ bypass (`setEnabled(false)`). Biến thể ABC bổ sung thêm mẫu neo (anchor) từ tín hiệu micro thô. Thang điểm kiểu MUSHRA (lấy cảm hứng từ chuẩn ITU-R BS.1534) cho phép chấm đồng thời nhiều hệ thống cùng mẫu neo nhưng đòi hỏi số người nghe lớn hơn. Tương tự, chuẩn ITU-T P.808 mô tả quy trình đánh giá giọng nói qua cộng đồng (crowdsourcing): hãy đọc để nắm vững nguyên tắc, rồi ghi nhận trung thực trong báo cáo rằng bạn đang chạy phiên bản thu gọn thay vì gắn mác “P.808” cho một buổi nghe thử 5 người trong văn phòng.
+Dùng thử nội bộ (dogfood) — bật bộ khử nhiễu ngay trong các cuộc họp hàng ngày — rất hiệu quả để bắt lỗi treo ứng dụng, CPU tăng vọt hoặc cảm giác khó chịu rõ rệt, nhưng không giúp ước lượng tỷ lệ ưa chuộng giữa hai cấu hình. Kiểm thử AB yêu cầu người nghe chọn thích mẫu A, thích mẫu B hoặc hòa trên từng cặp âm thanh; đây là công cụ chuẩn xác để so sánh mức khử 80 với mức 60, hoặc so sánh bật processor với chế độ bypass (`setEnabled(false)`). Biến thể ABC bổ sung thêm mẫu neo (anchor) từ tín hiệu micro thô. Thang điểm kiểu MUSHRA (lấy cảm hứng từ chuẩn ITU-R BS.1534) cho phép chấm đồng thời nhiều hệ thống cùng mẫu neo nhưng đòi hỏi số người nghe lớn hơn. Tương tự, chuẩn ITU-T P.808 mô tả quy trình đánh giá giọng nói qua cộng đồng (crowdsourcing): hãy đọc để nắm vững nguyên tắc, rồi ghi nhận trung thực trong báo cáo rằng bạn đang chạy phiên bản thu gọn thay vì gắn mác “P.808” cho một buổi nghe thử 5 người trong văn phòng.
 
 ## Kiểm soát biến nhiễu để kết quả phản ánh đúng bộ khử nhiễu
 
@@ -68,14 +68,14 @@ Giả sử tệp A đo được độ lớn tích hợp $$L_A = -26\text{ LUFS}$
 $$ g_A = 10^{(L_{\text{target}} - L_A)/20} = 10^{(-23 - (-26))/20} = 10^{3/20} \approx \mathbf{1{,}4125}. $$
 (Trước khi lưu WAV, kiểm tra thêm đỉnh cực đại $$\max_n \vert g_A x_A[n] \vert < 1{,}0$$ để chắc chắn phép nhân không gây cắt ngọn / clipping!).
 
-### Phép tính 2: Vì sao không bao giờ được gộp bảng AB thành một tỉ lệ thắng duy nhất?
+### Phép tính 2: Vì sao không bao giờ được gộp bảng AB thành một tỷ lệ thắng duy nhất?
 Xét bảng kết quả ngay bên dưới ($$N = 10$$ người chấm cho mỗi điều kiện, tổng $$30$$ lượt chấm):
-- **Nếu gộp chung cả 3 hàng:** Mới thắng $$7 + 4 + 3 = \mathbf{14}$$ lượt, Cũ thắng $$2 + 5 + 2 = \mathbf{9}$$ lượt, Hòa $$1 + 1 + 5 = \mathbf{7}$$ lượt. Nhìn con số tổng `14–9–7` (tỉ lệ thắng ròng 61% không tính hòa), nhiều người sẽ vội vã bấm nút phát hành!
+- **Nếu gộp chung cả 3 hàng:** Mới thắng $$7 + 4 + 3 = \mathbf{14}$$ lượt, Cũ thắng $$2 + 5 + 2 = \mathbf{9}$$ lượt, Hòa $$1 + 1 + 5 = \mathbf{7}$$ lượt. Nhìn con số tổng `14–9–7` (tỷ lệ thắng ròng 61% không tính hòa), nhiều người sẽ vội vã bấm nút phát hành!
 - **Khi tách riêng từng hàng:** Ở **Quán cà phê**, hệ thống mới **thua 4–5**! Nếu người dùng ứng dụng của bạn họp nhiều ở quán cà phê hoặc không gian mở, việc phát hành cấu hình này sẽ làm tệ đi chính kịch bản quan trọng nhất. Phân tầng giúp bạn quyết định đúng: giữ mặc định cũ hoặc thử một mức khử trung gian (ví dụ 70 thay vì 80).
 
 ## Cách trình bày báo cáo kết quả
 
-Với bài kiểm thử AB, hãy báo cáo đầy đủ số lượt ứng viên mới thắng, hệ nền (baseline) thắng và số lượt hòa — cả tổng thể lẫn tách riêng theo từng điều kiện. Trường hợp thắng ở tiếng bàn phím nhưng thua ở quán cà phê đòi hỏi quyết định phân nhánh rõ ràng: có thể phát hành mức khử thấp hơn làm mặc định kèm ghi nhận phần nhiễu quán còn lại, hoặc từ chối thay đổi mặc định; tuyệt đối không gộp tất cả các hàng thành một con số tỉ lệ thắng duy nhất. Nên đính kèm một mẫu minh họa có quyền phát công khai trong buổi demo (bài 09-05) kèm tên điều kiện cụ thể.
+Với bài kiểm thử AB, hãy báo cáo đầy đủ số lượt ứng viên mới thắng, hệ nền (baseline) thắng và số lượt hòa — cả tổng thể lẫn tách riêng theo từng điều kiện. Trường hợp thắng ở tiếng bàn phím nhưng thua ở quán cà phê đòi hỏi quyết định phân nhánh rõ ràng: có thể phát hành mức khử thấp hơn làm mặc định kèm ghi nhận phần nhiễu quán còn lại, hoặc từ chối thay đổi mặc định; tuyệt đối không gộp tất cả các hàng thành một con số tỷ lệ thắng duy nhất. Nên đính kèm một mẫu minh họa có quyền phát công khai trong buổi demo (bài 09-05) kèm tên điều kiện cụ thể.
 
 Mẫu bảng tổng hợp phục vụ ra quyết định:
 

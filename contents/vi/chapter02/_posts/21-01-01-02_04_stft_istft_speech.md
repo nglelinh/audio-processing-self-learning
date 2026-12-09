@@ -32,7 +32,7 @@ Ta thu được một ma trận số phức 2 chiều kích thước $$(T_{\text
 Khi khôi phục tín hiệu bằng **ISTFT**, mỗi khung phổ đã lọc $$\hat{X}(m, k)$$ được biến đổi IFFT về miền thời gian, nhân thêm **cửa sổ tổng hợp $$w_s[n]$$** rồi cộng chồng lấp (WOLA). Để tái tạo hoàn hảo khi không lọc ($$\hat{X} = X$$), ta cần điều kiện Princen–Bradley / WOLA: $$\sum_m w_a[n - mH]\,w_s[n - mH] = 1$$ — đạt được tự nhiên bằng cách chọn $$w_a[n] = w_s[n] = \sqrt{w_{\text{Hann}}[n]}$$ (hoặc cửa sổ Vorbis $$w[n] = \sin\bigl(\frac{\pi}{2}\sin^2\frac{\pi(n+0.5)}{N}\bigr)$$ mà DeepFilterNet sử dụng!).
 
 ### 3. Tính không nhất quán của STFT (STFT Inconsistency) sau khi áp mặt nạ
-Một tinh tế toán học rất quan trọng: không phải mọi ma trận số phức $$Y(m, k)$$ bất kỳ đều là STFT hợp lệ của một tín hiệu 1 chiều nào đó (vì các khung chồng lấp chia sẻ chung mẫu thời gian!). Khi ta nhân $$X(m, k)$$ với một mặt nạ khử nhiễu $$M(m, k)$$ thay đổi đột ngột, $$\hat{X} = M \cdot X$$ thường bị **không nhất quán**; phép ISTFT WOLA thực chất thực hiện **phép chiếu bình phương tối thiểu** tìm tín hiệu 1 chiều có STFT gần $$\hat{X}$$ nhất!
+Một lưu ý toán học rất quan trọng: không phải mọi ma trận số phức $$Y(m, k)$$ bất kỳ đều là STFT hợp lệ của một tín hiệu 1 chiều nào đó (vì các khung chồng lấp chia sẻ chung mẫu thời gian!). Khi ta nhân $$X(m, k)$$ với một mặt nạ khử nhiễu $$M(m, k)$$ thay đổi đột ngột, $$\hat{X} = M \cdot X$$ thường bị **không nhất quán**; phép ISTFT WOLA thực chất thực hiện **phép chiếu bình phương tối thiểu** tìm tín hiệu 1 chiều có STFT gần $$\hat{X}$$ nhất!
 
 ---
 

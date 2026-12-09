@@ -119,7 +119,7 @@ Bản thân `TrackProcessor` (móc biến đổi track của LiveKit) không t�
 
 ## Cấu hình cache HTTP
 
-Các thư mục phiên bản bất biến nên trả về header `Cache-Control: public, max-age=31536000, immutable`. Khi nội dung nhị phân thay đổi, hãy đăng tải sang một thư mục mới để tiền tố phiên bản của gói trỏ tới, tuyệt đối không ghi đè tệp tại URL đã gắn `immutable`. Không thêm tham số truy vấn kiểu `?t=Date.now()` mỗi lần vào phòng vì sẽ phá hỏng hoàn toàn tỉ lệ trúng cache. Nếu ứng dụng dùng thêm Cache API, hãy lập khóa theo URL đầy đủ có phiên bản, giới hạn dung lượng lưu trữ và cung cấp tùy chọn hỗ trợ xóa cache lọc nhiễu.
+Các thư mục phiên bản bất biến nên trả về header `Cache-Control: public, max-age=31536000, immutable`. Khi nội dung nhị phân thay đổi, hãy đăng tải sang một thư mục mới để tiền tố phiên bản của gói trỏ tới, tuyệt đối không ghi đè tệp tại URL đã gắn `immutable`. Không thêm tham số truy vấn kiểu `?t=Date.now()` mỗi lần vào phòng vì sẽ phá hỏng hoàn toàn tỷ lệ trúng cache. Nếu ứng dụng dùng thêm Cache API, hãy lập khóa theo URL đầy đủ có phiên bản, giới hạn dung lượng lưu trữ và cung cấp tùy chọn hỗ trợ xóa cache lọc nhiễu.
 
 Máy chủ cần phục vụ `df_bg.wasm` kèm header `Content-Type: application/wasm`. Thiếu header `Access-Control-Allow-Origin` thường chỉ hiện ra như một lỗi mạng chung chung, vì vậy cần ghi log rõ mã trạng thái HTTP và kiểu phản hồi. Cặp tệp WASM và gói mô hình phải được xem là một đơn vị nguyên tử: không ghép thử module SIMD của bản 1.3.0 với gói trọng số từ thời 1.1.2.
 

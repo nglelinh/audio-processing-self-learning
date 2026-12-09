@@ -29,7 +29,7 @@ Nếu nhân trực tiếp ma trận DFT cỡ $$N \times N$$ tốn $$O(N^2)$$ ph�
 Tách tổng DFT độ dài $$N$$ thành hai nửa: nửa các mẫu ở chỉ số **chẵn** $$x[2m]$$ (DFT là $$E[k]$$) và nửa ở chỉ số **lẻ** $$x[2m+1]$$ (DFT là $$O[k]$$). Nhờ tính chất $$W_N^{2mk} = W_{N/2}^{mk}$$, bài toán cỡ $$N$$ lập tức tách thành **hai bài toán DFT giống hệt nhau cỡ $$N/2$$**!
 
 ### 2. Phép ghép Cánh bướm (Butterfly) và Tận dụng đối xứng $$W_N^{k + N/2} = -W_N^k$$
-Điều kỳ diệu nằm ở khâu ghép: chỉ cần tính tích $$T_k = W_N^k O[k]$$ **đúng một lần**, ta thu ngay **cả hai** đầu ra đối diện nhau chỉ bằng 1 phép cộng và 1 phép trừ:
+Điểm mấu chốt nằm ở khâu ghép: chỉ cần tính tích $$T_k = W_N^k O[k]$$ **đúng một lần**, ta thu ngay **cả hai** đầu ra đối diện nhau chỉ bằng 1 phép cộng và 1 phép trừ:
 
 $$
 X[k] = E[k] + W_N^k O[k], \qquad X[k + N/2] = E[k] - W_N^k O[k].

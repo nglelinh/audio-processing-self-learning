@@ -12,13 +12,13 @@ draft: false
 
 Hãy thử bấm nút "Bật khử nhiễu" ngay giữa một câu nói trong cuộc gọi video: nếu kỹ sư quên xử lý mượt ranh giới trạng thái, bạn sẽ nghe ngay một tiếng *tách* chói tai, theo sau là một chùm nhiễu rít dài đúng 10 mili giây trước khi giọng nói mới êm lại. Tại sao một mô hình chạy nhanh dư dả (RTF chỉ 0,04) vẫn phát ra tiếng tách đúng lúc người dùng bấm nút? Câu trả lời không nằm ở tốc độ CPU — mà nằm ở **trí nhớ ẩn (streaming state)** mà mô hình mang theo từ hop này sang hop khác.
 
-Một bộ tăng cường giọng nói chạy theo luồng (streaming) là hàm của cả hop hiện tại lẫn toàn bộ trạng thái (state) được giữ lại từ hop trước đó: đuôi chồng lấp của STFT (short-time Fourier transform, biến đổi Fourier thời gian ngắn), véctơ trạng thái của GRU (gated recurrent unit, đơn vị hồi tiếp có cổng), lịch sử khung của bộ lọc sâu (deep filter) và các mẫu chưa đọc trong ring buffer. Nếu xóa trắng cụm trạng thái này giữa cuộc gọi, hop kế tiếp sẽ không còn khớp với phần đuôi trước đó, khiến người nghe nghe thấy tiếng tách (click) hoặc một chùm nhiễu kéo dài bằng một hop.
+Một bộ tăng cường giọng nói chạy theo luồng (streaming) là hàm của cả hop hiện tại lẫn toàn bộ trạng thái (state) được giữ lại từ hop trước đó: đuôi chồng lấp của STFT (short-time Fourier transform, biến đổi Fourier thời gian ngắn), vector trạng thái của GRU (gated recurrent unit, đơn vị hồi tiếp có cổng), lịch sử khung của bộ lọc sâu (deep filter) và các mẫu chưa đọc trong ring buffer. Nếu xóa trắng cụm trạng thái này giữa cuộc gọi, hop kế tiếp sẽ không còn khớp với phần đuôi trước đó, khiến người nghe nghe thấy tiếng tách (click) hoặc một chùm nhiễu kéo dài bằng một hop.
 
 **Mạch bài học:** Tiếng tách khi bấm nút dù RTF rất thấp → Kiến thức cần nhớ (Hàm có trạng thái trong DSP/RNN, Tái tạo liên tục OLA, Crossfade không gián đoạn) → Bảng kiểm kê 7 thành phần trạng thái ở 48 kHz → Chính sách xử lý 5 sự kiện (khởi động lạnh, bật/tắt, đổi thiết bị, underrun) → Giải thích tính tay bước nhảy gián đoạn khi xóa đuôi OLA và công thức crossfade 480 mẫu → Cuộc gọi dài, Mini-lab và Bài tập.
 
 ![Ring buffer mà các mẫu chưa đọc là state phải sống qua hop kế]({{ site.imgurl }}/generated/ring-buffer.png)
 
-*Hình. Cung chứa các mẫu chưa đọc trong ring buffer là một phần của trạng thái: nó phải nằm trên cùng vùng nhớ đó ở callback kế tiếp. Quy tắc tương tự áp dụng cho véctơ ẩn của GRU và cho 4 khung STFT quá khứ mà bộ lọc sâu 5 tap vẫn cần dùng. Xóa bất kỳ thành phần nào trong số này tại biên hop đều tạo ra một bước nhảy đột ngột, nghe thành tiếng tách hoặc một chùm nhiễu ngắn.*
+*Hình. Cung chứa các mẫu chưa đọc trong ring buffer là một phần của trạng thái: nó phải nằm trên cùng vùng nhớ đó ở callback kế tiếp. Quy tắc tương tự áp dụng cho vector ẩn của GRU và cho 4 khung STFT quá khứ mà bộ lọc sâu 5 tap vẫn cần dùng. Xóa bất kỳ thành phần nào trong số này tại biên hop đều tạo ra một bước nhảy đột ngột, nghe thành tiếng tách hoặc một chùm nhiễu ngắn.*
 
 ## Mục tiêu học tập
 
@@ -60,7 +60,7 @@ Sau bài học này, bạn sẽ liệt kê được đầy đủ các trạng th
 | Cổng SNR | Giá trị $$\xi$$ đang cập nhật liên tục (bài 04-03) | Gây im lặng đột ngột nếu ép $$\xi<-10$$ dB |
 | Hệ số khuếch đại làm trơn | Một giá trị cho mỗi băng tần ($$\lambda=0{,}6$$ trong RNNoise) | Tạo gai khuếch đại kéo dài một khung |
 
-ONNX Runtime chỉ duy trì cụm trạng thái này nếu đồ thị mô hình khai báo rõ các tensor trạng thái ở đầu vào/đầu ra và bạn sao chép đầu ra của hop này đưa ngược lại làm đầu vào cho hop kế tiếp. Một lời gọi không trạng thái (stateless) vẫn trả về tensor hợp lệ về mặt cú pháp, nhưng đó không phải là bộ khử nhiễu streaming đúng nghĩa. Việc khởi tạo lại session ở mỗi hop cũng phá vỡ hoàn toàn ngân sách RTF (real-time factor, hệ số thời gian thực; xem bài 05-01). Nguyên tắc bất di bất dịch là mỗi cuộc gọi sở hữu một véctơ trạng thái riêng: nếu hai tab dùng chung một vùng trạng thái, chúng sẽ ghi đè cập nhật của nhau và cả hai đều phát ra tiếng tách.
+ONNX Runtime chỉ duy trì cụm trạng thái này nếu đồ thị mô hình khai báo rõ các tensor trạng thái ở đầu vào/đầu ra và bạn sao chép đầu ra của hop này đưa ngược lại làm đầu vào cho hop kế tiếp. Một lời gọi không trạng thái (stateless) vẫn trả về tensor hợp lệ về mặt cú pháp, nhưng đó không phải là bộ khử nhiễu streaming đúng nghĩa. Việc khởi tạo lại session ở mỗi hop cũng phá vỡ hoàn toàn ngân sách RTF (real-time factor, hệ số thời gian thực; xem bài 05-01). Nguyên tắc bất di bất dịch là mỗi cuộc gọi sở hữu một vector trạng thái riêng: nếu hai tab dùng chung một vùng trạng thái, chúng sẽ ghi đè cập nhật của nhau và cả hai đều phát ra tiếng tách.
 
 ### Hiện tượng nghe được khi reset trạng thái
 
@@ -105,7 +105,7 @@ Giả sử tại ranh giới chuyển mạch, $$y_{\text{dry}} = 0{,}80$$ và $$
 
 ### Cuộc gọi kéo dài
 
-Một cuộc gọi dài 45 phút với hop 10 ms trải qua $$45\times 60\times 100=270\,000$$ bước cập nhật GRU liên tiếp. Hiện tượng trôi trạng thái (drift) là sự dịch chuyển chậm của véctơ ẩn theo thời gian — khiến âm thanh bị đục dần hoặc có cảm giác bơm tiếng — khác hẳn với tiếng tách đột ngột dài một hop. Lưu ý rằng bài 04-05 chỉ liệt kê Fast-ULCNet trong danh sách tham khảo cho chủ đề luồng dài, chứ không trích dẫn bài báo nào tại đây. Một biện pháp thực tế là kéo dần trạng thái về 0 trong vài trăm mili giây khi phát hiện khoảng lặng (kéo tức thì sẽ tương đương một lần reset), đồng thời so sánh bản ghi của cùng một đoạn âm thanh hiệu chuẩn ở phút thứ 1 và phút thứ 40 để kiểm tra độ ổn định.
+Một cuộc gọi dài 45 phút với hop 10 ms trải qua $$45\times 60\times 100=270\,000$$ bước cập nhật GRU liên tiếp. Hiện tượng trôi trạng thái (drift) là sự dịch chuyển chậm của vector ẩn theo thời gian — khiến âm thanh bị đục dần hoặc có cảm giác bơm tiếng — khác hẳn với tiếng tách đột ngột dài một hop. Lưu ý rằng bài 04-05 chỉ liệt kê Fast-ULCNet trong danh sách tham khảo cho chủ đề luồng dài, chứ không trích dẫn bài báo nào tại đây. Một biện pháp thực tế là kéo dần trạng thái về 0 trong vài trăm mili giây khi phát hiện khoảng lặng (kéo tức thì sẽ tương đương một lần reset), đồng thời so sánh bản ghi của cùng một đoạn âm thanh hiệu chuẩn ở phút thứ 1 và phút thứ 40 để kiểm tra độ ổn định.
 
 ### Vòng lặp phản hồi trạng thái
 
@@ -149,7 +149,7 @@ print("step", float(mixed[0] - mixed_reset[0]))
 PY
 ```
 
-**Kết quả kỳ vọng.** `continuous [0.8, 0.8] tail [0.1, 0.1]`, `after_zero_tail [0.4, 0.4]`, và `step 0.4`. Ở đường xử lý liên tục, đuôi của khung trước (`[0.4, 0.4]`) được cộng vào phần chồng lấp của khung kế tiếp. Khi xóa đuôi về 0, phần đóng góp đó biến mất và đầu ra bị hụt một bậc bằng 0,4. Khi phóng đại lên hop thực tế 480 mẫu, bước nhảy gián đoạn đó sẽ nghe rõ thành một tiếng tách. Reset trạng thái GRU cũng có bản chất tương tự với một véctơ phức tạp hơn: hop đầu tiên sau khi xóa về 0 rơi vào trạng thái quá độ chưa từng gặp lúc huấn luyện, phát ra tiếng tách hoặc một chùm nhiễu.
+**Kết quả kỳ vọng.** `continuous [0.8, 0.8] tail [0.1, 0.1]`, `after_zero_tail [0.4, 0.4]`, và `step 0.4`. Ở đường xử lý liên tục, đuôi của khung trước (`[0.4, 0.4]`) được cộng vào phần chồng lấp của khung kế tiếp. Khi xóa đuôi về 0, phần đóng góp đó biến mất và đầu ra bị hụt một bậc bằng 0,4. Khi phóng đại lên hop thực tế 480 mẫu, bước nhảy gián đoạn đó sẽ nghe rõ thành một tiếng tách. Reset trạng thái GRU cũng có bản chất tương tự với một vector phức tạp hơn: hop đầu tiên sau khi xóa về 0 rơi vào trạng thái quá độ chưa từng gặp lúc huấn luyện, phát ra tiếng tách hoặc một chùm nhiễu.
 
 **Lỗi thường gặp.** Xóa `tail` “cho chắc ăn” ở mỗi hop rồi tạo ra tiếng tách đều đặn sau từng hop; reset trạng thái khi mute mà không crossfade; dùng chung một biến `tail` cho hai luồng âm thanh khiến chúng cộng chồng lấp sang nhau; hoặc chẩn đoán nhầm bước nhảy 0,4 là lỗi RTF trong khi CPU vẫn xử lý đúng hạn còn nguyên nhân nằm ở quản lý trạng thái.
 
@@ -176,6 +176,6 @@ PY
 
 ## Video tham khảo
 
-- [Gated Recurrent Unit &#124; GRU &#124; Explained in detail](https://www.youtube.com/watch?v=IBs8D8PWMc8) — Learn With Jay, tiếng Anh. **Xem trước.** Video giải thích cách cổng cập nhật duy trì trạng thái qua từng bước thời gian — đúng với vai trò véctơ GRU giữa các hop trong bộ khử nhiễu streaming.
+- [Gated Recurrent Unit &#124; GRU &#124; Explained in detail](https://www.youtube.com/watch?v=IBs8D8PWMc8) — Learn With Jay, tiếng Anh. **Xem trước.** Video giải thích cách cổng cập nhật duy trì trạng thái qua từng bước thời gian — đúng với vai trò vector GRU giữa các hop trong bộ khử nhiễu streaming.
 - [DeepFilterNet: A Low Complexity Speech Enhancement Framework for Full-Band Audio (ICASSP 2022)](https://www.youtube.com/watch?v=it90gBqkY6k) — Hendrik Schröter, tiếng Anh. Bộ mã hóa GRU chính là trạng thái hồi tiếp không được phép xóa giữa cuộc gọi.
 - [RNNoise, Neural Speech Enhancement, and the Browser](https://www.youtube.com/watch?v=nsscrYdrGRE) — W3C, tiếng Anh. Mô hình GRU gọn nhẹ xuất hệ số khuếch đại theo từng khung là ví dụ trực quan ở quy mô giảng dạy cho khái niệm trạng thái streaming.

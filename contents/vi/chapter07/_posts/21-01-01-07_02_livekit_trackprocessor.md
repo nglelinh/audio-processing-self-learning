@@ -36,7 +36,7 @@ Sau bài học này, bạn sẽ sắp xếp chính xác thứ tự gọi `new De
 
 ### 3. Tách đường găng Báo hiệu (Signaling) khỏi đường tải Tài nguyên (Asset Loading)
 - **Là gì:** `room.connect()` (WebSocket + ICE/DTLS) chạy song song hoặc trước khi `setProcessor()` hoàn tất tải WASM + mô hình từ CDN.
-- **Nghiên cứu gì:** Giảm thời gian vào phòng (Time-to-Join) từ vài giây xuống dưới nửa giây trên mạng di động, đồng thời thu thập telemetry (`ns_init_ms`, tỉ lệ trúng cache, lý do fallback) mà không chạm vào âm thanh thô.
+- **Nghiên cứu gì:** Giảm thời gian vào phòng (Time-to-Join) từ vài giây xuống dưới nửa giây trên mạng di động, đồng thời thu thập telemetry (`ns_init_ms`, tỷ lệ trúng cache, lý do fallback) mà không chạm vào âm thanh thô.
 
 ## Kế hoạch 60 phút
 
@@ -111,7 +111,7 @@ Hãy tính trực tiếp thời điểm người dùng **thấy mặt đồng ng
 | **Chặn tuần tự (Sai):** `await setProcessor` rồi mới `room.connect` | $$200 + 2800 + 450 = \mathbf{3\,450\text{ ms}}$$ | **Không vào được phòng!** | $$3\,450\text{ ms}$$ |
 | **Song song không chặn (Chuẩn):** `room.connect` độc lập, tải NS nền | **$$450\text{ ms}$$** (nhanh hơn **$$7{,}7\times$$**) | Vẫn vào phòng & phát tiếng gốc bình thường | $$2\,800\text{ ms}$$ (chuyển êm không đứt cuộc gọi) |
 
-Chú ý chi tiết kỹ thuật tinh tế: khi `room.connect` chạy song song với `setProcessor`, tổng thời gian chờ không phải là tổng ($$450 + 2800$$) mà là $$\max(450,\, 200 + 2800)$$ — đồng thời người dùng nghe được ngay âm thanh từ phòng họp chỉ sau **0,45 giây**!
+Chú ý chi tiết kỹ thuật quan trọng: khi `room.connect` chạy song song với `setProcessor`, tổng thời gian chờ không phải là tổng ($$450 + 2800$$) mà là $$\max(450,\, 200 + 2800)$$ — đồng thời người dùng nghe được ngay âm thanh từ phòng họp chỉ sau **0,45 giây**!
 
 ### Xử lý nghẽn (backpressure)
 
@@ -135,7 +135,7 @@ Lời gọi `await audioTrack.setProcessor(filter)` sẽ chờ `init`, mà `init
 
 Khi tab chuyển sang chạy nền, trình duyệt sẽ bóp tốc độ các bộ định thời; callback âm thanh tuy được ưu tiên hơn nhưng vẫn tiêu tốn tài nguyên đáng kể. Trên Safari iOS, `AudioContext` chỉ có thể `resume` từ một thao tác chạm trực tiếp của người dùng, vì vậy hãy gắn bước khởi tạo vào nút tham gia phòng. Ngoài ra, chạy đồng thời camera, mô hình khử nhiễu và bộ mã hóa Opus có thể làm nóng và hạ xung CPU trên điện thoại tầm trung. Tốc độ lấy mẫu của thiết bị Bluetooth SCO đôi khi không đạt 48 kHz, nhưng vẫn nên giữ `AudioContext` ở 48 kHz theo tài liệu hướng dẫn bất cứ khi nào có thể.
 
-Dữ liệu telemetry cần thu thập (tuyệt đối không đính kèm âm thanh thô) gồm: `ns_init_ms`, dung lượng tải về, tỉ lệ trúng cache, trạng thái bật/tắt, mức khử nhiễu, các phân vị hệ số thời gian thực và lý do chuyển sang fallback. Đây là các chỉ số độ tin cậy vận hành; còn đánh giá chất lượng nghe như MOS sẽ được học ở Chương 08.
+Dữ liệu telemetry cần thu thập (tuyệt đối không đính kèm âm thanh thô) gồm: `ns_init_ms`, dung lượng tải về, tỷ lệ trúng cache, trạng thái bật/tắt, mức khử nhiễu, các phân vị hệ số thời gian thực và lý do chuyển sang fallback. Đây là các chỉ số độ tin cậy vận hành; còn đánh giá chất lượng nghe như MOS sẽ được học ở Chương 08.
 
 ## Mini-lab
 
