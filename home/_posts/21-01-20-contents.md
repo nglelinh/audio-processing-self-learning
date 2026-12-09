@@ -2,7 +2,7 @@
 layout: post
 title: contents
 chapter: home
-order: 1
+order: 2
 ---
 
 Real-time audio noise suppression for Vietnamese software engineers: **deep Fourier & audio DSP**, through DeepFilterNet and Mezon product integration. Each required lesson is a full EN/VI article with a labeled figure under `img/generated/`, a mini-lab, and exercises with hints. The public integration target is npm `deepfilternet3-noise-filter` 1.3.0 (`DeepFilterNoiseFilterProcessor` on a LiveKit track).

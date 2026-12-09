@@ -1,39 +1,32 @@
 ---
 layout: post
 title: introduction
-order: 3
+order: 1
 chapter: home
 ---
 
-# Welcome — Real-Time Audio Noise Suppression
+# Xử lý Âm thanh Thời gian thực: Từ Giải tích Fourier đến Lọc nhiễu Neural trên Web
 
-This bilingual course takes you from first-principles DSP to shipping neural noise suppression in real-time call stacks. The intended audience is Vietnamese software engineers who already write code and want a rigorous, product-aware path into speech enhancement.
+Trong một cuộc gọi trực tuyến, tiếng gõ phím, tiếng quạt hay tiếng xe ngoài phố trộn vào giọng nói theo thời gian thực. Làm thế nào một trình duyệt web hay ứng dụng di động tách sạch giọng nói **chỉ trong vài mili-giây cho mỗi khung âm thanh**, mà không méo tiếng và không làm nghẽn CPU?
 
-## What you will learn
+Khóa học song ngữ Việt – Anh (**11 chương, 53 bài giảng cho mỗi ngôn ngữ**) đưa kỹ sư phần mềm đi từ nguyên lý **Giải tích Fourier (FT, DFT, FFT, STFT/ISTFT)** và xử lý tín hiệu số cổ điển (**Wiener, Kalman, WebRTC APM, beamforming**) tới lọc nhiễu bằng mạng nơ-ron (**DeepFilterNet**) và triển khai thực chiến trên **AudioWorklet, WebAssembly SIMD, WebRTC / LiveKit** — gắn trực tiếp với hệ thống `mezonai/mezon-noise-suppression` (npm `deepfilternet3-noise-filter` 1.3.0).
 
-- Frame-based audio processing, STFT/ISTFT, and latency budgets.
-- Classical NS ideas still used as front-ends or fallbacks.
-- DeepFilterNet-style deep filtering and how it differs from magnitude masks.
-- Real-time and on-device constraints (RTF, AudioWorklet, ORT/WASM).
-- Integration patterns with WebRTC and LiveKit.
-- Honest evaluation (SI-SDR, DNSMOS, listening).
+<div class="content-box insight-box textbook-block" markdown="1">
 
-## Capstone context
+**Bốn chặng hành trình từ toán tín hiệu đến sản phẩm thực tế:**
 
-Work is aligned with **Mezon** noise suppression: GitHub `mezonai/mezon-noise-suppression`, npm `deepfilternet3-noise-filter`. You will learn the techniques behind the product — not only how to call the package.
+1. **Fourier & Pipeline Âm thanh (Chương 00–02):** Lấy mẫu Nyquist, DFT như phép đổi cơ sở trực giao, thuật toán FFT, cửa sổ hóa, chồng lắp–cộng (OLA) và đọc ảnh phổ (*spectrogram*).
+2. **Lọc nhiễu Cổ điển & Neural SE (Chương 03–04):** Trừ phổ, lọc Wiener, trực giác Kalman, khử vọng AEC, beamforming và bước nhảy từ mặt nạ biên độ sang **lọc sâu phức (deep filtering)**.
+3. **Kỹ thuật Thời gian thực & Triển khai Web (Chương 05–07):** Ngân sách độ trễ (*RTF*), vòng đệm (*ring buffer*), `AudioWorklet`, lượng tử hóa ONNX / `tract` / `simd128` WASM và tích hợp LiveKit `TrackProcessor`.
+4. **Đánh giá & Đồ án Mezon (Chương 08–10):** Đo lường trung thực bằng **SI-SDR**, **DNSMOS**, kiểm thử thính giác và giải phẫu kiến trúc `deepfilternet3-noise-filter` (kèm phần mở rộng Rust `df-core`).
 
-## Prerequisites
+</div>
 
-- Comfortable with TypeScript/JavaScript or similar; willingness to read short Python/Rust snippets.
-- No prior DSP course required.
-- Headphones recommended for listening comparisons.
+## Điều kiện đầu vào và lộ trình học
 
-## How to navigate
+- **Đối tượng:** Kỹ sư phần mềm và sinh viên CNTT thành thạo TypeScript/JavaScript hoặc Python/Rust; **không yêu cầu học trước môn Xử lý tín hiệu số (DSP)**. Nên dùng tai nghe khi đối chiếu mẫu âm thanh.
+- **Lộ trình đề xuất:** Bắt đầu từ [Chương 00 (Tiếng Việt)]({{ site.baseurl }}/contents/vi/chapter00/) hoặc [Chapter 00 (English)]({{ site.baseurl }}/contents/en/chapter00/), học liền mạch Chương 01–04 để nắm nền tảng Fourier và mô hình, Chương 05–07 cho kỹ thuật triển khai thời gian thực, Chương 08 để đánh giá khách quan và Chương 09 cho đồ án Mezon.
 
-1. Start at Chapter 00 for framing and the Mezon map.
-2. Follow 01 → 03 for foundations and models.
-3. Use 04 → 06 when you care about shipping.
-4. Chapter 07 before claiming quality wins; Chapter 08 for the capstone; Chapter 09 for reading paths.
+---
 
-## Feedback
-
+*English overview: This bilingual course (**11 chapters, 53 lessons per language**) guides software engineers from first-principles Fourier analysis (FT/DFT/FFT/STFT) and classical speech enhancement (Wiener, Kalman, WebRTC APM) to **DeepFilterNet**, real-time browser constraints (`AudioWorklet`, WASM SIMD, ONNX/`tract`), LiveKit `TrackProcessor` integration, rigorous evaluation (SI-SDR, DNSMOS), and the **Mezon** noise-suppression capstone (`deepfilternet3-noise-filter`).*
