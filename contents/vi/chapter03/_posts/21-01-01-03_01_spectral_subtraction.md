@@ -90,7 +90,7 @@ $$
 
 trong đó $$\lambda$$ gần bằng 1 nếu cần tốc độ thích nghi chậm và ổn định.
 
-**Giả định Điểm chính:** Với nhiễu không dừng (tiếng gõ phím, người nói chuyện xung quanh, nhạc nền), ước lượng nền cập nhật chậm sẽ **trừ thiếu** khi nhiễu bùng phát và **trừ dư** ngay sau đó — đây là lý do trừ phổ thuần túy không đáp ứng được yêu cầu VoIP hiện đại.
+**Giả định quan trọng:** Với nhiễu không dừng (tiếng gõ phím, người nói chuyện xung quanh, nhạc nền), ước lượng nền cập nhật chậm sẽ **trừ thiếu** khi nhiễu bùng phát và **trừ dư** ngay sau đó — đây là lý do trừ phổ thuần túy không đáp ứng được yêu cầu VoIP hiện đại.
 
 ### Trừ dư (over-subtraction) và ngưỡng sàn phổ (spectral floor)
 
