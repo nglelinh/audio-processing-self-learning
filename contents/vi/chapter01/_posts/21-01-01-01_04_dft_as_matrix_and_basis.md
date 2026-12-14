@@ -70,7 +70,7 @@ Hãy tự tay nhân $$\mathbf{F}_4$$ với tín hiệu cosin thực $$\mathbf{x}
 
 ## Mục tiêu học tập
 
-1. Hiểu DFT dưới cách nhìn phép chiếu lên hệ cơ sở hàm mũ phức.
+1. Hiểu DFT theo cách nhìn phép chiếu lên hệ cơ sở hàm mũ phức.
 2. Viết DFT ở dạng ma trận và phân biệt quy ước chuẩn hóa unitary với quy ước không chuẩn hóa.
 3. Sử dụng phép kiểm tra năng lượng theo Parseval để xác thực pipeline STFT/ISTFT.
 4. Chuyển đổi thành thạo giữa chỉ số bin, tần số Hz và tần số chuẩn hóa.

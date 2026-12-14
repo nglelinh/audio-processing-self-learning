@@ -66,7 +66,7 @@ $$
 | Phút | Hoạt động |
 |-----:|-----------|
 | 0–12 | Ôn tập tích chập LTI và đáp ứng tần số |
-| 12–28 | Độ lợi miền STFT dưới cách nhìn bộ lọc biến thiên theo thời gian |
+| 12–28 | Độ lợi miền STFT theo cách nhìn bộ lọc biến thiên theo thời gian |
 | 28–42 | Tích chập nhanh qua FFT và kỹ thuật OLA/OLS |
 | 42–52 | Ví dụ thực tế trong NS: lọc thông cao, độ lợi Wiener và mặt nạ mạng nơ-ron |
 | 52–60 | Bài tập nhỏ |

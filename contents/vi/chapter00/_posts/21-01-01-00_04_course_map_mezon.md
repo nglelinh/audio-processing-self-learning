@@ -74,7 +74,7 @@ Tại sao không thể gọi trực tiếp DeepFilterNet3 trong mỗi lần `Aud
 | Ch | Chủ đề | Mục đích |
 |----|--------|----------|
 | 00 | Định khung bài toán | Thống nhất thuật ngữ và ngữ cảnh Mezon |
-| 01 | Fourier & biến đổi rời rạc (**chuyên sâu**) | Đọc và phân tích STFT/FFT dưới cách nhìn kỹ sư |
+| 01 | Fourier & biến đổi rời rạc (**chuyên sâu**) | Đọc và phân tích STFT/FFT theo cách nhìn kỹ sư |
 | 02 | Pipeline xử lý âm thanh | Chuỗi PCM → định khung → STFT → đánh đổi độ trễ |
 | 03 | NS / AEC / beamforming cổ điển | Các giả định nền tảng mà DeepFilterNet vẫn kế thừa |
 | 04 | Tăng cường tiếng nói bằng mạng nơ-ron & họ DeepFilterNet | Ý chính của mô hình và khảo sát các nhánh kế thừa |
