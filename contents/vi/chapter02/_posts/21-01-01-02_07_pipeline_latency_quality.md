@@ -187,7 +187,7 @@ print("RTF if process() takes 12 ms", rtf(12.0, hop_ms))
 
 **Kết quả kỳ vọng.** Độ trễ khung là `20.0` ms, hop `10.0` ms và quantum khoảng `2.67` ms; RTF in ra lần lượt là `0.3` và `1.2`. Trường hợp sau vượt hạn hop dù 12 ms vẫn nhỏ hơn độ dài cửa sổ 20 ms.
 
-**Lỗi thường gặp.** Chia thời gian xử lý thực tế cho độ dài cửa sổ thay vì cho hop sẽ cho ra RTF $$12/20 = 0.6$$ và che giấu hoàn toàn lỗi overrun; diễn giải RTF 0.3 thành "độ trễ 3 ms" là đánh đồng hai đồng hồ độc lập, khiến bảng kiểm tra báo đạt trong khi người dùng vẫn nghe thấy độ trễ hoặc tiếng nổ. Tình huống p99 đạt 12 ms trong khi trung bình chỉ 3 ms chính là cảnh báo phần chính của hình minh họa: luôn phải ghi log cả hai.
+**Lỗi thường gặp.** Chia thời gian xử lý thực tế cho độ dài cửa sổ thay vì cho hop sẽ cho ra RTF $$12/20 = 0.6$$ và che giấu hoàn toàn lỗi overrun; diễn giải RTF 0.3 thành "độ trễ 3 ms" là đánh đồng hai đồng hồ độc lập, khiến bảng kiểm tra báo đạt trong khi người dùng vẫn nghe thấy độ trễ hoặc tiếng nổ. Tình huống p99 đạt 12 ms trong khi trung bình chỉ 3 ms chính là cảnh báo chính của hình minh họa: luôn phải ghi log cả hai.
 
 ## Bài tập nhỏ
 

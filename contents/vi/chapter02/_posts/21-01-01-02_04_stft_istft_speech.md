@@ -10,7 +10,7 @@ lesson_type: required
 draft: false
 ---
 
-Biến đổi Fourier thời gian ngắn (STFT) là biểu diễn phần chính của cả khử nhiễu cổ điển lẫn họ mô hình DeepFilterNet. Trong bài học này, phép biến đổi thuận dùng cửa sổ phân tích, còn phép biến đổi nghịch chỉ rõ cửa sổ tổng hợp riêng biệt để áp dụng chính xác điều kiện COLA từ bài 02-02 mà không bị ẩn đi bước nhân cửa sổ nào.
+Biến đổi Fourier thời gian ngắn (STFT) là biểu diễn chính của cả khử nhiễu cổ điển lẫn họ mô hình DeepFilterNet. Trong bài học này, phép biến đổi thuận dùng cửa sổ phân tích, còn phép biến đổi nghịch chỉ rõ cửa sổ tổng hợp riêng biệt để áp dụng chính xác điều kiện COLA từ bài 02-02 mà không bị ẩn đi bước nhân cửa sổ nào.
 
 
 Nếu biến đổi Fourier thông thường giống như việc ép cả một bản giao hưởng dài 5 phút thành một danh sách thống kê duy nhất xem nốt Đô, Rê, Mi xuất hiện bao nhiêu lần (mất sạch thứ tự thời gian!), thì **Biến đổi Fourier Thời gian Ngắn (STFT)** chính là **bản khuông nhạc sống**: trục ngang ghi thời gian theo từng khung 10 ms, trục dọc ghi tần số theo từng bin 50 Hz, còn mỗi ô $$(t, f)$$ chứa biên độ và pha tức thời của âm thanh tại đúng khoảnh khắc đó. Hầu hết các hệ thống tăng cường tiếng nói hiện đại — từ bộ lọc Wiener cổ điển đến **DeepFilterNet** — đều làm việc trực tiếp trên "bản khuông nhạc số" STFT rồi dịch ngược về sóng âm bằng **ISTFT**.

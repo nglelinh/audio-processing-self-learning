@@ -36,7 +36,7 @@ Chọn kích thước FFT $$N$$ quyết định trực tiếp khoảng cách gi�
 
 ### Giải thích: tự tay kiểm tra bộ thông số khung thực chiến của DeepFilterNet
 
-Hãy kiểm chứng trọn bộ thông số phần chính của hệ thống khử nhiễu 48 kHz bằng những phép chia sơ cấp:
+Hãy kiểm chứng trọn bộ thông số chính của hệ thống khử nhiễu 48 kHz bằng những phép chia sơ cấp:
 
 1. **Độ dài khung & Bước nhảy:** Với $$f_s = 48\,000\text{ Hz}$$, chọn khung $$N = 960\text{ mẫu}$$ và bước nhảy $$H = 480\text{ mẫu}$$:
    - Thời lượng khung: $$T_{\text{frame}} = \frac{960}{48\,000} = \mathbf{20\text{ ms}}$$.

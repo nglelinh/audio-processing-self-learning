@@ -32,7 +32,7 @@ Sau bài học này, bạn sẽ phân biệt được lượng tử hóa INT8 đ
 
 ### 2. Sai số tuyệt đối đều vs. Cảm thụ logarit (dB) của tai người
 - **Là gì:** Lượng tử hóa đều tạo ra sai số *tuyệt đối* như nhau ($$\le s/2$$) trên toàn dải giá trị, nhưng tai người cảm nhận âm lượng theo thang **logarit (decibel)** — tức phụ thuộc vào sai số *tương đối* $$\hat{g}/g$$.
-- **Nghiên cứu gì:** Giải thích nghịch lý phần chính của bài: cùng một sai số tuyệt đối $$0{,}0039$$ là hoàn toàn vô hại ở $$g = 0{,}5$$ (chỉ lệch 0,07 dB), nhưng lại là thảm họa gần **+6 dB** ở bin nhiễu có $$g = 0{,}004$$!
+- **Nghiên cứu gì:** Giải thích nghịch lý chính của bài: cùng một sai số tuyệt đối $$0{,}0039$$ là hoàn toàn vô hại ở $$g = 0{,}5$$ (chỉ lệch 0,07 dB), nhưng lại là thảm họa gần **+6 dB** ở bin nhiễu có $$g = 0{,}004$$!
 
 ### 3. Hiệu chuẩn (Calibration) và Lượng tử hóa hỗn hợp (Mixed Precision)
 - **Là gì:** Quy trình chạy một tập âm thanh đại diện (khoảng lặng, giọng nhỏ, tạp âm đám đông, SNR thấp) qua mô hình để ước lượng dải động từng lớp (Static PTQ), kết hợp giữ nguyên các lớp nhạy cảm (tầng xuất gain, trạng thái hồi tiếp GRU) ở `float32`.

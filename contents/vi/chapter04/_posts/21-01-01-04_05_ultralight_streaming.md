@@ -83,7 +83,7 @@ Các đoạn nghe thử dài 3 giây che giấu hoàn toàn hiện tượng trô
 
 ## Giải thích: Tự tính tay sự tách rời MAC/RTF và cơ chế tích lũy trôi trạng thái
 
-Hãy kiểm chứng hai hiện tượng phần chính của bài bằng hai phép tính ngắn gọn trên giấy.
+Hãy kiểm chứng hai hiện tượng chính của bài bằng hai phép tính ngắn gọn trên giấy.
 
 ### Phép tính 1: Vì sao GMAC tăng 2,3% mà RTF lại giảm gần 3 lần?
 Lấy đúng hai hàng số liệu công bố của DeepFilterNet2 trên cùng CPU Core i5-8250U:
