@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "04-06 RNNoise như liên kết giảng dạy"
+title: "04-06 RNNoise như bài chuyển tiếp"
 chapter: "04"
 order: 6
 lang: vi

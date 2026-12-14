@@ -125,7 +125,7 @@
   **VI** 04-05 Mô hình streaming siêu nhẹ
 
 - **EN** 04-06 RNNoise as a teaching bridge  
-  **VI** 04-06 RNNoise như liên kết giảng dạy
+  **VI** 04-06 RNNoise như bài chuyển tiếp
 
 
 ## Chapter 05: Real-time constraints / Ràng buộc thời gian thực
