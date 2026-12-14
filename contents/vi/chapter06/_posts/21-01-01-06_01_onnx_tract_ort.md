@@ -32,7 +32,7 @@ Sau bài học này, bạn sẽ giải thích được vai trò định dạng t
 
 ### 2. Động cơ suy luận (Inference Runtime): ONNX Runtime (ORT) vs. `tract`
 - **Là gì:** Chương trình đọc tệp `.onnx`, lập lịch bộ nhớ tĩnh (memory arena) và gọi các nhân tính toán tối ưu hóa phần cứng (SIMD, AVX, NEON, WebGPU).
-- **Nghiên cứu gì:** Lựa chọn đúng công cụ theo đích triển khai: ORT mạnh về độ phủ toán tử đa nền tảng và `onnxruntime-web`; `tract` thuần Rust giúp biên dịch gọn cùng lõi DSP `libDF` sang một tệp WASM thống nhất như trong `deepfilternet3-noise-filter` 1.3.0.
+- **Nghiên cứu gì:** Chọn công cụ theo đích triển khai: ORT mạnh về độ phủ toán tử đa nền tảng và `onnxruntime-web`; `tract` thuần Rust giúp biên dịch gọn cùng lõi DSP `libDF` sang một tệp WASM thống nhất như trong `deepfilternet3-noise-filter` 1.3.0.
 
 ### 3. Hợp đồng Tensor Streaming (`[1, T, F]` + `state_in`/`state_out`)
 - **Là gì:** Giao diện cố định giữa phần DSP bên ngoài (STFT/iSTFT, cửa sổ, OLA) và đồ thị ONNX bên trong — yêu cầu chính xác bậc tensor, trục thời gian `T = 1` và các cổng truyền trạng thái tường minh.
@@ -46,7 +46,7 @@ Sau bài học này, bạn sẽ giải thích được vai trò định dạng t
 - **40–50 phút** — Trục động, tensor trạng thái và kiểm tra shape.
 - **50–60 phút** — Thực hành mini-lab, bẫy thường gặp và làm bài tập.
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 ### Tệp ONNX thực sự chứa gì
 

@@ -18,7 +18,7 @@ draft: false
 
 ## Mục tiêu học tập
 
-Sau bài học này, bạn sẽ chọn được 3 liên kết từ danh mục chuẩn, hoàn thiện thẻ đọc gồm đúng 4 gạch đầu dòng cho mỗi nguồn theo đúng định dạng kiểm tra, đồng thời giữ nguyên các thuật ngữ tiếng Anh cốt lõi (`SI-SDR`, `DNSMOS`, `RTF`, `TrackProcessor`) trong ghi chú ngay cả khi phần diễn giải viết bằng tiếng Việt.
+Sau bài học này, bạn sẽ chọn được 3 liên kết từ danh mục chuẩn, hoàn thiện thẻ đọc gồm đúng 4 gạch đầu dòng cho mỗi nguồn theo đúng định dạng kiểm tra, đồng thời giữ nguyên các thuật ngữ tiếng Anh chính (`SI-SDR`, `DNSMOS`, `RTF`, `TrackProcessor`) trong ghi chú ngay cả khi phần diễn giải viết bằng tiếng Việt.
 
 ## Danh mục tài liệu trích dẫn
 

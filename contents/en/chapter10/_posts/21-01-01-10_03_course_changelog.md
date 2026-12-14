@@ -22,7 +22,7 @@ This closing note documents how to maintain, audit, and evolve `audio-processing
 
 ---
 
-## Key ideas: Four Pillars of Living Technical Course Maintenance
+## Key ideas: Four Main parts of Living Technical Course Maintenance
 
 Keeping a systems-and-ML course accurate across years relies on four software-engineering habits:
 

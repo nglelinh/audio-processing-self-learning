@@ -27,7 +27,7 @@ Sau bài học này, bạn sẽ xây dựng được bảng báo cáo 6 cột (m
 ## Kiến thức cần nhớ: Thiết kế hệ thống đánh giá toàn diện (Evaluation Harness)
 
 ### 1. Kiến trúc đa nhánh kiểu DNS Challenge (Synthetic + Real + Listening + Systems)
-- **Là gì:** Khuôn khổ đánh giá kết hợp bốn góc nhìn không thể thay thế lẫn nhau: dữ liệu tổng hợp (đo SI-SDR/$$\Delta$$SI-SDR), dữ liệu thu thực tế (đo DNSMOS), nghe mù của con người (AB) và chi phí vận hành thời gian thực (RTF p95, thời gian khởi động lạnh).
+- **Là gì:** Khuôn khổ đánh giá kết hợp bốn cách nhìn không thể thay thế lẫn nhau: dữ liệu tổng hợp (đo SI-SDR/$$\Delta$$SI-SDR), dữ liệu thu thực tế (đo DNSMOS), nghe mù của con người (AB) và chi phí vận hành thời gian thực (RTF p95, thời gian khởi động lạnh).
 - **Nghiên cứu gì:** Phát hiện mọi xung đột tối ưu hóa (ví dụ khử nhiễu quá tay giúp đẹp SI-SDR trên nhiễu dừng nhưng hỏng giọng thực tế hoặc vượt ngân sách CPU).
 
 ### 2. Tính tái lập (Reproducibility) và Kỷ luật `n/a`
@@ -48,7 +48,7 @@ Sau bài học này, bạn sẽ xây dựng được bảng báo cáo 6 cột (m
 | Hệ thống | Thiết bị dùng để trình diễn (demo) | RTF p95, kèm thời gian khởi tạo hoặc fallback nếu có đo |
 | Hạ nguồn (tùy chọn) | Một phiên bản nhận dạng giọng nói (ASR) cố định | Độ chênh lệch WER hoặc CER (không thay thế MOS) |
 
-Dữ liệu tổng hợp mang lại khả năng điều chỉnh SNR linh hoạt và có tín hiệu tham chiếu chính xác, nhưng dễ tạo ảo giác lạc quan khi kho nhiễu quá “sạch” so với môi trường thật. Ngược lại, bản ghi thực tế phản ánh đúng sản phẩm nhưng không thể tính SI-SDR. Nguyên tắc cốt lõi là không tối ưu mô hình chỉ dựa trên một cột duy nhất, đồng thời đóng băng riêng một tập nghe thử cuối cùng mà bạn không mở ra trong lúc tinh chỉnh tham số.
+Dữ liệu tổng hợp mang lại khả năng điều chỉnh SNR linh hoạt và có tín hiệu tham chiếu chính xác, nhưng dễ tạo ảo giác lạc quan khi kho nhiễu quá “sạch” so với môi trường thật. Ngược lại, bản ghi thực tế phản ánh đúng sản phẩm nhưng không thể tính SI-SDR. Nguyên tắc chính là không tối ưu mô hình chỉ dựa trên một cột duy nhất, đồng thời đóng băng riêng một tập nghe thử cuối cùng mà bạn không mở ra trong lúc tinh chỉnh tham số.
 
 ## Giải thích: Đọc bảng quyết định phát hành giữa hai bản dựng thực chiến
 

@@ -17,7 +17,7 @@ Bạn tạo một sóng sin hoàn hảo ở tần số 440 Hz trên Python, cắ
 
 ---
 
-## Kiến thức cần nhớ: Hàm Cửa sổ và Rò phổ đứng trên ba trụ cột nào?
+## Kiến thức cần nhớ: Hàm Cửa sổ và Rò phổ đứng trên ba phần chính nào?
 
 ### 1. Nhân trong Miền thời gian ↔ Tích chập trong Miền tần số
 Cắt tín hiệu bằng hàm cửa sổ $$w[n]$$ ($$x_w[n] = x[n]\cdot w[n]$$) tương đương lấy **tích chập phổ thật $$X(f)$$ với phổ cửa sổ $$W(f)$$**. Một sóng sin thuần đáng lẽ là mũi kim Dirac $$\delta(f - f_0)$$ lập tức biến thành bản sao của chính hình dáng $$W(f - f_0)$$ đặt tại $$f_0$$!
@@ -66,7 +66,7 @@ Xét một sóng sin phức có tần số rơi đúng giữa bin 1 và bin 2: $
 
 *Hình. Phổ biên độ đã chuẩn hóa đỉnh của một âm đơn qua cửa sổ: cửa sổ chữ nhật để lại đuôi búp phụ suy giảm chậm, còn cửa sổ Hann đánh đổi búp chính rộng hơn để đạt nền búp phụ thấp hơn đáng kể.*
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 ### Cơ chế rò phổ
 

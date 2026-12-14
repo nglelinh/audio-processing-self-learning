@@ -29,7 +29,7 @@ Building a production-grade `TrackProcessor` rests on four lifecycle guarantees:
 1. **The `TrackProcessor` Interface Contract:** LiveKit calls `init(opts)` when attaching to a `LocalAudioTrack`, `restart(opts)` when the underlying hardware microphone or constraints change, and `destroy()` when the track unpublishes or the user leaves the room.
 2. **Deterministic Resource Ownership (No Zombie AudioContexts):** Each `AudioContext`, `AudioWorkletNode`, Web Worker, and WASM instance holds native OS threads and heap buffers that JavaScript’s garbage collector will *not* reclaim until explicitly `.disconnect()`, `.terminate()`, and `.close()`d!
 3. **State Reset vs. Engine Reuse on `restart()`:** Switching from a 48 kHz built-in mic to a 16 kHz Bluetooth headset changes the source track—you should keep the compiled WASM module cached, reconnect the new `MediaStreamAudioSourceNode`, and zero out all GRU/conv streaming states so old audio doesn’t bleed into the new mic.
-4. **Seamless Bypass Without Re-Negotiating WebRTC:** Toggling NS off/on should route audio around the denoiser *inside* the same `processedTrack` rather than replacing the WebRTC sender track (avoiding SDP renegotiation hiccups).
+4. **Smooth Bypass Without Re-Negotiating WebRTC:** Toggling NS off/on should route audio around the denoiser *inside* the same `processedTrack` rather than replacing the WebRTC sender track (avoiding SDP renegotiation hiccups).
 
 ---
 

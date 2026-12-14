@@ -46,7 +46,7 @@ Sau bài học này, bạn sẽ giải thích được (thông qua bảng số l
 - **40–50 phút** — Hiện tượng trôi trạng thái (state drift) qua hàng chục phút gọi liên tục.
 - **50–60 phút** — Mini-lab, danh mục kiểm tra và bài tập.
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 ### Hai ngân sách phần cứng khác hẳn bảng đo DF2
 
@@ -58,7 +58,7 @@ DeepFilterNet2 (arXiv:2205.05474) báo cáo RTF **0,04** ở mức **0,356 GMAC*
 
 - Các thao tác gom dữ liệu theo nhóm hoặc theo băng tần (gather) phải nhảy cóc trong bộ nhớ, khiến đơn vị tính toán (ALU) phải chờ bộ nhớ đệm (cache) — lập luận này thường gắn với tên gọi FastEnhancer (chỉ nêu tên, không trích bài báo ở đây).
 - Một phép nhân ma trận dày (GEMM) lớn hơn một chút nhưng được runtime hợp nhất (fused) thường hoàn thành nhanh hơn một lớp tích chập nhóm tinh vi mà ONNX Runtime không vector hóa tốt.
-- Lớp tích chập theo trục thời gian phải duy trì vòng đệm activation quá khứ. DF2 rút kernel từ $$2\times 3$$ xuống $$1\times 3$$ (trừ lớp đầu vào) giúp RTF giảm từ 0,11 xuống 0,04 dù GMAC hầu như đứng yên. Đây là nguyên tắc cốt lõi khi đánh giá mọi mô hình siêu nhẹ: hãy đếm lưu lượng byte di chuyển ở mỗi hop chứ không chỉ nhìn số MAC.
+- Lớp tích chập theo trục thời gian phải duy trì vòng đệm activation quá khứ. DF2 rút kernel từ $$2\times 3$$ xuống $$1\times 3$$ (trừ lớp đầu vào) giúp RTF giảm từ 0,11 xuống 0,04 dù GMAC hầu như đứng yên. Đây là nguyên tắc chính khi đánh giá mọi mô hình siêu nhẹ: hãy đếm lưu lượng byte di chuyển ở mỗi hop chứ không chỉ nhìn số MAC.
 
 **Quy tắc đo kiểm (Chương 05):** Chạy đơn luồng, loại bỏ giai đoạn khởi động (warm-up), đo phân vị p50 và p95 thời gian xử lý thực tế mỗi hop rồi chia cho độ dài hop trên đúng thiết bị đích theo nhịp callback. Cột MAC trong bài báo chỉ nên coi là giả thuyết ban đầu.
 
@@ -83,7 +83,7 @@ Các đoạn nghe thử dài 3 giây che giấu hoàn toàn hiện tượng trô
 
 ## Giải thích: Tự tính tay sự tách rời MAC/RTF và cơ chế tích lũy trôi trạng thái
 
-Hãy kiểm chứng hai hiện tượng cốt lõi của bài bằng hai phép tính ngắn gọn trên giấy.
+Hãy kiểm chứng hai hiện tượng phần chính của bài bằng hai phép tính ngắn gọn trên giấy.
 
 ### Phép tính 1: Vì sao GMAC tăng 2,3% mà RTF lại giảm gần 3 lần?
 Lấy đúng hai hàng số liệu công bố của DeepFilterNet2 trên cùng CPU Core i5-8250U:

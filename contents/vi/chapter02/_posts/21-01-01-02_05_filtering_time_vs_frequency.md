@@ -17,7 +17,7 @@ Muốn lọc bỏ tiếng ù trầm dưới 80 Hz trong một đoạn ghi âm, b
 
 ---
 
-## Kiến thức cần nhớ: Lọc Miền thời gian và Miền tần số đứng trên ba trụ cột nào?
+## Kiến thức cần nhớ: Lọc Miền thời gian và Miền tần số đứng trên ba phần chính nào?
 
 ### 1. Hệ thống LTI và Đáp ứng xung (FIR vs. IIR)
 Trong miền thời gian, một bộ lọc tuyến tính bất biến theo thời gian (LTI) được đặc trưng bởi đáp ứng xung $$h[n]$$ qua phép tích chập $$y[n] = \sum_k h[k]\,x[n-k]$$:
@@ -66,7 +66,7 @@ $$
 | Phút | Hoạt động |
 |-----:|-----------|
 | 0–12 | Ôn tập tích chập LTI và đáp ứng tần số |
-| 12–28 | Độ lợi miền STFT dưới góc nhìn bộ lọc biến thiên theo thời gian |
+| 12–28 | Độ lợi miền STFT dưới cách nhìn bộ lọc biến thiên theo thời gian |
 | 28–42 | Tích chập nhanh qua FFT và kỹ thuật OLA/OLS |
 | 42–52 | Ví dụ thực tế trong NS: lọc thông cao, độ lợi Wiener và mặt nạ mạng nơ-ron |
 | 52–60 | Bài tập nhỏ |
@@ -75,7 +75,7 @@ $$
 
 *Hình. Cả hai biểu đồ đều biểu diễn độ lợi theo từng bin chứ không phải một phép tích chập cố định: biểu đồ bên trái thay đổi theo phổ cục bộ, còn đường cong bên phải ánh xạ mỗi mức SNR sang một hệ số độ lợi tương ứng.*
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 ### Lọc LTI miền thời gian
 
@@ -85,7 +85,7 @@ $$
 
 Khi đáp ứng xung $$h$$ cố định, phép lọc tương đương nhân DTFT của $$x$$ với đáp ứng tần số $$H(e^{j\omega})$$. Cách tiếp cận này phù hợp cho bộ chặn DC, cân bằng âm sắc (EQ) nhẹ hoặc lọc thông thấp chống aliasing. Tuy nhiên, riêng nó không đủ để xử lý nhiễu không dừng vì bài toán này đòi hỏi đặc tính lọc phải thích nghi theo thời gian.
 
-Từ khóa then chốt ở đây là "cố định": một đáp ứng xung $$h$$ chỉ cho ra duy nhất một đáp ứng $$H(k)$$ cho toàn bộ câu nói. Bộ lọc sai phân bậc một $$h=[1,-1]$$ là bộ lọc thông cao đơn giản, trong đó $$\vert H\vert $$ không phân biệt khung hiện tại là nguyên âm hay tiếng gõ phím. Vì vậy, nó đứng *trước* bộ khử nhiễu để loại bỏ thành phần DC và tiếng ù tần số cực thấp chứ không thay thế bộ khử nhiễu.
+Từ khóa quan trọng ở đây là "cố định": một đáp ứng xung $$h$$ chỉ cho ra duy nhất một đáp ứng $$H(k)$$ cho toàn bộ câu nói. Bộ lọc sai phân bậc một $$h=[1,-1]$$ là bộ lọc thông cao đơn giản, trong đó $$\vert H\vert $$ không phân biệt khung hiện tại là nguyên âm hay tiếng gõ phím. Vì vậy, nó đứng *trước* bộ khử nhiễu để loại bỏ thành phần DC và tiếng ù tần số cực thấp chứ không thay thế bộ khử nhiễu.
 
 ### Xử lý nhân trong miền STFT
 

@@ -22,7 +22,7 @@ Think of this brief as an industry RFC (Request for Comments): clear scope, hard
 
 ---
 
-## Key ideas: The Four Pillars of an Industry-Grade Audio Capstone
+## Key ideas: The Four Main parts of an Industry-Grade Audio Capstone
 
 A portfolio-worthy audio engineering capstone demonstrates mastery across four integrated dimensions:
 

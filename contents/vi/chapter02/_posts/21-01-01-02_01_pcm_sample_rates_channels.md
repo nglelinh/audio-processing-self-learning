@@ -17,7 +17,7 @@ Trước khi bất kỳ thuật toán FFT hay mạng nơ-ron nào chạm tới g
 
 ---
 
-## Kiến thức cần nhớ: Biểu diễn Âm thanh số PCM đứng trên ba trụ cột nào?
+## Kiến thức cần nhớ: Biểu diễn Âm thanh số PCM đứng trên ba phần chính nào?
 
 ### 1. Rời rạc hóa thời gian (Sample Rate) và Rời rạc hóa biên độ (Bit Depth)
 PCM thực hiện hai phép rời rạc hóa độc lập: **lấy mẫu theo thời gian** ở tần số $$f_s$$ (8 kHz điện thoại cổ điển, 16 kHz chuẩn ASR băng rộng, 48 kHz chuẩn WebRTC/Video) và **lượng tử hóa biên độ** bằng $$B$$ bit (phổ biến là `int16` có $$2^{16} = 65\,536$$ mức từ $$-32\,768$$ đến $$+32\,767$$, hoặc `float32` chuẩn hóa trong $$[-1.0,\ +1.0]$$).
@@ -72,7 +72,7 @@ Mỗi khi tăng thêm **1 bit** độ sâu, dải động sạch của bản ghi
 
 *Hình. Với $$f_s=8\,\mathrm{kHz}$$, tần số gập là 4 kHz, nên âm 7 kHz và âm 1 kHz tạo ra cùng một dãy mẫu.*
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 ### PCM
 

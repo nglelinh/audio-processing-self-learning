@@ -69,7 +69,7 @@ Sau bài học này, bạn sẽ tính được trực tiếp một bước áp �
 - **40–50 phút** — Độ nhìn trước (look-ahead), tính nhân quả và kho mã nguồn chính thức.
 - **50–60 phút** — Mini-lab (CLI hoặc NumPy) và bài tập.
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 ### Kiến trúc hai tầng với các thông số công bố
 

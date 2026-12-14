@@ -22,7 +22,7 @@ This lecture turns raw `.onnx` and `.wasm` binaries into disciplined, versioned 
 
 ---
 
-## Key ideas: Four Engineering Pillars of ML Artifact Packaging
+## Key ideas: Four Engineering Main parts of ML Artifact Packaging
 
 Shipping ML weights reliably to edge devices requires four software-supply-chain practices:
 

@@ -66,13 +66,13 @@ Hãy cộng từng thành phần độ trễ trên một đường truyền tho�
 | 42–52 | Các chế độ lỗi thực tế và danh mục kiểm tra SLA |
 | 52–60 | Bài tập nhỏ |
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 ### Ba thành phần độ trễ
 
 1. **Độ trễ đệm (buffering latency)** — thời gian chờ gom đủ mẫu trước khi có thể xử lý một khung.
 2. **Độ trễ thuật toán (algorithmic latency)** — gồm khoảng nhìn trước (look-ahead), trễ nhóm của bộ lọc (group delay) và độ trễ từ phép cộng chồng lấp (OLA).
-3. **Độ trễ hệ thống (system latency)** — kích thước quantum của hệ điều hành/callback, cầu nối JS/Wasm và độ rung mạng (network jitter).
+3. **Độ trễ hệ thống (system latency)** — kích thước quantum của hệ điều hành/callback, liên kết JS/Wasm và độ rung mạng (network jitter).
 
 ### Hệ số thời gian thực (RTF)
 

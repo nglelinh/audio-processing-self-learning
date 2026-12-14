@@ -58,7 +58,7 @@ Sau bài học này, bạn sẽ giải thích được mục tiêu của delay-a
 - **40–50 phút** — Định hướng IVA / tách nguồn mù (BSS) và kiến trúc lai tiền xử lý không gian + tinh chỉnh mạng nơ-ron.
 - **50–60 phút** — Các bẫy thường gặp, bài tập và thực tế sản phẩm (Mezon chủ yếu vẫn xử lý mono).
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 ### Mô hình không gian (xấp xỉ trường xa)
 

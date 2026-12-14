@@ -12,7 +12,7 @@ draft: false
 
 Bộ lọc Kalman không phải là "một dạng mặt nạ phổ khác" mà là một **bộ theo dõi Bayes đệ quy**: ở mỗi bước, nó dự đoán trạng thái tiếng nói tiếp theo rồi hiệu chỉnh lại dựa trên phép đo có nhiễu mới nhận được. Trong tăng cường tiếng nói (SE) và khử vọng (AEC), tư duy Kalman xuất hiện ở các bộ lọc thích nghi, bộ theo dõi tiếng vọng dư và các kiến trúc lai AEC+NS (ví dụ AEC Kalman cổ điển nối tiếp bộ hậu lọc mạng nơ-ron gọn nhẹ). Bài học này dừng ở mức **trực giác và sơ đồ khối** — đủ để đọc bài báo và gỡ lỗi hệ thống lai — mà không đi sâu vào lý thuyết điều khiển tổng quát.
 
-Hãy tưởng tượng bạn đang theo dõi vị trí một con tàu giữa biển sương mù bằng chiếc radar bị nhiễu nặng. Nếu chỉ tin hoàn toàn vào chấm sáng nhảy nhót trên màn hình radar ở giây hiện tại, con tàu trông như đang dịch chuyển tức thời; nhưng nếu bạn nhớ vận tốc con tàu ở giây trước để *dự đoán* nó sẽ ở đâu, rồi chỉ *kéo nhẹ* dự đoán đó về phía chấm radar mới theo mức độ tin cậy của radar, quỹ đạo ước lượng sẽ mượt mà đến kinh ngạc. Đó chính là linh hồn của **bộ lọc Kalman** — không phải một chiếc mặt nạ cắt phổ độc lập từng khung, mà là một cỗ máy suy luận Bayes đệ quy biết cân đo đong đếm giữa *niềm tin vào mô hình quá khứ* và *bằng chứng từ phép đo nhiễu hiện tại*.
+Hãy tưởng tượng bạn đang theo dõi vị trí một con tàu giữa biển sương mù bằng chiếc radar bị nhiễu nặng. Nếu chỉ tin hoàn toàn vào chấm sáng nhảy nhót trên màn hình radar ở giây hiện tại, con tàu trông như đang dịch chuyển tức thời; nhưng nếu bạn nhớ vận tốc con tàu ở giây trước để *dự đoán* nó sẽ ở đâu, rồi chỉ *kéo nhẹ* dự đoán đó về phía chấm radar mới theo mức độ tin cậy của radar, quỹ đạo ước lượng sẽ mượt mà đến kinh ngạc. Đó chính là phần chính của **bộ lọc Kalman** — không phải một chiếc mặt nạ cắt phổ độc lập từng khung, mà là một cỗ máy suy luận Bayes đệ quy biết cân đo đong đếm giữa *niềm tin vào mô hình quá khứ* và *bằng chứng từ phép đo nhiễu hiện tại*.
 
 ## Kiến thức cần nhớ: Không gian trạng thái và suy luận Bayes đệ quy
 
@@ -61,9 +61,9 @@ Sau bài học này, bạn sẽ giải thích được vòng lặp dự đoán�
 - **10–25 phút** — Mô hình không gian trạng thái, bước dự đoán và trực giác về độ lợi Kalman (Kalman gain).
 - **25–40 phút** — Ứng dụng trong tiếng nói và AEC: theo dõi hệ số AR hoặc đáp ứng xung đường vọng.
 - **40–50 phút** — Kiến trúc lai: AEC Kalman kết hợp hậu lọc mạng nơ-ron (các mốc tham khảo).
-- **50–60 phút** — Các bẫy thường gặp, bài tập và cầu nối sang WebRTC APM (bài 03-04).
+- **50–60 phút** — Các bẫy thường gặp, bài tập và chuyển sang WebRTC APM (bài 03-04).
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 ### Nguyên lý Kalman tóm gọn
 

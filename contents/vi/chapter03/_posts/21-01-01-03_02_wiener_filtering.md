@@ -16,7 +16,7 @@ Nếu trừ phổ xử lý theo hướng "trừ rồi kẹp sàn", thì **bộ l
 
 *Hình. Độ lợi Wiener đạt $$1/2$$ ($$-6\,\mathrm{dB}$$) khi công suất tiếng nói và nhiễu bằng nhau, biến thiên mượt mà thay vì tạo các hố phổ cứng như cột trừ phổ bên trái.*
 
-Đây là cầu nối tự nhiên giữa trừ phổ cổ điển và các mô hình tăng cường tiếng nói mạng nơ-ron dựa trên mặt nạ: họ DeepFilterNet có thể được nhìn nhận như phiên bản học sâu của độ lợi Wiener thời gian–tần số với đặc trưng giàu thông tin hơn và bộ lọc đa khung. Bài học này trình bày trực giác MMSE, phân biệt SNR tiên nghiệm và hậu nghiệm, cơ chế theo dõi decision-directed và ứng dụng lọc Wiener trong các hệ thống VoIP.
+Đây là liên kết tự nhiên giữa trừ phổ cổ điển và các mô hình tăng cường tiếng nói mạng nơ-ron dựa trên mặt nạ: họ DeepFilterNet có thể được nhìn nhận như phiên bản học sâu của độ lợi Wiener thời gian–tần số với đặc trưng giàu thông tin hơn và bộ lọc đa khung. Bài học này trình bày trực giác MMSE, phân biệt SNR tiên nghiệm và hậu nghiệm, cơ chế theo dõi decision-directed và ứng dụng lọc Wiener trong các hệ thống VoIP.
 
 Nếu trừ phổ giống như cầm chiếc kéo cắt phẳng mọi phần nhô lên khỏi mặt sàn nhiễu, thì **bộ lọc Wiener** lại giống một người thợ chỉnh âm tinh tế vặn chiếc chiết áp liên tục trên từng dải tần: hễ nơi nào tiếng nói áp đảo nhiễu, chiết áp mở gần tối đa; nơi nào nhiễu lấn át tiếng nói, chiết áp hạ êm xuống gần $$0$$ mà không bao giờ tạo ra vết cắt sắc lẹm. Thực tế, công thức độ lợi mượt mà $$G = \frac{\xi}{1+\xi}$$ không phải là một mẹo đặt tay cảm tính, mà là nghiệm tối ưu duy nhất của bài toán bình phương sai số trung bình cực tiểu (MMSE) trong lý thuyết xác suất.
 
@@ -28,7 +28,7 @@ Trong lý thuyết ước lượng thống kê, nếu muốn tìm một hệ s�
 ### 2. Phân biệt rạch ròi SNR tiên nghiệm $$\xi$$ và SNR hậu nghiệm $$\gamma$$
 Trong thực tế, ta không bao giờ biết trước công suất tiếng nói sạch $$E[\vert S \vert^2]$$. Thứ duy nhất đo được trực tiếp ở khung hiện tại là **SNR hậu nghiệm (a posteriori SNR)**: $$\gamma(\ell, k) = \frac{\vert Y(\ell, k) \vert^2}{\hat{\lambda}_N(\ell, k)}$$. Nếu vội vàng xấp xỉ $$\hat{\xi} = \max(\gamma - 1, 0)$$, ước lượng sẽ nhảy loạn xạ theo từng đỉnh nhiễu ngẫu nhiên và tái sinh nhiễu nhạc y hệt trừ phổ.
 
-### 3. Cơ chế Decision-Directed của Ephraim–Malah và cầu nối sang Deep Learning
+### 3. Cơ chế Decision-Directed của Ephraim–Malah và chuyển sang Deep Learning
 Năm 1984, Ephraim và Malah đưa ra một công thức đệ quy thiên tài gọi là **decision-directed (DD)**: kết hợp $$98\%$$ ước lượng mượt từ khung trước đó với chỉ $$2\%$$ quan sát tức thời ở khung hiện tại:
 $$\hat{\xi}(\ell, k) = \alpha\,\frac{\vert \hat{S}(\ell-1, k) \vert^2}{\hat{\lambda}_N(\ell, k)} + (1 - \alpha)\,\max(\gamma(\ell, k) - 1,\; 0), \qquad \alpha \approx 0{,}98.$$
 Nhờ bộ nhớ làm mượt này, độ lợi Wiener biến thiên êm ái, gần như triệt tiêu nhiễu nhạc. Và khi bước sang Chương 4, bạn sẽ thấy mặt nạ tỷ số lý tưởng (IRM) hay độ lợi ERB của DeepFilterNet thực chất chính là một mạng nơ-ron học cách dự đoán trực tiếp đường cong $$G(\ell, k)$$ thay vì tự tính $$\hat{\xi}$$ bằng công thức đệ quy.
@@ -64,7 +64,7 @@ Sau bài học này, bạn sẽ suy ra được độ lợi Wiener miền tần 
 - **40–50 phút** — Kỹ thuật thực tế cho tiếng nói: sàn độ lợi và ứng dụng trong SpeexDSP / WebRTC NS.
 - **50–60 phút** — Các bẫy thường gặp, bài tập và dẫn sang lọc Kalman (bài 03-03).
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 ### Công thức độ lợi Wiener
 
@@ -94,7 +94,7 @@ $$
 
 với hằng số làm mượt $$\eta$$ thường chọn khoảng $$0.98$$, sau đó tính $$G=\hat{\xi}/(\hat{\xi}+1)$$. Giá trị $$\eta$$ lớn giúp độ lợi mượt và giảm mạnh nhiễu nhạc nhưng dễ gây nhòe đuôi âm; ngược lại, $$\eta$$ nhỏ giúp bám nhiễu không dừng nhanh hơn nhưng dễ làm độ lợi dao động giật.
 
-### Góc nhìn mặt nạ mềm (cầu nối sang Chương 04)
+### Cách nhìn mặt nạ mềm (chuyển sang Chương 04)
 
 Mặt nạ tỷ số lý tưởng (IRM) trên miền công suất được định nghĩa là:
 

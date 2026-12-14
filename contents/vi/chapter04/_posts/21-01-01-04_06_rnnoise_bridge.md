@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "04-06 RNNoise như cầu nối giảng dạy"
+title: "04-06 RNNoise như liên kết giảng dạy"
 chapter: "04"
 order: 6
 lang: vi
@@ -24,7 +24,7 @@ Năm 2017, giữa làn sóng mạng học sâu hàng chục triệu tham số đ
 
 Sau bài học này, bạn sẽ tính được độ lợi băng tần của RNNoise từ mặt nạ IRM, liệt kê đúng 42 đặc trưng đầu vào cùng kiến trúc GRU 215 đơn vị trong bài báo, đối chiếu pipeline này với 32 băng ERB và bộ lọc phức 5 tap của DeepFilterNet, đồng thời rút ra các thực hành kỹ thuật hệ thống (giao diện khung, làm mượt độ lợi, tối ưu trọng số vừa bộ nhớ đệm) có thể áp dụng cho AudioWorklet ngay cả khi triển khai DF3.
 
-## Kiến thức cần nhớ: Kiến trúc lai DSP + Học sâu của RNNoise gồm những trụ cột nào?
+## Kiến thức cần nhớ: Kiến trúc lai DSP + Học sâu của RNNoise gồm những phần chính nào?
 
 ### 1. Biểu diễn theo băng cảm thụ (Bark-scale Bands) và cửa sổ Princen–Bradley
 - **Là gì:** Thay vì dự đoán mặt nạ cho cả 481 bin DFT ở 48 kHz, RNNoise gom phổ thành **22 băng Bark** bằng các bộ lọc tam giác chồng lấp, trên khung 20 ms dùng cửa sổ Vorbis thỏa mãn điều kiện tái tạo hoàn hảo $$w^2(n) + w^2(n + N/2) = 1$$.
@@ -46,7 +46,7 @@ Sau bài học này, bạn sẽ tính được độ lợi băng tần của RNN
 - **40–50 phút** — Những thực hành hệ thống chuyển giao sang WASM và kỳ vọng thực tế về PESQ.
 - **50–60 phút** — Mini-lab và bài tập.
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 ### Chia khung và gom băng tần
 

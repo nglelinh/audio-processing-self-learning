@@ -18,7 +18,7 @@ draft: false
 
 In 2017, Jean-Marc Valin—co-creator of the Opus audio codec—published **RNNoise**, a tiny C library that stunned the speech community: in under **100 kilobytes of weights** and running effortlessly on a Raspberry Pi, it stripped away fan hum, street traffic, and keyboard clatter in real time. RNNoise didn’t win by throwing billions of parameters at raw audio; it won by pairing **classical psychoacoustics (Bark/Opus critical bands + pitch comb filtering)** with **three compact GRU layers**.
 
-This lecture uses RNNoise as a conceptual bridge between traditional signal processing and modern neural speech enhancement (such as DeepFilterNet), showing *exactly* why domain-informed feature compression unlocks extreme efficiency—and where band-level gain masks hit their ceiling.
+This lecture uses RNNoise as a conceptual link between traditional signal processing and modern neural speech enhancement (such as DeepFilterNet), showing *exactly* why domain-informed feature compression unlocks extreme efficiency—and where band-level gain masks hit their ceiling.
 
 ---
 

@@ -46,7 +46,7 @@ Sau bài học này, bạn sẽ liệt kê được đầy đủ các trạng th
 - **40–50 phút** — Cuộc gọi kéo dài và hiện tượng trôi trạng thái (drift).
 - **50–60 phút** — Thực hành mini-lab và làm bài tập.
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 ### Những thành phần trạng thái phải được duy trì sang hop kế tiếp
 

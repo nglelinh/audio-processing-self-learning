@@ -61,7 +61,7 @@ Sau bài học này, bạn sẽ vẽ được luồng tín hiệu đầu gần (
 - **40–50 phút** — Tiếng vọng dư sau AEC và lý do vẫn cần NS hoặc bộ hậu lọc mạng nơ-ron.
 - **50–60 phút** — Các bẫy thường gặp, bài tập và danh mục kiểm tra khi tích hợp sản phẩm.
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 ### Tiếng vọng là "nhiễu có cấu trúc"
 

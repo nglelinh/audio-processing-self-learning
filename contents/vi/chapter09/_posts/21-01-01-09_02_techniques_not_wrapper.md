@@ -10,7 +10,7 @@ lesson_type: required
 draft: false
 ---
 
-Điểm đánh giá dự án cuối khóa (capstone) tập trung vào các kỹ thuật đo đạc được: cấu hình khung và chồng lấp, chính sách chọn mức khử nhiễu, bộ công cụ đánh giá (harness), cơ chế ứng phó khi CDN lỗi hoặc kiểm soát ngân sách RTF — không phải việc đổi tên gói `deepfilternet3-noise-filter` hay tái cấu trúc nhỏ trong kho sản phẩm chung. Lớp wrapper chỉ là phương tiện vận chuyển, còn tầng hệ số ERB và bộ lọc sâu (deep filter) của DeepFilterNet mới là giá trị cốt lõi. Bài học này yêu cầu bạn xác lập trước một giả thuyết rõ ràng, một tập số liệu nền (baseline) và một bảng kết quả mà người quản trị kho mã có thể tự chạy lại để kiểm chứng.
+Điểm đánh giá dự án cuối khóa (capstone) tập trung vào các kỹ thuật đo đạc được: cấu hình khung và chồng lấp, chính sách chọn mức khử nhiễu, bộ công cụ đánh giá (harness), cơ chế ứng phó khi CDN lỗi hoặc kiểm soát ngân sách RTF — không phải việc đổi tên gói `deepfilternet3-noise-filter` hay tái cấu trúc nhỏ trong kho sản phẩm chung. Lớp wrapper chỉ là phương tiện vận chuyển, còn tầng hệ số ERB và bộ lọc sâu (deep filter) của DeepFilterNet mới là giá trị chính. Bài học này yêu cầu bạn xác lập trước một giả thuyết rõ ràng, một tập số liệu nền (baseline) và một bảng kết quả mà người quản trị kho mã có thể tự chạy lại để kiểm chứng.
 
 ![Khối DeepFilterNet: đường ERB và deep filter nhiều khung]({{ site.imgurl }}/generated/deepfilternet-erb.png)
 

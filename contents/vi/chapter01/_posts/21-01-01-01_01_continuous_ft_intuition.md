@@ -21,7 +21,7 @@ Khi bạn nhìn vào dạng sóng (waveform) của một đoạn ghi âm trên m
 
 ---
 
-## Kiến thức cần nhớ: Biến đổi Fourier liên tục đứng trên ba trụ cột toán học nào?
+## Kiến thức cần nhớ: Biến đổi Fourier liên tục đứng trên ba phần chính toán học nào?
 
 ### 1. Phép chiếu trực giao lên họ sóng sin phức $$e^{j 2\pi f t}$$
 Trong đại số tuyến tính, muốn biết vector $$\mathbf{v}$$ chứa bao nhiêu thành phần theo hướng $$\mathbf{u}$$, ta lấy tích vô hướng $$\langle \mathbf{v}, \mathbf{u}\rangle$$. **Biến đổi Fourier liên tục (CFT)** làm đúng điều đó cho hàm số $$x(t)$$:
@@ -77,7 +77,7 @@ Hãy tính tích phân Fourier của một xung chữ nhật bật trong khoản
 | 35–48 | Formant tiếng nói so với nền nhiễu, ngộ nhận về pha và định hướng sang DeepFilterNet |
 | 48–60 | Các bẫy thường gặp, bài tập nhỏ và giới thiệu bài lấy mẫu |
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 ### Tần số là một hệ tọa độ
 
@@ -93,7 +93,7 @@ $$
 x(t)=\frac{1}{2\pi}\int_{-\infty}^{\infty}X(j\Omega)e^{j\Omega t}\,\mathrm{d}\Omega
 $$
 
-Phép **phân tích** đo mức đóng góp của từng tần số, còn phép **tổng hợp** tái tạo lại dạng sóng ban đầu. Viết $$X=\vert X\vert e^{j\phi}$$, trong đó biên độ phản ánh phân bố năng lượng (formant, tiếng rít), còn pha mã hóa cấu trúc thời gian (đoạn khởi âm, cấu trúc cao độ pitch). Vì giao diện phổ đồ (spectrogram) thường chỉ hiển thị biên độ, người mới dễ hình thành thói quen sai lầm rằng "pha không quan trọng". Khi áp dụng mặt nạ khử nhiễu mạnh, việc xử lý pha hoặc phổ phức trở thành yếu tố thiết kế then chốt — cơ chế lọc sâu (deep filtering) trên phổ phức của DeepFilterNet ra đời một phần để khắc phục giới hạn của mặt nạ biên độ đơn thuần.
+Phép **phân tích** đo mức đóng góp của từng tần số, còn phép **tổng hợp** tái tạo lại dạng sóng ban đầu. Viết $$X=\vert X\vert e^{j\phi}$$, trong đó biên độ phản ánh phân bố năng lượng (formant, tiếng rít), còn pha mã hóa cấu trúc thời gian (đoạn khởi âm, cấu trúc cao độ pitch). Vì giao diện phổ đồ (spectrogram) thường chỉ hiển thị biên độ, người mới dễ hình thành thói quen sai lầm rằng "pha không quan trọng". Khi áp dụng mặt nạ khử nhiễu mạnh, việc xử lý pha hoặc phổ phức trở thành yếu tố thiết kế quan trọng — cơ chế lọc sâu (deep filtering) trên phổ phức của DeepFilterNet ra đời một phần để khắc phục giới hạn của mặt nạ biên độ đơn thuần.
 
 ### Các tính chất thường dùng trong thực tế
 
@@ -106,9 +106,9 @@ Phép **phân tích** đo mức đóng góp của từng tần số, còn phép 
 
 Tiếng nói hữu thanh có kích thích gần tuần hoàn tại tần số cơ bản $$f_0$$, kéo theo chuỗi họa âm $$kf_0$$ được định hình bởi các đỉnh formant. Âm vô thanh phân bố năng lượng rộng ở tần số cao — nếu cắt tần số cao quá mạnh sẽ làm giảm độ rõ. Nhiễu dừng như hệ thống HVAC tập trung ở tần số thấp hoặc phẳng như tiếng quạt. Với nhiễu babble, phổ chồng lấn trực tiếp với tiếng nói nên cần mô hình hóa ngữ cảnh theo thời gian (RNN, TCN...) như trong các hệ thống tăng cường tiếng nói hiện đại.
 
-### Cầu nối sang phần còn lại của Chương 01
+### Chuyển sang phần còn lại của Chương 01
 
-Micro không cung cấp hàm liên tục mà cung cấp chuỗi mẫu rời rạc. Do đó, tích phân liên tục sẽ chuyển thành DTFT, DFT và FFT trên từng cửa sổ. Điều cốt lõi cần ghi nhớ là: **tần số đóng vai trò hệ số trong một cơ sở tín hiệu, còn mỗi bin STFT là ước lượng cục bộ, có cửa sổ hóa của hệ số đó.**
+Micro không cung cấp hàm liên tục mà cung cấp chuỗi mẫu rời rạc. Do đó, tích phân liên tục sẽ chuyển thành DTFT, DFT và FFT trên từng cửa sổ. Điều chính cần ghi nhớ là: **tần số đóng vai trò hệ số trong một cơ sở tín hiệu, còn mỗi bin STFT là ước lượng cục bộ, có cửa sổ hóa của hệ số đó.**
 
 ## Ví dụ có số
 

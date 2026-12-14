@@ -21,7 +21,7 @@ Rất nhiều lập trình viên dùng hàm `np.fft.rfft(x)` hằng ngày như m
 
 ---
 
-## Kiến thức cần nhớ: Góc nhìn Đại số tuyến tính của DFT đứng trên ba trụ cột nào?
+## Kiến thức cần nhớ: Cách nhìn Đại số tuyến tính của DFT đứng trên ba phần chính nào?
 
 ### 1. Ma trận DFT $$\mathbf{F}$$ và Hệ cơ sở Trực chuẩn
 Phần tử ở hàng $$k$$, cột $$n$$ của ma trận DFT chuẩn hóa (unitary) là $$\frac{1}{\sqrt{N}} e^{-j 2\pi k n / N}$$. Mỗi hàng là một vector sóng đơn sắc có độ dài bằng $$1$$, và **hai hàng khác nhau bất kỳ luôn vuông góc tuyệt đối với nhau** ($$\langle \mathbf{f}_k, \mathbf{f}_m\rangle = \delta_{km}$$). Vì vậy, ma trận $$\mathbf{F}_{\text{unitary}}$$ thỏa mãn $$\mathbf{F}^{-1} = \mathbf{F}^H$$ (nghịch đảo chính là chuyển vị liên hợp!).
@@ -70,7 +70,7 @@ Hãy tự tay nhân $$\mathbf{F}_4$$ với tín hiệu cosin thực $$\mathbf{x}
 
 ## Mục tiêu học tập
 
-1. Hiểu DFT dưới góc nhìn phép chiếu lên hệ cơ sở hàm mũ phức.
+1. Hiểu DFT dưới cách nhìn phép chiếu lên hệ cơ sở hàm mũ phức.
 2. Viết DFT ở dạng ma trận và phân biệt quy ước chuẩn hóa unitary với quy ước không chuẩn hóa.
 3. Sử dụng phép kiểm tra năng lượng theo Parseval để xác thực pipeline STFT/ISTFT.
 4. Chuyển đổi thành thạo giữa chỉ số bin, tần số Hz và tần số chuẩn hóa.
@@ -80,13 +80,13 @@ Hãy tự tay nhân $$\mathbf{F}_4$$ với tín hiệu cosin thực $$\mathbf{x}
 
 | Phút | Hoạt động |
 |-----:|-----------|
-| 0–12 | Tính trực giao của hàm mũ phức và góc nhìn tích trong |
+| 0–12 | Tính trực giao của hàm mũ phức và cách nhìn tích trong |
 | 12–28 | Ma trận $$\mathbf{F}$$, hệ số chuẩn hóa unitary và quy ước giữa các thư viện |
 | 28–42 | Quy đổi bin ↔ Hz, thành phần DC/Nyquist và tần số âm |
 | 42–52 | Rò phổ khi lệch bin và thiết kế bài thực hành âm đơn + nhiễu |
 | 52–60 | Bài tập và danh mục kiểm tra |
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 Các vector cơ sở $$w_k[n]=e^{j2\pi kn/N}$$ trực giao với nhau theo quan hệ $$\langle w_k,w_\ell\rangle=N\delta_{k\ell}$$. Tổng cấp số nhân $$\sum_{n=0}^{N-1}e^{j2\pi(k-\ell)n/N}$$ bằng $$N$$ khi $$k\equiv\ell\pmod N$$ và bằng 0 trong các trường hợp còn lại — đó chính là giá trị tích trong. Nhờ vậy, phép phân tích là $$X[k]=\langle x,w_k\rangle$$, còn phép tổng hợp cần chia cho $$N$$.
 

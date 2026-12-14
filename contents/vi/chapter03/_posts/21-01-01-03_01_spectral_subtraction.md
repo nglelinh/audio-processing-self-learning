@@ -56,7 +56,7 @@ Sau bài học này, bạn sẽ nắm được mô hình hỗn hợp cộng tín
 - **40–50 phút** — Nhiễu nhạc: cơ chế hình thành, danh mục kiểm tra nghe và bộ tiền xử lý kiểu SpeexDSP.
 - **50–60 phút** — Các bẫy thường gặp, bài tập và vai trò tiền xử lý trước DeepFilterNet.
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 ### Mô hình hỗn hợp và biên độ STFT
 
@@ -90,7 +90,7 @@ $$
 
 trong đó $$\lambda$$ gần bằng 1 nếu cần tốc độ thích nghi chậm và ổn định.
 
-**Giả định then chốt:** Với nhiễu không dừng (tiếng gõ phím, người nói chuyện xung quanh, nhạc nền), ước lượng nền cập nhật chậm sẽ **trừ thiếu** khi nhiễu bùng phát và **trừ dư** ngay sau đó — đây là lý do trừ phổ thuần túy không đáp ứng được yêu cầu VoIP hiện đại.
+**Giả định Điểm chính:** Với nhiễu không dừng (tiếng gõ phím, người nói chuyện xung quanh, nhạc nền), ước lượng nền cập nhật chậm sẽ **trừ thiếu** khi nhiễu bùng phát và **trừ dư** ngay sau đó — đây là lý do trừ phổ thuần túy không đáp ứng được yêu cầu VoIP hiện đại.
 
 ### Trừ dư (over-subtraction) và ngưỡng sàn phổ (spectral floor)
 

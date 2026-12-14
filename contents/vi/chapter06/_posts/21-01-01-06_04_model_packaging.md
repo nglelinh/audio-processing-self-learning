@@ -24,7 +24,7 @@ Một đồ thị ONNX (định dạng trao đổi đồ thị) chuẩn xác v�
 
 Sau bài học này, bạn sẽ tách bạch được gói npm khỏi các tệp tài nguyên trên CDN, áp dụng đúng quy tắc đường dẫn cho các phiên bản ≤ 1.1.2 và ≥ 1.2.0 (bao gồm bản 1.3.0 vốn tự động nối tiền tố `v2/`), phát hiện và loại bỏ các `cdnUrl` đã chứa sẵn `v2`, đồng thời liệt kê đầy đủ các hạng mục kiểm tra giấy phép và cache trước khi phát hành.
 
-## Kiến thức cần nhớ: Ba trụ cột của kỹ thuật đóng gói mô hình âm thanh web
+## Kiến thức cần nhớ: Ba phần chính của kỹ thuật đóng gói mô hình âm thanh web
 
 ### 1. Phân tách Gói điều khiển (npm) và Tài nguyên nhị phân lớn (CDN Assets)
 - **Là gì:** Gói npm chỉ giữ mã JavaScript/TypeScript gọn nhẹ và mã AudioWorklet nội tuyến, còn các tệp nặng hàng megabyte (`df_bg.wasm`, `DeepFilterNet3_onnx.tar.gz`) được tải bất đồng bộ từ CDN biên (edge cache).
@@ -46,7 +46,7 @@ Sau bài học này, bạn sẽ tách bạch được gói npm khỏi các tệp
 - **40–50 phút** — Kiểm tra toàn vẹn, tuân thủ giấy phép và phát hành theo từng giai đoạn (staged rollout).
 - **50–60 phút** — Thực hành mini-lab, bẫy thường gặp và làm bài tập.
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 ### Hai thành phần, một sản phẩm thống nhất
 

@@ -21,7 +21,7 @@ Bạn đang họp trực tuyến quan trọng từ một quán cà phê đông �
 
 ---
 
-## Kiến thức cần nhớ: Bài toán Khử nhiễu Thời gian thực đứng trên ba trụ cột nào?
+## Kiến thức cần nhớ: Bài toán Khử nhiễu Thời gian thực đứng trên ba phần chính nào?
 
 ### 1. Xử lý tín hiệu số (DSP) nhân quả
 Một hệ thống **nhân quả (causal)** tại thời điểm $$t$$ chỉ được phép nhìn dữ liệu từ quá khứ đến hiện tại ($$x[\tau]$$ với $$\tau \le t$$), cộng thêm tối đa một cửa sổ nhìn trước (look-ahead) rất nhỏ (10–20 ms). Khác với xử lý ngoại tuyến (offline) được đọc trước cả tệp âm thanh, bài toán thời gian thực là cuộc đánh đổi khắt khe giữa chất lượng âm thanh và độ trễ.
@@ -60,7 +60,7 @@ Giả sử bạn triển khai bộ khử nhiễu ở tần số lấy mẫu chu�
 
 Sau khoảng 60 phút, bạn cần nắm được các nội dung sau:
 
-1. Giải thích vì sao khử nhiễu (NS) đơn kênh là yêu cầu cốt lõi trong VoIP, họp trực tuyến và các giao diện thoại nhúng.
+1. Giải thích vì sao khử nhiễu (NS) đơn kênh là yêu cầu chính trong VoIP, họp trực tuyến và các giao diện thoại nhúng.
 2. Phân biệt ba mục tiêu tăng cường tiếng nói: **độ rõ (intelligibility)**, **chất lượng cảm thụ (perceptual quality)** và đầu vào **thân thiện với ASR**.
 3. Phân biệt khử nhiễu thời gian thực / nhân quả với xử lý ngoại tuyến theo ngôn ngữ sản phẩm (độ trễ và hệ số thời gian thực RTF).
 4. Đặt khóa học trong ngữ cảnh công khai của Mezon (`mezonai/mezon-noise-suppression`, gói npm `deepfilternet3-noise-filter`) mà không suy đoán các chi tiết nội bộ chưa công bố.
@@ -76,7 +76,7 @@ Sau khoảng 60 phút, bạn cần nắm được các nội dung sau:
 | 35–48 | Ngữ cảnh Mezon và DeepFilterNet (chỉ xét bề mặt công khai) cùng phạm vi khóa học |
 | 48–60 | Bài tập nhỏ và thảo luận các bẫy thường gặp |
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 ### Nhiễu như một ràng buộc sản phẩm
 

@@ -30,7 +30,7 @@ Hãy nhớ bảng 4 ô nhỏ gọn sau:
 - **DFS (Chuỗi Fourier rời rạc):** Thời gian *rời rạc, tuần hoàn* chu kỳ $$N$$ ↔ Tần số *rời rạc, tuần hoàn* chu kỳ $$N$$.
 - **DFT:** Chỉ lấy **đúng 1 chu kỳ** ($$0 \le n, k \le N-1$$) của DFS — đây là phiên bản duy nhất máy tính tính trực tiếp được trên mảng hữu hạn $$N$$ phần tử!
 
-### 2. Quan hệ cầu nối: DFT chính là "Lấy mẫu đều của DTFT"
+### 2. Quan hệ liên kết: DFT chính là "Lấy mẫu đều của DTFT"
 Nếu bạn có một tín hiệu hữu hạn $$N$$ mẫu $$x[0], \dots, x[N-1]$$, thì DTFT của nó là một đường cong phổ liên tục trơn mượt $$X(e^{j\omega})$$ trên vòng tròn đơn vị. Khi tính **DFT cỡ $$N$$**, ta đơn giản chỉ đang **chấm $$N$$ điểm cách đều nhau** trên đường cong liên tục đó tại các tần số $$\omega_k = \frac{2\pi k}{N}$$!
 
 ### 3. Ý nghĩa của Zero-Padding (Đệm số 0)
@@ -69,12 +69,12 @@ Xét tín hiệu cực ngắn chỉ gồm 2 mẫu khác không: $$x[0] = 1,\ x[1
 | Phút | Hoạt động |
 |-----:|-----------|
 | 0–12 | Phân loại các phép biến đổi và vị trí của STFT |
-| 12–28 | DTFT và góc nhìn cửa sổ hóa như phép tích chập trên miền tần số |
+| 12–28 | DTFT và cách nhìn cửa sổ hóa như phép tích chập trên miền tần số |
 | 28–42 | Công thức DFT và thiết kế thí nghiệm kiểm chứng zero-padding |
 | 42–52 | Tính đối xứng của tín hiệu thực và lưu ý về tích chập vòng |
 | 52–60 | Bài tập gắn với cách chọn kích thước $$N$$ theo hướng DeepFilterNet |
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 | Tên | Miền thời gian | Miền tần số | Trong mã nguồn NS |
 |-----|----------------|-------------|-------------------|
@@ -82,7 +82,7 @@ Xét tín hiệu cực ngắn chỉ gồm 2 mẫu khác không: $$x[0] = 1,\ x[1
 | DTFT | Rời rạc vô hạn | Liên tục, chu kỳ $$2\pi$$ | Lý thuyết |
 | DFS | Rời rạc tuần hoàn | Rời rạc tuần hoàn | Ít gọi tên trực tiếp |
 | DFT/FFT | Vector dài $$N$$ | $$N$$ bin | **Xuất hiện mọi nơi** |
-| STFT | Các khung cửa sổ | DFT trên từng khung | **Xương sống của NS** |
+| STFT | Các khung cửa sổ | DFT trên từng khung | **Phần chính của NS** |
 
 $$
 X[k]=\sum_{n=0}^{N-1}x[n]e^{-j2\pi kn/N}

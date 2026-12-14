@@ -29,7 +29,7 @@ Nếu nhân trực tiếp ma trận DFT cỡ $$N \times N$$ tốn $$O(N^2)$$ ph�
 Tách tổng DFT độ dài $$N$$ thành hai nửa: nửa các mẫu ở chỉ số **chẵn** $$x[2m]$$ (DFT là $$E[k]$$) và nửa ở chỉ số **lẻ** $$x[2m+1]$$ (DFT là $$O[k]$$). Nhờ tính chất $$W_N^{2mk} = W_{N/2}^{mk}$$, bài toán cỡ $$N$$ lập tức tách thành **hai bài toán DFT giống hệt nhau cỡ $$N/2$$**!
 
 ### 2. Phép ghép Cánh bướm (Butterfly) và Tận dụng đối xứng $$W_N^{k + N/2} = -W_N^k$$
-Điểm mấu chốt nằm ở khâu ghép: chỉ cần tính tích $$T_k = W_N^k O[k]$$ **đúng một lần**, ta thu ngay **cả hai** đầu ra đối diện nhau chỉ bằng 1 phép cộng và 1 phép trừ:
+Điểm chính nằm ở khâu ghép: chỉ cần tính tích $$T_k = W_N^k O[k]$$ **đúng một lần**, ta thu ngay **cả hai** đầu ra đối diện nhau chỉ bằng 1 phép cộng và 1 phép trừ:
 
 $$
 X[k] = E[k] + W_N^k O[k], \qquad X[k + N/2] = E[k] - W_N^k O[k].
@@ -81,7 +81,7 @@ Hãy tự tay tính FFT cho tín hiệu 4 mẫu $$x = [1,\ 2,\ 3,\ 4]$$ (với $
 | 42–52 | Hệ sinh thái thư viện: native, WASM SIMD và toán tử FFT trong ORT |
 | 52–60 | Bài tập nhỏ |
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 Trong DFT trực tiếp, mỗi đầu ra trong số $$N$$ đầu ra cần $$N$$ phép nhân-cộng phức (MAC), dẫn đến độ phức tạp $$\Theta(N^2)$$. Với $$N=1024$$, mỗi lượt biến đổi tiêu tốn xấp xỉ $$10^6$$ phép MAC; khi nhân thêm cả chiều thuận lẫn chiều nghịch theo số hop mỗi giây, chi phí này sẽ nhanh chóng gây quá tải trên thiết bị di động khi chạy kèm mạng nơ-ron.
 

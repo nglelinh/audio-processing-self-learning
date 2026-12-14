@@ -67,17 +67,17 @@ Tại sao không thể gọi trực tiếp DeepFilterNet3 trong mỗi lần `Aud
 | 45–55 | Lập phiếu lộ trình học tập cá nhân |
 | 55–60 | Bài tập nhỏ |
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 ### Bản đồ chương (00–10)
 
 | Ch | Chủ đề | Mục đích |
 |----|--------|----------|
 | 00 | Định khung bài toán | Thống nhất thuật ngữ và ngữ cảnh Mezon |
-| 01 | Fourier & biến đổi rời rạc (**chuyên sâu**) | Đọc và phân tích STFT/FFT dưới góc nhìn kỹ sư |
+| 01 | Fourier & biến đổi rời rạc (**chuyên sâu**) | Đọc và phân tích STFT/FFT dưới cách nhìn kỹ sư |
 | 02 | Pipeline xử lý âm thanh | Chuỗi PCM → định khung → STFT → đánh đổi độ trễ |
 | 03 | NS / AEC / beamforming cổ điển | Các giả định nền tảng mà DeepFilterNet vẫn kế thừa |
-| 04 | Tăng cường tiếng nói bằng mạng nơ-ron & họ DeepFilterNet | Ý tưởng cốt lõi của mô hình và khảo sát các nhánh kế thừa |
+| 04 | Tăng cường tiếng nói bằng mạng nơ-ron & họ DeepFilterNet | Ý chính của mô hình và khảo sát các nhánh kế thừa |
 | 05 | Ràng buộc thời gian thực | RTF, AudioWorklet, bộ đệm vòng (ring buffer) và quản lý trạng thái |
 | 06 | Suy luận trên thiết bị (on-device) | ONNX/tract, lượng tử hóa và WASM/SIMD |
 | 07 | Tích hợp sản phẩm | WebRTC, LiveKit, CDN và đóng gói npm |

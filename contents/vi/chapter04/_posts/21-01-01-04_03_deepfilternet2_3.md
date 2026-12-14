@@ -14,11 +14,11 @@ DeepFilterNet2 và DeepFilterNet3 giữ nguyên kiến trúc hai tầng gồm đ
 
 ![Cùng bộ xương ERB cộng deep filter qua các thế hệ DeepFilterNet]({{ site.imgurl }}/generated/deepfilternet-erb.png)
 
-*Hình. Khung kiến trúc cốt lõi được giữ nguyên qua các thế hệ: 32 độ lợi ERB cho đường bao phổ, theo sau bởi bộ lọc phức 5 tap trên các bin thấp của STFT. Các thay đổi công bố giữa các phiên bản nằm ở hàm mất mát và dữ liệu (STFT đa phân giải, DNS4, post-filter), giảm bộ đệm thời gian trong mạng và bổ sung cổng SNR để tắt tầng xử lý khi không cần thiết.*
+*Hình. Khung kiến trúc chính được giữ nguyên qua các thế hệ: 32 độ lợi ERB cho đường bao phổ, theo sau bởi bộ lọc phức 5 tap trên các bin thấp của STFT. Các thay đổi công bố giữa các phiên bản nằm ở hàm mất mát và dữ liệu (STFT đa phân giải, DNS4, post-filter), giảm bộ đệm thời gian trong mạng và bổ sung cổng SNR để tắt tầng xử lý khi không cần thiết.*
 
 Một kiến trúc học sâu hiếm khi dừng lại ở phiên bản đầu tiên. Sau bài báo ICASSP 2022 chứng minh ý tưởng ERB + Deep Filter hoạt động tốt, nhóm tác giả của DeepFilterNet đối mặt với câu hỏi khắc nghiệt hơn của kỹ thuật triển khai thực tế: *làm sao để mô hình chạy nhanh gấp nhiều lần trên CPU phổ thông, không bị méo khi gặp khoảng lặng hoàn toàn, và nghe tự nhiên hơn trên dữ liệu thực tế?* Câu trả lời mang tên **DeepFilterNet2** (2022) và **DeepFilterNet3** (Interspeech 2023) — hai bản nâng cấp giữ nguyên bộ xương hai tầng sáng giá, nhưng tinh chỉnh sắc sảo từng khớp nối từ tầng tính toán nhóm, bộ hậu lọc cho tới cổng điều khiển theo SNR.
 
-## Kiến thức cần nhớ: Ba trụ cột tiến hóa từ DeepFilterNet1 sang 2 và 3
+## Kiến thức cần nhớ: Ba phần chính tiến hóa từ DeepFilterNet1 sang 2 và 3
 
 ### 1. Tối ưu hóa tính toán thời gian thực (Grouped Linear / GRU & giảm bộ đệm)
 Các lớp tuyến tính dày đặc và GRU kích thước lớn là nút thắt cổ chai lớn nhất trên CPU đơn luồng. DeepFilterNet2 tái cấu trúc các lớp tuyến tính và GRU theo dạng **nhóm (grouped)** kết hợp rút gọn kích thước trạng thái/bộ đệm thời gian, giúp kéo hệ số thời gian thực (RTF) xuống mức công bố chỉ khoảng $$0{,}04$$ trên CPU hiện đại — nghĩa là chỉ dùng $$4\%$$ thời gian của một nhân CPU để xử lý luồng $$48\text{ kHz}$$!
@@ -59,7 +59,7 @@ Sau bài học này, bạn sẽ nắm được các cải tiến của DeepFilte
 - **40–50 phút** — Lệch phân bố vang phòng (RIR), xuất mô hình ONNX và bề mặt gói npm.
 - **50–60 phút** — Mini-lab và bài tập.
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 ### Cùng kiến trúc nền tảng, khác phiên bản checkpoint
 

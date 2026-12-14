@@ -21,7 +21,7 @@ Thuật toán FFT trong sách giáo khoa luôn giả định bạn có sẵn c�
 
 ---
 
-## Kiến thức cần nhớ: Chia khung FFT Thời gian thực đứng trên ba trụ cột nào?
+## Kiến thức cần nhớ: Chia khung FFT Thời gian thực đứng trên ba phần chính nào?
 
 ### 1. Giả thiết Gần dừng (Quasi-Stationarity) của Tiếng nói
 Dây thanh và khoang miệng con người chuyển động theo quán tính cơ học, nên đặc tính phổ của tiếng nói thay đổi chậm trong cửa sổ **10–30 ms**. Đó là lý do hầu hết hệ thống xử lý thoại (WebRTC, Opus, DeepFilterNet) đều chọn độ dài khung chuẩn quanh mốc **20 ms** và bước nhảy (hop) **10 ms**.
@@ -36,7 +36,7 @@ Chọn kích thước FFT $$N$$ quyết định trực tiếp khoảng cách gi�
 
 ### Giải thích: tự tay kiểm tra bộ thông số khung thực chiến của DeepFilterNet
 
-Hãy kiểm chứng trọn bộ thông số cốt lõi của hệ thống khử nhiễu 48 kHz bằng những phép chia sơ cấp:
+Hãy kiểm chứng trọn bộ thông số phần chính của hệ thống khử nhiễu 48 kHz bằng những phép chia sơ cấp:
 
 1. **Độ dài khung & Bước nhảy:** Với $$f_s = 48\,000\text{ Hz}$$, chọn khung $$N = 960\text{ mẫu}$$ và bước nhảy $$H = 480\text{ mẫu}$$:
    - Thời lượng khung: $$T_{\text{frame}} = \frac{960}{48\,000} = \mathbf{20\text{ ms}}$$.
@@ -66,12 +66,12 @@ Hãy kiểm chứng trọn bộ thông số cốt lõi của hệ thống khử 
 | Phút | Hoạt động |
 |-----:|-----------|
 | 0–10 | Nhìn STFT streaming như một chuỗi các phép FFT có cửa sổ |
-| 10–25 | Các con số cốt lõi: số hop/giây, số FFT/giây và công thức độ trễ |
+| 10–25 | Các con số chính: số hop/giây, số FFT/giây và công thức độ trễ |
 | 25–40 | Ràng buộc trên audio thread, bộ đệm vòng (ring buffer) và bất đẳng thức tránh underrun |
 | 40–52 | Nghiên cứu tình huống: cấu hình STFT của DeepFilterNet (theo bài báo công khai) |
 | 52–60 | Bài tập nhỏ |
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 Ở mỗi bước nhảy hop, pipeline thực hiện tuần tự: gom đủ $$L$$ mẫu → nhân hàm cửa sổ → tính FFT → xử lý tăng cường tiếng nói → tính iFFT → cộng chồng lấp (OLA). Các trạng thái bắt buộc phải duy trì qua từng hop gồm bộ đệm OLA, trạng thái ẩn của RNN/DF và bộ theo dõi nền nhiễu.
 

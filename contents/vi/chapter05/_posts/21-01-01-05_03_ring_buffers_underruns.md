@@ -24,7 +24,7 @@ Một hop của DeepFilterNet dài 480 mẫu, trong khi một render quantum c�
 
 Sau bài học này, bạn sẽ tính được mức chiếm chỗ (occupancy) và số chỗ trống sau khi ghi 6 mẫu rồi đọc 4 mẫu; cài đặt được chính sách xử lý overrun bằng cách bỏ mẫu cũ nhất thay vì cấp phát thêm bộ nhớ; và chọn được dung lượng lũy thừa của hai phù hợp cho hop 480 mẫu, quantum 128 mẫu cùng một khoảng dự phòng jitter nhỏ mà không vô tình cộng thêm 100 ms độ trễ vào bộ đệm.
 
-## Kiến thức cần nhớ: Ba trụ cột thiết kế bộ đệm vòng thời gian thực
+## Kiến thức cần nhớ: Ba phần chính thiết kế bộ đệm vòng thời gian thực
 
 ### 1. Hàng đợi vòng một bên ghi – một bên đọc (SPSC Lock-Free Ring Buffer)
 - **Là gì:** Một mảng tĩnh kích thước cố định $$C = 2^m$$ với hai con trỏ `write_pos` (chỉ do producer cập nhật) và `read_pos` (chỉ do consumer cập nhật).
@@ -46,7 +46,7 @@ Sau bài học này, bạn sẽ tính được mức chiếm chỗ (occupancy) v
 - **40–50 phút** — Chọn bỏ mẫu hay chuyển sang bypass khi bên ghi chạy trước.
 - **50–60 phút** — Thực hành mini-lab và làm bài tập.
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 ### Cơ chế hoạt động
 

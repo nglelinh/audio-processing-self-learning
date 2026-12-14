@@ -10,14 +10,14 @@ lesson_type: required
 draft: false
 ---
 
-Biến đổi Fourier thời gian ngắn (STFT) là biểu diễn cốt lõi của cả khử nhiễu cổ điển lẫn họ mô hình DeepFilterNet. Trong bài học này, phép biến đổi thuận dùng cửa sổ phân tích, còn phép biến đổi nghịch chỉ rõ cửa sổ tổng hợp riêng biệt để áp dụng chính xác điều kiện COLA từ bài 02-02 mà không bị ẩn đi bước nhân cửa sổ nào.
+Biến đổi Fourier thời gian ngắn (STFT) là biểu diễn phần chính của cả khử nhiễu cổ điển lẫn họ mô hình DeepFilterNet. Trong bài học này, phép biến đổi thuận dùng cửa sổ phân tích, còn phép biến đổi nghịch chỉ rõ cửa sổ tổng hợp riêng biệt để áp dụng chính xác điều kiện COLA từ bài 02-02 mà không bị ẩn đi bước nhân cửa sổ nào.
 
 
 Nếu biến đổi Fourier thông thường giống như việc ép cả một bản giao hưởng dài 5 phút thành một danh sách thống kê duy nhất xem nốt Đô, Rê, Mi xuất hiện bao nhiêu lần (mất sạch thứ tự thời gian!), thì **Biến đổi Fourier Thời gian Ngắn (STFT)** chính là **bản khuông nhạc sống**: trục ngang ghi thời gian theo từng khung 10 ms, trục dọc ghi tần số theo từng bin 50 Hz, còn mỗi ô $$(t, f)$$ chứa biên độ và pha tức thời của âm thanh tại đúng khoảnh khắc đó. Hầu hết các hệ thống tăng cường tiếng nói hiện đại — từ bộ lọc Wiener cổ điển đến **DeepFilterNet** — đều làm việc trực tiếp trên "bản khuông nhạc số" STFT rồi dịch ngược về sóng âm bằng **ISTFT**.
 
 ---
 
-## Kiến thức cần nhớ: Cặp biến đổi STFT / ISTFT đứng trên ba trụ cột nào?
+## Kiến thức cần nhớ: Cặp biến đổi STFT / ISTFT đứng trên ba phần chính nào?
 
 ### 1. Biểu diễn Thời gian – Tần số phức $$X(m, k)$$
 STFT áp dụng cửa sổ phân tích $$w_a[n]$$ rồi chạy FFT trên từng khung trượt cách nhau $$H$$ mẫu:
@@ -77,7 +77,7 @@ Giả sử hệ thống dùng **cùng một cửa sổ** $$w_a[n] = w_s[n] = \sq
 
 *Hình. Mỗi khung màu tương ứng với một cột của lưới STFT; ISTFT cộng chồng các khung sau biến đổi nghịch, và tổng cửa sổ phía dưới phải là hằng số để sóng sin ban đầu được tái tạo mà không bị gợn biên độ theo nhịp hop.*
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 ### Biến đổi STFT
 
@@ -125,7 +125,7 @@ Khi phổ không bị chỉnh sửa và COLA được thỏa mãn, hệ thống 
 - **Mặt nạ biên độ:** $$\hat{X}=M\odot\vert Y\vert e^{j\arg Y}$$, tức giữ nguyên pha của tín hiệu nhiễu. Cách này nhẹ nhưng gây méo pha đáng kể khi SNR thấp.
 - **Mặt nạ phức và lọc sâu (deep filtering):** dự đoán các hệ số lọc để kết hợp nhiều bin lân cận theo cả thời gian và tần số. Trong các bài báo DeepFilterNet, **deep filtering** áp bộ lọc học được trực tiếp lên phổ phức, nhờ đó khôi phục cấu trúc tín hiệu tốt hơn so với hệ số khuếch đại độc lập trên từng bin.
 
-Chi tiết kiến trúc cụ thể sẽ được học qua các bài báo DeepFilterNet / 2 / 3 ở Chương 04. Ở bài này, điều cốt lõi cần nắm là: **mô hình đang chỉnh sửa một lưới STFT dưới ràng buộc nhân quả, sau đó biến đổi ISTFT để trả về dạng sóng.**
+Chi tiết kiến trúc cụ thể sẽ được học qua các bài báo DeepFilterNet / 2 / 3 ở Chương 04. Ở bài này, điều chính cần nắm là: **mô hình đang chỉnh sửa một lưới STFT dưới ràng buộc nhân quả, sau đó biến đổi ISTFT để trả về dạng sóng.**
 
 ### Thực hành kiểm tra tái tạo hoàn hảo
 

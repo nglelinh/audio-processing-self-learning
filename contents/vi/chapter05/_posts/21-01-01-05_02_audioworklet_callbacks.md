@@ -46,7 +46,7 @@ Sau bài học này, bạn sẽ nắm được vòng đời của AudioWorklet, 
 - **40–50 phút** — Đồ thị ONNX của DF3 được phép thực thi ở đâu.
 - **50–60 phút** — Thực hành mini-lab (chỉ cần mã giả) và làm bài tập.
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 ### Vòng đời
 

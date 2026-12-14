@@ -24,7 +24,7 @@ SDK máy khách của LiveKit cung cấp giao diện **TrackProcessor** (móc bi
 
 Sau bài học này, bạn sẽ sắp xếp chính xác thứ tự gọi `new DeepFilterNoiseFilterProcessor`, `setProcessor`, `publishTrack` và `setSuppressionLevel`, chỉ ra được các phương thức vòng đời mà LiveKit tự động kích hoạt, và thiết kế luồng kết nối giữ `connect()` độc lập hoàn toàn với quá trình tải mô hình.
 
-## Kiến thức cần nhớ: Ba trụ cột của mẫu tích hợp TrackProcessor
+## Kiến thức cần nhớ: Ba phần chính của mẫu tích hợp TrackProcessor
 
 ### 1. Giao diện biến đổi dòng (TrackProcessor Interface)
 - **Là gì:** Một hợp đồng vòng đời chuẩn (`init`, `restart`, `destroy`) cho phép gắn một đồ thị xử lý Web Audio vào `LocalAudioTrack` mà không phá vỡ tầng truyền tải WebRTC bên dưới.

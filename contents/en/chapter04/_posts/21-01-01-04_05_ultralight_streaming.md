@@ -22,7 +22,7 @@ This lecture introduces the engineering art of **ultra-light streaming speech en
 
 ---
 
-## Key ideas: Four Pillars of Ultra-Light Streaming Audio Models
+## Key ideas: Four Main parts of Ultra-Light Streaming Audio Models
 
 Designing a neural audio model that runs live on CPU/WASM rests on four interlocking constraints:
 

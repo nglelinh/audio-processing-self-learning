@@ -163,7 +163,7 @@ At $$f_s = 48{,}000\text{ Hz}$$, trace how samples accumulate across consecutive
 | 7 | $$18.67\text{ ms}$$ | +128 | 416 | No | 416 |
 | 8 | $$21.33\text{ ms}$$ | +128 | 544 | **YES (-480)** | 64 |
 
-Look at the crucial systems insight revealed by this table:
+Look at the important systems insight revealed by this table:
 - Because $$128 \nmid 480$$, inference fires on callbacks #4, #8, #12, #15 (since $$\mathrm{lcm}(128, 480) = 1920$$ samples = 15 callbacks = 4 ML hops = 40 ms!).
 - On callback #4, if inference runs **inline** inside `process()`, it must finish in **under 2.67 ms** (not 10 ms!), otherwise callback #4 overruns! That is why offloading to a Worker + ring buffer smooths the bursty 10 ms compute across all 4 callbacks!
 

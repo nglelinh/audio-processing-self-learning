@@ -52,7 +52,7 @@ Hãy thử khôi phục $$S$$ bằng hai loại mặt nạ lý tưởng (oracle)
    - Kết quả khôi phục:
      $$\hat{S}_{\text{CRM}} = (0{,}75 + 1{,}00j) \times 4 = 3 + 4j = S \implies \vert S - \hat{S}_{\text{CRM}} \vert = 0.$$
 
-Phép nhân số phức đơn giản này là cốt lõi của cả kỷ nguyên tăng cường tiếng nói hiện đại: muốn khử nhiễu sâu ở SNR thấp mà giọng vẫn trong, mạng nơ-ron phải can thiệp được vào **cả biên độ lẫn pha** — và DeepFilterNet ở bài 04-02 sẽ còn tiến thêm một bước bằng cách dùng bộ lọc phức *đa khung*.
+Phép nhân số phức đơn giản này là phần chính của cả kỷ nguyên tăng cường tiếng nói hiện đại: muốn khử nhiễu sâu ở SNR thấp mà giọng vẫn trong, mạng nơ-ron phải can thiệp được vào **cả biên độ lẫn pha** — và DeepFilterNet ở bài 04-02 sẽ còn tiến thêm một bước bằng cách dùng bộ lọc phức *đa khung*.
 
 ## Mục tiêu học tập
 
@@ -66,7 +66,7 @@ Sau bài học này, bạn sẽ phân biệt được masking, mapping và gener
 - **40–50 phút** — Ràng buộc streaming: phân biệt độ trễ thuật toán 40 ms với RTF.
 - **50–60 phút** — Mini-lab, các bẫy thường gặp và bài tập.
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 ### Mạng nơ-ron dự đoán đại lượng nào
 
@@ -126,7 +126,7 @@ RNNoise (Valin, arXiv:1709.08243) dự đoán 22 hệ số độ lợi theo băn
 - Đặt điểm PESQ ngoại tuyến bên cạnh chỉ số RTF thời gian thực như hai thước đo cùng điều kiện.
 - Quy kết một đoạn ghi âm tàu điện ở −15 dB là lỗi mô hình khi tập huấn luyện chỉ trộn xuống tới −5 dB.
 - Chỉ kiểm tra phổ biên độ mà bỏ qua việc nghe thử để phát hiện lỗi giữ pha nhiễu.
-- Đồng nhất gói bọc npm với thuật toán cốt lõi — thực chất thuật toán nằm ở STFT, độ lợi ERB, các hệ số tap và quản lý trạng thái xuyên hop.
+- Đồng nhất gói bọc npm với thuật toán chính — thực chất thuật toán nằm ở STFT, độ lợi ERB, các hệ số tap và quản lý trạng thái xuyên hop.
 
 ## Mini-lab
 

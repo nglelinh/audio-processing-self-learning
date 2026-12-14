@@ -137,7 +137,7 @@ Compare that with raw uncompressed 24 kHz 16-bit PCM ($$24{,}000 \times 16 = 384
 ### Explanation: How to Pick Your Next Audio Specialization Strategically
 
 1. **If you loved Chapters 5–7 (WASM, Rust, WebRTC, low latency):** Go deeper into **Native Rust DSP, Neural AEC, or Multi-Mic Beamforming**—the industry has a massive shortage of engineers who understand both PyTorch and lock-free real-time C++/Rust.
-2. **If you loved Chapters 3–4 (Spectrograms, Neural Nets, Deep Filtering):** Explore **Neural Audio Codecs (RVQ)** and **Flow-Matching Speech Restoration**—the bridge between classic DSP and multimodal voice LLMs.
+2. **If you loved Chapters 3–4 (Spectrograms, Neural Nets, Deep Filtering):** Explore **Neural Audio Codecs (RVQ)** and **Flow-Matching Speech Restoration**—the link between classic DSP and multimodal voice LLMs.
 3. **If you loved Chapter 8 (Evaluation, Metrics, Listening Tests):** Specialize in **Voice AI Evaluation & Speech Quality Modeling**—building automated benchmarks for full-duplex voice agents.
 4. **Always build one small runnable artifact per new frontier:** Reading 10 papers on streaming ASR teaches less than wiring one working microphone-to-transcript demo and measuring its real p99 latency.
 

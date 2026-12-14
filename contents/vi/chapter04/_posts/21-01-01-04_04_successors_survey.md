@@ -16,7 +16,7 @@ DPDFNet, DeepFilterGAN và HDF-Net trong khóa học này chỉ đóng vai trò 
 
 *Hình. DPDFNet, DeepFilterGAN và HDF-Net chỉ là các tên gọi khảo sát trong danh sách đọc, không phải checkpoint tải trực tiếp từ bài học này. Mọi phương án thay thế đều phải duy trì bước nhảy hop STFT nhân quả, kích thước trạng thái bị chặn và hệ số RTF dưới 1 trên CPU đích.*
 
-Trong nghiên cứu học sâu cho âm thanh, hầu như mỗi tháng đều xuất hiện một cái tên kiến trúc mới hứa hẹn nhích thêm $$0{,}05$$ điểm PESQ hay $$0{,}2\text{ dB}$$ SI-SDR trên bảng xếp hạng. Nhưng dưới góc nhìn của một kỹ sư hệ thống đang vận hành sản phẩm thời gian thực (như bộ lọc nhiễu trên trình duyệt hay ứng dụng gọi thoại), **một cái tên mới trên bảng benchmark chưa bao giờ tự động trở thành lý do để thay mô hình đang chạy ổn định**. Bài khảo sát này giúp bạn xây dựng "bộ lọc tư duy kỹ thuật" khi đứng trước các hướng kế tục xoay quanh họ DeepFilterNet — như kiến trúc hai đường (dual-path), huấn luyện đối nghịch (GAN) hay lọc phân cấp (hierarchical) — dựa trên ba thước đo không biết nói dối: ngân sách RTF, độ trễ thuật toán và tính tương thích thực thi ONNX/AudioWorklet.
+Trong nghiên cứu học sâu cho âm thanh, hầu như mỗi tháng đều xuất hiện một cái tên kiến trúc mới hứa hẹn nhích thêm $$0{,}05$$ điểm PESQ hay $$0{,}2\text{ dB}$$ SI-SDR trên bảng xếp hạng. Nhưng dưới cách nhìn của một kỹ sư hệ thống đang vận hành sản phẩm thời gian thực (như bộ lọc nhiễu trên trình duyệt hay ứng dụng gọi thoại), **một cái tên mới trên bảng benchmark chưa bao giờ tự động trở thành lý do để thay mô hình đang chạy ổn định**. Bài khảo sát này giúp bạn xây dựng "bộ lọc tư duy kỹ thuật" khi đứng trước các hướng kế tục xoay quanh họ DeepFilterNet — như kiến trúc hai đường (dual-path), huấn luyện đối nghịch (GAN) hay lọc phân cấp (hierarchical) — dựa trên ba thước đo không biết nói dối: ngân sách RTF, độ trễ thuật toán và tính tương thích thực thi ONNX/AudioWorklet.
 
 ## Kiến thức cần nhớ: Ba hướng mở rộng kiến trúc và chi phí kỹ thuật đi kèm
 
@@ -37,7 +37,7 @@ Giả sử bạn đang vận hành một luồng âm thanh $$48\text{ kHz}$$ v�
 
 Ta đặt lên bàn cân một phép tính nhanh cho 3 kịch bản nâng cấp giả định so với nền **DeepFilterNet3** (đang chạy $$T_{\text{base}} = 0{,}8\text{ ms/khung}$$, $$\mathrm{RTF} = 0{,}08$$, độ trễ $$40\text{ ms}$$):
 
-| Kịch bản nâng cấp | Phép tính chi phí cốt lõi | Thời gian / khung ước tính | Độ trễ thuật toán | Quyết định kỹ thuật |
+| Kịch bản nâng cấp | Phép tính chi phí chính | Thời gian / khung ước tính | Độ trễ thuật toán | Quyết định kỹ thuật |
 | :--- | :--- | :---: | :---: | :--- |
 | **1. Thêm Self-Attention toàn cục dọc $$F = 96$$ bin (Dual-Path ngây thơ)** | Số cặp tương tác mỗi khung tăng từ $$O(F) = 96$$ lên $$O(F^2) = 96^2 = 9\,216$$ (gấp $$96\times$$ tương tác) | Giả sử đội $$3\times \to 2{,}4\text{ ms}$$ ($$\mathrm{RTF}=0{,}24$$) | $$40\text{ ms}$$ | **Rủi ro cao** — sát trần $$2{,}5\text{ ms}$$, dễ rớt khung khi CPU bận |
 | **2. Huấn luyện lại Generator cũ bằng Discriminator (hướng GAN)** | Discriminator bỏ hoàn toàn khi xuất ONNX $$\implies +0\text{ ms}$$ suy luận | $$0{,}8\text{ ms}$$ ($$\mathrm{RTF}=0{,}08$$) | $$40\text{ ms}$$ | **Đáng thử** — miễn là vượt qua bài nghe mù không sinh lỗi giả |
@@ -57,7 +57,7 @@ Sau bài học này, bạn sẽ tóm tắt được trọng tâm nghiên cứu g
 - **40–50 phút** — Hiện tượng suy hao quá mức (over-attenuation) như một lỗi sản phẩm độc lập.
 - **50–60 phút** — Mini-lab và quy tắc chuẩn hóa trích dẫn.
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 ### Phạm vi khẳng định hợp lệ của một bài khảo sát
 

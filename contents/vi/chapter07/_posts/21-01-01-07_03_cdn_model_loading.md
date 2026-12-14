@@ -24,7 +24,7 @@ Chạy DeepFilterNet3 trên trình duyệt đòi hỏi hai tệp nhị phân l�
 
 Sau bài học này, bạn sẽ viết chính xác các URL đã phân giải cho phiên bản ≤ 1.1.2 và phiên bản 1.3.0 theo quy tắc README, không đưa `v2` vào `cdnUrl`, thiết lập header cache HTTP an toàn khi nâng cấp phiên bản, và cài đặt cơ chế bypass khử nhiễu khi thao tác tải gặp lỗi.
 
-## Kiến thức cần nhớ: Ba trụ cột của phân phối mô hình AI qua CDN
+## Kiến thức cần nhớ: Ba phần chính của phân phối mô hình AI qua CDN
 
 ### 1. Mạng phân phối biên (CDN) và Lưu đệm bất biến (`immutable`)
 - **Là gì:** Hệ thống máy chủ đặt gần người dùng cuối (edge PoP) phục vụ các tệp tĩnh `df_bg.wasm` và `DeepFilterNet3_onnx.tar.gz` kèm header `Cache-Control: public, max-age=31536000, immutable`.

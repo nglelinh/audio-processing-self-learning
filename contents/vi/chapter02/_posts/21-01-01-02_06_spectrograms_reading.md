@@ -17,7 +17,7 @@ Một kỹ sư âm thanh lão luyện không chỉ nghe tệp âm thanh bằng t
 
 ---
 
-## Kiến thức cần nhớ: Đọc Spectrogram Tiếng nói đứng trên ba trụ cột âm học nào?
+## Kiến thức cần nhớ: Đọc Spectrogram Tiếng nói đứng trên ba phần chính âm học nào?
 
 ### 1. Mô hình Nguồn – Bộ lọc (Source–Filter Model) của Giọng nói
 Giọng nói con người sinh ra từ hai bộ phận: **Dây thanh (Source)** rung tuần hoàn với tần số cơ bản $$F_0$$ (nam ~85–180 Hz, nữ ~165–255 Hz) tạo ra chuỗi **hài âm (harmonics)** $$F_0, 2F_0, 3F_0, \dots$$; sau đó **Khoang miệng – mũi (Filter)** cộng hưởng khuếch đại một vài dải tần cố định gọi là **Formant ($$F_1, F_2, F_3$$)** — chính vị trí formant quyết định tai ta nghe ra chữ "a", "i" hay "u"!
@@ -68,7 +68,7 @@ Giả sử bạn thu âm một giọng nam đọc nguyên âm /a/ với tần s�
 
 *Hình. Các họa âm hữu thanh hiện lên thành chồng vạch ngang đều đặn; một đợt nhiễu bùng nổ xuất hiện thành dải dọc phủ kín mọi băng tần cùng lúc.*
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 ### Các trục và thang hiển thị
 

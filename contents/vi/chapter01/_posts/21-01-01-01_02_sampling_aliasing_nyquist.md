@@ -21,7 +21,7 @@ Bạn hẳn từng xem video quay bánh xe ô tô đang lao nhanh về phía tr�
 
 ---
 
-## Kiến thức cần nhớ: Định lý Lấy mẫu Nyquist–Shannon đứng trên ba trụ cột nào?
+## Kiến thức cần nhớ: Định lý Lấy mẫu Nyquist–Shannon đứng trên ba phần chính nào?
 
 ### 1. Lấy mẫu = Nhân với lược Dirac trong miền thời gian ↔ Lặp tuần hoàn phổ trong miền tần số
 Lấy mẫu tín hiệu liên tục $$x(t)$$ mỗi chu kỳ $$T_s = 1/f_s$$ tương đương nhân $$x(t)$$ với chuỗi xung Dirac $$\sum \delta(t - nT_s)$$. Qua biến đổi Fourier, phép nhân này biến thành **tích chập với lược Dirac tần số**, tạo ra vô số bản sao của phổ gốc $$X(f)$$ đặt lặp lại tại các tâm $$0, \pm f_s, \pm 2f_s, \dots$$!
@@ -74,7 +74,7 @@ Giả sử micro thu được một tiếng rít cao tần hình sin thuần ở
 | 40–52 | Lọc chống aliasing, thiết kế bộ lấy mẫu lại và các lưu ý với WebAudio/WebRTC |
 | 52–60 | Các bẫy thường gặp và bài tập nhỏ |
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 Lấy mẫu lý tưởng tương đương việc nhân tín hiệu liên tục $$x_c(t)$$ với một chuỗi xung chu kỳ $$T=1/f_s$$, khiến phổ của tín hiệu **lặp lại** sau mỗi $$f_s$$ Hz. Nếu các bản sao phổ chồng lấn lên nhau, hiện tượng **aliasing** sẽ xảy ra và không một bộ lọc số nào có thể tách ngược lại một cách duy nhất.
 

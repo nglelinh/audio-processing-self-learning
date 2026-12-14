@@ -10,14 +10,14 @@ lesson_type: required
 draft: false
 ---
 
-Mỗi lựa chọn về STFT và kiến trúc mô hình đều là một sự đánh đổi giữa độ trễ, tải CPU và chất lượng âm thanh. Nguyên tắc cốt lõi để tránh quyết định triển khai sai lầm là: **độ trễ thuật toán cho biết âm thanh bị trễ bao lâu, còn hệ số thời gian thực (RTF) cho biết CPU có xử lý kịp hay không.** Một mô hình chạy rất nhanh vẫn có thể gây độ trễ quá lớn cho cuộc gọi.
+Mỗi lựa chọn về STFT và kiến trúc mô hình đều là một sự đánh đổi giữa độ trễ, tải CPU và chất lượng âm thanh. Nguyên tắc chính để tránh quyết định triển khai sai lầm là: **độ trễ thuật toán cho biết âm thanh bị trễ bao lâu, còn hệ số thời gian thực (RTF) cho biết CPU có xử lý kịp hay không.** Một mô hình chạy rất nhanh vẫn có thể gây độ trễ quá lớn cho cuộc gọi.
 
 
 Trong phòng thí nghiệm, bạn có thể đẩy kích thước cửa sổ lên 64 ms và cho mạng nơ-ron nhìn trước nửa giây để ghi điểm PESQ cao chót vót trên bảng xếp hạng. Nhưng khi đưa lên cuộc gọi thoại thật, kỹ sư hệ thống phải đối mặt với **tam giác đánh đổi nghiệt ngã** của mọi pipeline âm thanh thời gian thực: **Độ trễ (Latency) – Chất lượng phổ (Quality) – Chi phí tính toán (CPU/RTF)**. Bài học tổng kết Chương 2 này giúp bạn nhìn toàn bộ pipeline STFT → Xử lý → ISTFT như một bài toán tối ưu kỹ thuật có thể đo đạc bằng con số!
 
 ---
 
-## Kiến thức cần nhớ: Đánh đổi Độ trễ – Chất lượng – CPU trong Pipeline đứng trên ba trụ cột nào?
+## Kiến thức cần nhớ: Đánh đổi Độ trễ – Chất lượng – CPU trong Pipeline đứng trên ba phần chính nào?
 
 ### 1. Giải phẫu tổng độ trễ (Algorithmic + Buffering + Compute Latency)
 Độ trễ một chiều của pipeline không chỉ là thời gian chạy mô hình! Nó gồm 4 phần cộng dồn: (1) **Độ trễ khung STFT/OLA** (thường bằng $$N$$ hoặc $$H$$ tùy cách căn đệm), (2) **Độ trễ nhìn trước (Look-ahead)** nếu dùng tích chập tương lai $$L_{\text{la}}$$ khung, (3) **Độ trễ đệm đồng bộ kích thước khối** (ví dụ nối 128 mẫu AudioWorklet với 480 mẫu hop), và (4) **Thời gian tính toán CPU** $$T_{\text{compute}}$$.
@@ -69,7 +69,7 @@ Nhìn hai con số đặt cạnh nhau, bạn thấy ngay vì sao Cấu hình B l
 
 *Hình. Mỗi vạch đại diện cho một quantum render; RTF so sánh thời gian thực tế (wall-clock) của `process()` với thời lượng âm thanh tương ứng — đây là đại lượng tách biệt với độ trễ thuật toán của cửa sổ STFT.*
 
-## Giải thích cốt lõi
+## Giải thích chính
 
 ### Hai đồng hồ độc lập
 
@@ -187,7 +187,7 @@ print("RTF if process() takes 12 ms", rtf(12.0, hop_ms))
 
 **Kết quả kỳ vọng.** Độ trễ khung là `20.0` ms, hop `10.0` ms và quantum khoảng `2.67` ms; RTF in ra lần lượt là `0.3` và `1.2`. Trường hợp sau vượt hạn hop dù 12 ms vẫn nhỏ hơn độ dài cửa sổ 20 ms.
 
-**Lỗi thường gặp.** Chia thời gian xử lý thực tế cho độ dài cửa sổ thay vì cho hop sẽ cho ra RTF $$12/20 = 0.6$$ và che giấu hoàn toàn lỗi overrun; diễn giải RTF 0.3 thành "độ trễ 3 ms" là đánh đồng hai đồng hồ độc lập, khiến bảng kiểm tra báo đạt trong khi người dùng vẫn nghe thấy độ trễ hoặc tiếng nổ. Tình huống p99 đạt 12 ms trong khi trung bình chỉ 3 ms chính là cảnh báo cốt lõi của hình minh họa: luôn phải ghi log cả hai.
+**Lỗi thường gặp.** Chia thời gian xử lý thực tế cho độ dài cửa sổ thay vì cho hop sẽ cho ra RTF $$12/20 = 0.6$$ và che giấu hoàn toàn lỗi overrun; diễn giải RTF 0.3 thành "độ trễ 3 ms" là đánh đồng hai đồng hồ độc lập, khiến bảng kiểm tra báo đạt trong khi người dùng vẫn nghe thấy độ trễ hoặc tiếng nổ. Tình huống p99 đạt 12 ms trong khi trung bình chỉ 3 ms chính là cảnh báo phần chính của hình minh họa: luôn phải ghi log cả hai.
 
 ## Bài tập nhỏ
 

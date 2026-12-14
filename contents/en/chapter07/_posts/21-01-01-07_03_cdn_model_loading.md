@@ -24,7 +24,7 @@ This lecture engineers the complete **CDN model loading pipeline**: immutable co
 
 ## Key ideas: Edge Delivery, Browser Caching, and Cross-Origin Security
 
-Four web-infrastructure pillars turn heavy ML assets into instant-loading web features:
+Four web-infrastructure main parts turn heavy ML assets into instant-loading web features:
 
 1. **Immutable Content-Hashed URLs:** Serving `dfnet-v2.9f3a8c.onnx` with `Cache-Control: public, max-age=31536000, immutable` tells both CDN edge PoPs and the browser never to revalidate—zero conditional `304 Not Modified` round trips!
 2. **CORS + CORP Under `COOP`/`COEP`:** When your app enables `SharedArrayBuffer` via `Cross-Origin-Embedder-Policy: require-corp`, *every* CDN asset (`.wasm`, `.onnx`, worklet `.js`) must return `Cross-Origin-Resource-Policy: cross-origin` and `Access-Control-Allow-Origin`—otherwise the browser silently blocks the fetch!
@@ -179,7 +179,7 @@ Even better: if you store the pre-compiled `WebAssembly.Module` (where supported
 
 1. **Always set explicit `Content-Type: application/wasm` on `.wasm` files:** `WebAssembly.instantiateStreaming` refuses to stream-compile if the CDN serves `.wasm` as `application/octet-stream`!
 2. **Test your CDN headers with `curl -I` before every release:** Confirm `content-encoding: br`, `cache-control: ... immutable`, `access-control-allow-origin`, and `cross-origin-resource-policy: cross-origin` are all present.
-3. **Never block `joinRoom()` on model download:** Joining with native browser NS and upgrading seamlessly 1 second later feels instant to users and survives flaky airport Wi-Fi.
+3. **Never block `joinRoom()` on model download:** Joining with native browser NS and upgrading smoothly 1 second later feels instant to users and survives flaky airport Wi-Fi.
 4. **Verify SHA-256 on download, not just HTTP 200:** Captive hotel Wi-Fi portals sometimes return HTTP 200 with an HTML login page instead of your `.onnx` binary—hash verification catches it immediately and falls back cleanly.
 
 **Quick check.** If a browser tab enables `Cross-Origin-Embedder-Policy: require-corp` to unlock `SharedArrayBuffer`, what happens when it fetches `https://cdn.example.com/model.onnx` if the CDN omits the `Cross-Origin-Resource-Policy` header?
