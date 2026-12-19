@@ -10,7 +10,7 @@ lesson_type: required
 draft: false
 ---
 
-Buổi trình diễn cuối khóa (demo day) gói gọn trong 5 phút để chứng minh luồng phát hành âm thanh, bảng số liệu đo đạc và các giới hạn hệ thống đều được kiểm chứng thực tế. Một bộ slide bắt mắt nhưng thiếu chỉ số RTF và không có bản ghi dự phòng được coi là không đạt. Danh mục kiểm tra (checklist) dưới đây đóng vai trò sổ tay vận hành trước ngày demo: bao gồm lệnh kiểm tra, danh sách tệp và các kịch bản tiêm lỗi (fault injection) có chủ đích.
+Buổi trình diễn cuối khóa (demo day) gói gọn trong 5 phút để chứng minh luồng phát hành âm thanh, bảng số liệu đo đạc và các giới hạn hệ thống đều được kiểm chứng thực tế. Một bộ slide bắt mắt nhưng thiếu chỉ số RTF và không có bản ghi dự phòng được coi là không đạt. Danh mục kiểm tra (checklist) dưới đây đóng vai trò sổ tay vận hành trước ngày demo: bao gồm lệnh kiểm tra, danh sách tệp và các trường hợp tiêm lỗi (fault injection) có chủ đích.
 
 ![RTF so với quantum render của AudioWorklet]({{ site.imgurl }}/generated/rtf-audioworklet.png)
 

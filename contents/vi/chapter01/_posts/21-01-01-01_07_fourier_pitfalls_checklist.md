@@ -90,7 +90,7 @@ Xét tín hiệu $$x = [1, 1, 1]$$ (độ dài $$L = 3$$) lọc qua bộ lọc $
 
 **Tráo đổi phần thực và phần ảo.** Phổ DFT của một khung PCM thực luôn thỏa tính đối xứng liên hợp $$X[k]=X^*[(N-k)\bmod N]$$, đồng thời bin DC và bin Nyquist đều là số thực thuần. Nếu vô tình tráo phần thực và phần ảo, đẳng thức đối xứng sẽ bị phá vỡ với sai số cùng bậc độ lớn của phổ. Khi tính biến đổi nghịch, kết quả xuất hiện phần ảo khác không; việc ép lấy phần thực rồi tiếp tục sẽ che giấu lỗi thành âm thanh đục và lệch pha. Phần Mini-lab dưới đây dùng câu lệnh `assert` để bắt cả hai lỗi này.
 
-## Kịch bản gỡ lỗi nhanh
+## Trường hợp gỡ lỗi nhanh
 
 - Tiếng rung giật (warble) chu kỳ 100 Hz → kiểm tra hop 10 ms và lỗi điều kiện COLA.
 - "Mô hình cắt mất phụ âm" → kiểm tra tín hiệu thực có năng lượng trên 6 kHz hay không và đối chiếu ánh xạ bin giữa 48 kHz với 16 kHz.

@@ -138,7 +138,7 @@ deepFilter --output-dir out/ noisy.wav
 
 Các cờ dòng lệnh đã được tài liệu hóa gồm: `--model-base-dir` (trỏ tới trọng số cục bộ), `--pf` (bật post-filter, bài 04-03), `--output-dir` và `--compensate-delay`. Lưu ý bản Rust `deep-filter` yêu cầu đầu vào WAV 48 kHz.
 
-Kịch bản chạy ngoại tuyến (hai tap của tổng lọc sâu):
+Trường hợp chạy ngoại tuyến (hai tap của tổng lọc sâu):
 
 ```bash
 python3 - << 'PY'

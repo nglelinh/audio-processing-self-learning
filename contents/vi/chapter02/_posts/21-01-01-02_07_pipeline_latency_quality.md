@@ -60,7 +60,7 @@ Nhìn hai con số đặt cạnh nhau, bạn thấy ngay vì sao Cấu hình B l
 | Phút | Hoạt động |
 |-----:|-----------|
 | 0–10 | Sơ đồ pipeline đầu–cuối (micro → NS → bộ mã hóa) |
-| 10–28 | Phân tích định lượng qua các kịch bản cấu hình có số liệu |
+| 10–28 | Phân tích định lượng qua các trường hợp cấu hình có số liệu |
 | 28–42 | Các chế độ hỏng về chất lượng và độ trễ |
 | 42–52 | Xây dựng bảng tiêu chí triển khai cho pipeline kiểu Mezon |
 | 52–60 | Bài tập nhỏ |

@@ -35,9 +35,9 @@ Giả sử bạn đang vận hành một luồng âm thanh $$48\text{ kHz}$$ v�
 - Thời gian suy luận tối đa mỗi khung: $$T_{\max} = 2{,}5\text{ ms}$$ (tương ứng $$\mathrm{RTF} \le 0{,}25$$).
 - Tổng độ trễ thuật toán tối đa: $$L_{\max} = 40\text{ ms}$$.
 
-Ta đặt lên bàn cân một phép tính nhanh cho 3 kịch bản nâng cấp giả định so với nền **DeepFilterNet3** (đang chạy $$T_{\text{base}} = 0{,}8\text{ ms/khung}$$, $$\mathrm{RTF} = 0{,}08$$, độ trễ $$40\text{ ms}$$):
+Ta đặt lên bàn cân một phép tính nhanh cho 3 trường hợp nâng cấp giả định so với nền **DeepFilterNet3** (đang chạy $$T_{\text{base}} = 0{,}8\text{ ms/khung}$$, $$\mathrm{RTF} = 0{,}08$$, độ trễ $$40\text{ ms}$$):
 
-| Kịch bản nâng cấp | Phép tính chi phí chính | Thời gian / khung ước tính | Độ trễ thuật toán | Quyết định kỹ thuật |
+| Trường hợp nâng cấp | Phép tính chi phí chính | Thời gian / khung ước tính | Độ trễ thuật toán | Quyết định kỹ thuật |
 | :--- | :--- | :---: | :---: | :--- |
 | **1. Thêm Self-Attention toàn cục dọc $$F = 96$$ bin (Dual-Path ngây thơ)** | Số cặp tương tác mỗi khung tăng từ $$O(F) = 96$$ lên $$O(F^2) = 96^2 = 9\,216$$ (gấp $$96\times$$ tương tác) | Giả sử đội $$3\times \to 2{,}4\text{ ms}$$ ($$\mathrm{RTF}=0{,}24$$) | $$40\text{ ms}$$ | **Rủi ro cao** — sát trần $$2{,}5\text{ ms}$$, dễ rớt khung khi CPU bận |
 | **2. Huấn luyện lại Generator cũ bằng Discriminator (hướng GAN)** | Discriminator bỏ hoàn toàn khi xuất ONNX $$\implies +0\text{ ms}$$ suy luận | $$0{,}8\text{ ms}$$ ($$\mathrm{RTF}=0{,}08$$) | $$40\text{ ms}$$ | **Đáng thử** — miễn là vượt qua bài nghe mù không sinh lỗi giả |

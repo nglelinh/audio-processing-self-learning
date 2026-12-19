@@ -71,7 +71,7 @@ $$ g_A = 10^{(L_{\text{target}} - L_A)/20} = 10^{(-23 - (-26))/20} = 10^{3/20} \
 ### Phép tính 2: Vì sao không bao giờ được gộp bảng AB thành một tỷ lệ thắng duy nhất?
 Xét bảng kết quả ngay bên dưới ($$N = 10$$ người chấm cho mỗi điều kiện, tổng $$30$$ lượt chấm):
 - **Nếu gộp chung cả 3 hàng:** Mới thắng $$7 + 4 + 3 = \mathbf{14}$$ lượt, Cũ thắng $$2 + 5 + 2 = \mathbf{9}$$ lượt, Hòa $$1 + 1 + 5 = \mathbf{7}$$ lượt. Nhìn con số tổng `14–9–7` (tỷ lệ thắng ròng 61% không tính hòa), nhiều người sẽ vội vã bấm nút phát hành!
-- **Khi tách riêng từng hàng:** Ở **Quán cà phê**, hệ thống mới **thua 4–5**! Nếu người dùng ứng dụng của bạn họp nhiều ở quán cà phê hoặc không gian mở, việc phát hành cấu hình này sẽ làm tệ đi chính kịch bản quan trọng nhất. Phân tầng giúp bạn quyết định đúng: giữ mặc định cũ hoặc thử một mức khử trung gian (ví dụ 70 thay vì 80).
+- **Khi tách riêng từng hàng:** Ở **Quán cà phê**, hệ thống mới **thua 4–5**! Nếu người dùng ứng dụng của bạn họp nhiều ở quán cà phê hoặc không gian mở, việc phát hành cấu hình này sẽ làm tệ đi chính trường hợp quan trọng nhất. Phân tầng giúp bạn quyết định đúng: giữ mặc định cũ hoặc thử một mức khử trung gian (ví dụ 70 thay vì 80).
 
 ## Cách trình bày báo cáo kết quả
 

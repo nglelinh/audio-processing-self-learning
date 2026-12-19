@@ -84,7 +84,7 @@ Với các phiên bản từ 1.2.0 trở lên, client sẽ tự động thêm ti
 ### Phép tính 1: Thời gian khởi động lạnh từ dung lượng nén và tốc độ mạng
 Giả sử cặp tệp sau khi nén trên CDN có tổng dung lượng minh họa là $$3{,}4\text{ MB}$$ (gồm `df_bg.wasm` $$1{,}2\text{ MB}$$ và `DeepFilterNet3_onnx.tar.gz` $$2{,}2\text{ MB}$$), tương đương $$3{,}4 \times 8 = \mathbf{27{,}2\text{ Mb}}$$ (megabit). Cộng thêm thời gian biên dịch WASM khoảng $$0{,}20\text{ s}$$:
 
-| Kịch bản mạng | Băng thông hiệu dụng | Thời gian tải + RTT | Biên dịch WASM | Tổng khởi động lạnh |
+| Trường hợp mạng | Băng thông hiệu dụng | Thời gian tải + RTT | Biên dịch WASM | Tổng khởi động lạnh |
 | :--- | :--- | :--- | :--- | :--- |
 | **4G di động (lần đầu)** | $$10\text{ Mbps}$$, RTT $$80\text{ ms}$$ | $$\frac{27{,}2}{10} + 0{,}08 = 2{,}80\text{ s}$$ | $$0{,}20\text{ s}$$ | **$$3{,}00\text{ s}$$** |
 | **Wi-Fi laptop (lần đầu)** | $$50\text{ Mbps}$$, RTT $$20\text{ ms}$$ | $$\frac{27{,}2}{50} + 0{,}02 = 0{,}56\text{ s}$$ | $$0{,}20\text{ s}$$ | **$$0{,}76\text{ s}$$** |

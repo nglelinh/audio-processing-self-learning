@@ -34,7 +34,7 @@ Mỗi tuần đọc trọn vẹn một bài báo gốc trong danh mục bài 10-
 
 ## Hướng C — Sản phẩm hóa và triển khai thực tế
 
-Bám sát luồng công khai trên LiveKit: micro → `DeepFilterNoiseFilterProcessor` → `setProcessor` → phát hành track. Đo thời gian khởi động lạnh của `{cdnUrl}/v2/pkg/df_bg.wasm` và `{cdnUrl}/v2/models/DeepFilterNet3_onnx.tar.gz` (với tiền tố `v2/` do bản 1.3.0 tự động thêm) trên điều kiện mạng thực tế của bạn, sau đó kiểm thử lại kịch bản CDN bị chặn. Nhánh mở rộng Rust `df-core` vẫn là tùy chọn thay thế cho hộp WASM; nếu mới dừng ở bước sao chép thẳng, tệp README trên portfolio phải ghi rõ `passthrough`.
+Bám sát luồng công khai trên LiveKit: micro → `DeepFilterNoiseFilterProcessor` → `setProcessor` → phát hành track. Đo thời gian khởi động lạnh của `{cdnUrl}/v2/pkg/df_bg.wasm` và `{cdnUrl}/v2/models/DeepFilterNet3_onnx.tar.gz` (với tiền tố `v2/` do bản 1.3.0 tự động thêm) trên điều kiện mạng thực tế của bạn, sau đó kiểm thử lại trường hợp CDN bị chặn. Nhánh mở rộng Rust `df-core` vẫn là tùy chọn thay thế cho hộp WASM; nếu mới dừng ở bước sao chép thẳng, tệp README trên portfolio phải ghi rõ `passthrough`.
 
 **Sản phẩm hoàn thành:** Tệp `path-c/design.md` tổng hợp thời gian khởi tạo, chỉ số RTF p95 (hoặc `n/a`) và nhật ký xử lý lỗi khi CDN bị chặn.
 
@@ -56,7 +56,7 @@ Bám sát luồng công khai trên LiveKit: micro → `DeepFilterNoiseFilterProc
 | Ngày 4–7 | `audio/CLIPS.txt` gồm 20 tên tệp | Danh sách được chốt trước khi có điểm số |
 | Ngày 8–14 | Bản MVP của hướng đã chọn (`path-a`, `path-b` hoặc `path-c`) | Tệp README có lệnh chạy tái lập rõ ràng |
 | Ngày 15–21 | `metrics/suite.md` và ghi chú nghe thử cùng nhóm | Script kiểm tra bài 08-04 báo đủ 6 hàng dữ liệu (hoặc giải thích rõ nếu ít hơn) |
-| Ngày 22–26 | Kịch bản `DEMO.md` dài không quá 5 phút | Đính kèm tên tệp âm thanh dự phòng rõ ràng |
+| Ngày 22–26 | Trường hợp `DEMO.md` dài không quá 5 phút | Đính kèm tên tệp âm thanh dự phòng rõ ràng |
 | Ngày 27–30 | Cập nhật tài liệu trên fork **cá nhân** hoặc viết bản ADR tại nơi làm việc | Không commit vào kho sản phẩm Mezon chung trừ khi là công việc ngoài khóa học |
 
 ## Cấu trúc hồ sơ năng lực (Portfolio)
