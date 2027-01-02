@@ -17,7 +17,7 @@ window.EXPLORE_SCENES = {};
     K.block(svg, "mic", 66, 212, 104, 92, { label: "Microphone", targetId: "sampling-adc", go: go });
     K.block(svg, "clock-oscillator", 188, 212, 104, 92, { label: "Sampler f_s", targetId: "sampling-adc", go: go });
     K.block(svg, "ram", 94, 344, 170, 108, { label: "PCM Buffer", targetId: "sampling-adc", go: go });
-    K.mathPill(svg, 179, 498, 224, "SNR \u2248 6.02\u00b7B + 1.76 dB", { accent: "#10b981" });
+    K.mathPill(svg, 67, 498, 224, "SNR \u2248 6.02\u00b7B + 1.76 dB", { accent: "#10b981" });
     const c2 = K.card(svg, 343, 102, 274, 466, {
       accent: "#2563eb",
       badge: L === "en" ? "PILLAR 2 \u00b7 SPECTRUM" : "TR\u1ee4 C\u1ed8T 2 \u00b7 PH\u1ed4 T\u1ea6N S\u1ed0",
@@ -29,7 +29,7 @@ window.EXPLORE_SCENES = {};
     K.block(svg, "fourier-wave", 367, 212, 104, 92, { label: "FFT Waves", targetId: "fourier-stft", go: go });
     K.block(svg, "complex-plane", 489, 212, 104, 92, { label: "Phasor", targetId: "fourier-stft", go: go });
     K.block(svg, "matrix-grid", 395, 344, 170, 108, { label: "Spectrogram", targetId: "fourier-stft", go: go });
-    K.mathPill(svg, 480, 498, 224, "FFT: O(N log N)", { accent: "#2563eb" });
+    K.mathPill(svg, 368, 498, 224, "FFT: O(N log N)", { accent: "#2563eb" });
     const c3 = K.card(svg, 644, 102, 274, 466, {
       accent: "#7c3aed",
       badge: L === "en" ? "PILLAR 3 \u00b7 FILTERS & AI" : "TR\u1ee4 C\u1ed8T 3 \u00b7 L\u1eccC & AI",
@@ -41,7 +41,7 @@ window.EXPLORE_SCENES = {};
     K.block(svg, "speaker", 668, 212, 104, 92, { label: "Audio Out", targetId: "filters-ai", go: go });
     K.block(svg, "cnn-conv", 790, 212, 104, 92, { label: "Conv / FIR", targetId: "filters-ai", go: go });
     K.block(svg, "transformer-block", 696, 344, 170, 108, { label: "Speech AI", targetId: "filters-ai", go: go });
-    K.mathPill(svg, 781, 498, 224, "Time conv \u2194 Freq multiply", { accent: "#7c3aed" });
+    K.mathPill(svg, 669, 498, 224, "Time conv \u2194 Freq multiply", { accent: "#7c3aed" });
     K.connector(svg, [[316, 330], [343, 330]], { arrow: true, flow: true, color: "#10b981" });
     K.connector(svg, [[617, 330], [644, 330]], { arrow: true, flow: true, color: "#2563eb" });
     const steps = [
@@ -95,7 +95,7 @@ window.EXPLORE_SCENES = {};
       formula: "x(t)"
     });
     K.block(svg, "mic", 102, 256, 140, 118, { label: "Mic" });
-    K.mathPill(svg, 172, 428, 208, "Anti-alias LPF", { accent: "#10b981" });
+    K.mathPill(svg, 68, 420, 208, "Anti-alias LPF", { accent: "#10b981" });
     const s2 = K.card(svg, 356, 134, 248, 360, {
       accent: "#2563eb",
       badge: "STEP 02",
@@ -104,7 +104,7 @@ window.EXPLORE_SCENES = {};
       formula: "f_s > 2f_max"
     });
     K.block(svg, "clock-oscillator", 410, 256, 140, 118, { label: "f_s Clock" });
-    K.mathPill(svg, 480, 428, 208, "Avoid aliasing", { accent: "#2563eb" });
+    K.mathPill(svg, 376, 420, 208, "Avoid aliasing", { accent: "#2563eb" });
     const s3 = K.card(svg, 664, 134, 248, 360, {
       accent: "#7c3aed",
       badge: "STEP 03",
@@ -113,10 +113,10 @@ window.EXPLORE_SCENES = {};
       formula: "6.02B + 1.76 dB"
     });
     K.block(svg, "ram", 718, 256, 140, 118, { label: "PCM Bits" });
-    K.mathPill(svg, 788, 428, 208, "16 / 24-bit", { accent: "#7c3aed" });
+    K.mathPill(svg, 684, 420, 208, "16 / 24-bit", { accent: "#7c3aed" });
     K.connector(svg, [[296, 314], [356, 314]], { arrow: true, flow: true, color: "#10b981" });
     K.connector(svg, [[604, 314], [664, 314]], { arrow: true, flow: true, color: "#2563eb" });
-    K.mathPill(svg, 480, 540, 560, "44.1 kHz captures up to 22.05 kHz human hearing", { accent: "#10b981" });
+    K.mathPill(svg, 200, 540, 560, "44.1 kHz captures up to 22.05 kHz human hearing", { accent: "#10b981" });
     const steps = [
       {
             "ch": "01",
@@ -168,7 +168,7 @@ window.EXPLORE_SCENES = {};
       formula: "x_w = x \u00b7 w[n]"
     });
     K.block(svg, "fourier-wave", 102, 256, 140, 118, { label: "Frames" });
-    K.mathPill(svg, 172, 428, 208, "Reduce leakage", { accent: "#10b981" });
+    K.mathPill(svg, 68, 420, 208, "Reduce leakage", { accent: "#10b981" });
     const s2 = K.card(svg, 356, 134, 248, 360, {
       accent: "#2563eb",
       badge: "STEP 02",
@@ -177,7 +177,7 @@ window.EXPLORE_SCENES = {};
       formula: "O(N log N)"
     });
     K.block(svg, "complex-plane", 410, 256, 140, 118, { label: "DFT / FFT" });
-    K.mathPill(svg, 480, 428, 208, "Mag + Phase", { accent: "#2563eb" });
+    K.mathPill(svg, 376, 420, 208, "Mag + Phase", { accent: "#2563eb" });
     const s3 = K.card(svg, 664, 134, 248, 360, {
       accent: "#7c3aed",
       badge: "STEP 03",
@@ -186,10 +186,10 @@ window.EXPLORE_SCENES = {};
       formula: "log(Mel(|X|\u00b2))"
     });
     K.block(svg, "matrix-grid", 718, 256, 140, 118, { label: "Log-Mel" });
-    K.mathPill(svg, 788, 428, 208, "Input for AI", { accent: "#7c3aed" });
+    K.mathPill(svg, 684, 420, 208, "Input for AI", { accent: "#7c3aed" });
     K.connector(svg, [[296, 314], [356, 314]], { arrow: true, flow: true, color: "#10b981" });
     K.connector(svg, [[604, 314], [664, 314]], { arrow: true, flow: true, color: "#2563eb" });
-    K.mathPill(svg, 480, 540, 560, "Time\u2013freq tradeoff: \u0394t \u00b7 \u0394f \u2265 1 / (4\u03c0)", { accent: "#2563eb" });
+    K.mathPill(svg, 200, 540, 560, "Time\u2013freq tradeoff: \u0394t \u00b7 \u0394f \u2265 1 / (4\u03c0)", { accent: "#2563eb" });
     const steps = [
       {
             "ch": "02",
@@ -241,7 +241,7 @@ window.EXPLORE_SCENES = {};
       formula: "Y(z) = H(z)X(z)"
     });
     K.block(svg, "cnn-conv", 102, 256, 140, 118, { label: "Filter h[n]" });
-    K.mathPill(svg, 172, 428, 208, "LP / HP / BP", { accent: "#10b981" });
+    K.mathPill(svg, 68, 420, 208, "LP / HP / BP", { accent: "#10b981" });
     const s2 = K.card(svg, 356, 134, 248, 360, {
       accent: "#2563eb",
       badge: "STEP 02",
@@ -250,7 +250,7 @@ window.EXPLORE_SCENES = {};
       formula: "Mel \u2192 Tokens"
     });
     K.block(svg, "transformer-block", 410, 256, 140, 118, { label: "Whisper" });
-    K.mathPill(svg, 480, 428, 208, "STT / TTS / Denoise", { accent: "#2563eb" });
+    K.mathPill(svg, 376, 420, 208, "STT / TTS / Denoise", { accent: "#2563eb" });
     const s3 = K.card(svg, 664, 134, 248, 360, {
       accent: "#7c3aed",
       badge: "STEP 03",
@@ -259,10 +259,10 @@ window.EXPLORE_SCENES = {};
       formula: "X(f) \u2192 x(t)"
     });
     K.block(svg, "speaker", 718, 256, 140, 118, { label: "Speaker" });
-    K.mathPill(svg, 788, 428, 208, "Overlap-add", { accent: "#7c3aed" });
+    K.mathPill(svg, 684, 420, 208, "Overlap-add", { accent: "#7c3aed" });
     K.connector(svg, [[296, 314], [356, 314]], { arrow: true, flow: true, color: "#10b981" });
     K.connector(svg, [[604, 314], [664, 314]], { arrow: true, flow: true, color: "#2563eb" });
-    K.mathPill(svg, 480, 540, 560, "FFT{x * h} = X(f) \u00b7 H(f)", { accent: "#7c3aed" });
+    K.mathPill(svg, 200, 540, 560, "FFT{x * h} = X(f) \u00b7 H(f)", { accent: "#7c3aed" });
     const steps = [
       {
             "ch": "03",
