@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sóng răng cưa (Sawtooth Wave) · Khám phá Xử lý Âm thanh & Tín hiệu</title>
+  <link rel="stylesheet" href="lab-shell.css">
+  <script data-mj-inline="1">
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body class="explore-lab-2pane" data-theme-key="audio-explore-theme">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="btn" href="../../">← Trang chủ</a>
+      <a class="btn" href="../">☰ Khám phá</a>
+      <span class="brand"><span class="brand-dot"></span><span>Sóng răng cưa (Sawtooth Wave)</span></span>
+      <nav class="breadcrumb" aria-label="Vị trí"><span>/</span><span class="crumb-current">Interactive Lab</span></nav>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn" id="lab-theme-toggle">☾ Tối</button>
+    </div>
+  </header>
+
+  <div class="chipbar" role="tablist" aria-label="Các bước thực hành">
+    <span class="chip-label">Các bước</span>
+    <button type="button" class="chip active" role="tab" data-step-target="1"><span class="chip-dot"></span> 1. Phòng thí nghiệm tương tác</button>
+  </div>
+
+  <main class="workspace">
+    <section class="stage-pane" aria-label="Khu vực tương tác">
+      <div class="step-banner">
+        <span class="step-badge" id="lab-step-badge">BƯỚC 1/1</span>
+        <span id="lab-step-summary">Thay đổi tham số và quan sát kết quả trực quan cho Sóng răng cưa (Sawtooth Wave).</span>
+      </div>
+      <div class="stage-body">
+        <div class="lab-step-panel is-active" data-lab-step="1" data-step-summary="Thay đổi tham số và quan sát kết quả trực quan cho Sóng răng cưa (Sawtooth Wave).">
+<div class="lab-card"><div class="main-container">
+<div class="header">
+<h1>Sóng Răng Cưa - Chuỗi Fourier</h1>
+
+<p>Minh họa tương tác về biểu diễn sóng răng cưa bằng epicycles Fourier</p>
+</div>
+<div class="content-wrapper">
+<div class="theory-section">
+<h2>📖 LÝ THUYẾT</h2>
+<div class="math-content">
+<h3>1. Sóng Răng Cưa</h3>
+<p><strong>Định nghĩa:</strong> Sóng răng cưa là hàm tuần hoàn tăng tuyến tính trong mỗi chu kỳ:</p>
+                    $$f(x) = \frac{x}{\pi} \text{ cho } x \in (-\pi, \pi)$$
+                    
+                    <div class="concept-box">
+<h4>Chuỗi Fourier của Sóng Răng Cưa:</h4>
+                        $$f(x) = 2 \sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n} \sin(nx)$$
+                        $$= 2 \left[ \sin(x) - \frac{\sin(2x)}{2} + \frac{\sin(3x)}{3} - \frac{\sin(4x)}{4} + \ldots \right]$$
+                    </div>
+</div>
+<div class="math-content">
+<h3>2. Hệ Số Fourier</h3>
+<p><strong>Tính toán hệ số:</strong></p>
+<div class="concept-box">
+<h4>Hệ số $a_n$ (cosine):</h4>
+                        $$a_n = \frac{1}{\pi} \int_{-\pi}^{\pi} \frac{x}{\pi} \cos(nx) dx = 0$$
+                        <p>Vì hàm răng cưa là hàm lẻ nên không có thành phần cosine.</p>
+</div>
+<div class="concept-box">
+<h4>Hệ số $b_n$ (sine):</h4>
+                        $$b_n = \frac{1}{\pi} \int_{-\pi}^{\pi} \frac{x}{\pi} \sin(nx) dx = \frac{2(-1)^{n+1}}{n}$$
+                        <p>Biên độ giảm theo $\frac{1}{n}$, tạo ra sự hội tụ chậm.</p>
+</div>
+</div>
+<div class="math-content">
+<h3>3. Đặc Điểm Epicycles</h3>
+<div class="concept-box">
+<h4>Các Đặc Trưng:</h4>
+<ul>
+<li><strong>Chỉ có hệ số sine:</strong> Do tính chất hàm lẻ</li>
+<li><strong>Tất cả harmonics:</strong> n = 1, 2, 3, 4, ...</li>
+<li><strong>Biên độ:</strong> $\frac{2(-1)^{n+1}}{n}$</li>
+<li><strong>Dấu xen kẽ:</strong> +, -, +, -, ...</li>
+</ul>
+</div>
+<div class="concept-box">
+<h4>Hội Tụ:</h4>
+<p>Chuỗi hội tụ chậm do biên độ giảm theo $\frac{1}{n}$, gây ra hiện tượng Gibbs tại các điểm gián đoạn.</p>
+</div>
+</div>
+<div class="math-content">
+<h3>4. Ứng Dụng Thực Tế</h3>
+<div class="concept-box">
+<h4>Trong Kỹ Thuật:</h4>
+<ul>
+<li><strong>Tạo dao động:</strong> Mạch oscillator</li>
+<li><strong>Xử lý tín hiệu:</strong> Tín hiệu sweep frequency</li>
+<li><strong>Âm thanh:</strong> Synthesizer, tạo âm thanh đặc biệt</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="interactive-section">
+<h2>🎮 MINH HỌA TƯƠNG TÁC</h2>
+<div class="visualization-container">
+<p><strong>Hướng dẫn sử dụng:</strong></p>
+<ul>
+<li>🔄 <strong>Epicycles:</strong> Quan sát các vòng tròn quay tạo ra sóng</li>
+<li>📊 <strong>Điều chỉnh số hạng:</strong> Tăng độ chính xác của xấp xỉ</li>
+<li>🌊 <strong>Theo dõi đường vẽ:</strong> Xem sóng răng cưa được tạo thành</li>
+<li>⚡ <strong>Real-time:</strong> Animation liên tục để hiểu rõ quá trình</li>
+</ul>
+<div class="controls">
+<div class="control-group">
+<div class="control-row">
+<label>Số hạng chuỗi Fourier:</label>
+<input id="slider" max="50" min="1" type="range" value="10"/>
+<div class="value-display" id="termLabel">10</div>
+</div>
+</div>
+</div>
+<canvas height="500" id="canvas" width="900"></canvas>
+<div class="wave-info">
+<div class="info-card">
+<h4>Loại Sóng</h4>
+<p>Sóng Răng Cưa (Sawtooth)</p>
+</div>
+<div class="info-card">
+<h4>Công Thức</h4>
+<p>f(x) = 2∑[(-1)^(n+1)/n]sin(nx)</p>
+</div>
+<div class="info-card">
+<h4>Số Hạng Hiện Tại</h4>
+<p id="currentTerms">N = 10</p>
+</div>
+<div class="info-card">
+<h4>Đặc Điểm</h4>
+<p>Chỉ có thành phần sine</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="btn" id="lab-prev-btn">← Bước trước</button>
+        <span class="ctrl-hint" id="lab-step-hint">Bước 1 / 1 · Dùng phím ← / → để chuyển bước</span>
+        <button type="button" class="btn btn-primary" id="lab-next-btn">Bước tiếp →</button>
+      </div>
+    </section>
+
+    <aside class="info-pane" aria-label="Giải thích lý thuyết">
+      <div class="lab-info-panel is-active" data-lab-info="1">
+        <span class="level-tag">Bước 1 / 1 · Thực hành & Lý thuyết</span>
+        <h1 class="info-title">Sóng răng cưa (Sawtooth Wave)</h1>
+        <p class="info-lead">Phân tích phổ suy giảm $1/n$ của sóng răng cưa trong tổng hợp âm thanh.</p>
+<div class="info-sec"><h2>Câu chuyện mở đầu: Vì sao tiếng đàn violin và synthesizer nghe 'sáng' hơn tiếng sáo?</h2>
+<p>Sóng răng cưa (sawtooth) chứa <em>đầy đủ</em> cả họa âm bậc chẵn lẫn bậc lẻ với biên độ giảm chậm $1/k$, tạo ra âm sắc giàu năng lượng tần số cao — trái ngược với sóng vuông chỉ có họa âm lẻ.</p>
+</div>
+<div class="info-sec">
+<h2>✏️ Ví dụ tính tay: Chuỗi Fourier sóng răng cưa $f(t) = t$ trên $(-\pi, \pi)$</h2>
+<p>1. $f(t) = 2\sum_{k=1}^{\infty} \frac{(-1)^{k+1}}{k}\sin(kt) = 2\left(\sin t - \frac{\sin 2t}{2} + \frac{\sin 3t}{3} - \dots\right)$.<br/>2. Biên độ họa âm thứ 10 vẫn còn $1/10$ biên độ gốc nên cần nhiều số hạng hơn để làm mượt.</p>
+</div>
+<div class="fact-box accent">
+<strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="fourier_square_wave.html">Sóng vuông</a> → <strong>Trọng tâm: Sóng răng cưa &amp; phổ họa âm đầy đủ $1/k$</strong> → Mở rộng: <a href="fourier_triagle.html">Sóng tam giác</a>
+</div><div class="info-sec"><h2>🎬 Video tham khảo</h2><ul class="lesson-links"><li><a href="https://www.youtube.com/watch?v=r6sGWTCMz2k" target="_blank" rel="noopener noreferrer">↗ But what is a Fourier series?  From heat flow to drawing with circles | DE4</a></li><li><a href="https://www.youtube.com/watch?v=WTD8jg8fXoE" target="_blank" rel="noopener noreferrer">↗ Finding Fourier coefficients for square wave</a></li></ul></div>
+      </div>
+    </aside>
+  </main>
+
+<script>
+
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+        const slider = document.getElementById("slider");
+        const termLabel = document.getElementById("termLabel");
+
+        let time = 0;
+        let path = [];
+
+        function drawCircle(x, y, r) {
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, 2 * Math.PI);
+            ctx.stroke();
+        }
+
+        function drawLine(x1, y1, x2, y2) {
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+        }
+
+        function sawtoothEpicycles(x, y, time, terms) {
+            for (let n = 1; n <= terms; n++) {
+                const sign = ((n + 1) % 2 === 0) ? 1 : -1;
+                const radius = 50 * (2 / (n * Math.PI)) * sign;
+                const prevX = x;
+                const prevY = y;
+
+                x += radius * Math.cos(n * time);
+                y += radius * Math.sin(n * time);
+
+                ctx.strokeStyle = "rgba(255,255,255,0.4)";
+                drawCircle(prevX, prevY, Math.abs(radius));
+
+                ctx.strokeStyle = "#0f0";
+                drawLine(prevX, prevY, x, y);
+            }
+
+            return { x, y };
+        }
+
+        function updateInfo() {
+            const terms = parseInt(slider.value);
+            termLabel.textContent = terms;
+            document.getElementById('currentTerms').textContent = `N = ${terms}`;
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const terms = parseInt(slider.value);
+            updateInfo();
+
+            ctx.fillStyle = "rgba(0,0,0,0.08)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            let originX = 200;
+            let originY = canvas.height / 2;
+
+            const { x, y } = sawtoothEpicycles(originX, originY, time, terms);
+
+            path.unshift({ x: 400, y: y });
+            drawLine(x, y, 400, y);
+
+            ctx.beginPath();
+            ctx.moveTo(path[0].x, path[0].y);
+            for (let i = 1; i < path.length; i++) {
+                ctx.lineTo(path[i].x + i, path[i].y);
+            }
+            ctx.strokeStyle = "#f90";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            time += 0.02;
+
+            if (path.length > 600) path.pop();
+        }
+
+        // Event listeners
+        slider.addEventListener('input', updateInfo);
+        
+        // Initialize
+        updateInfo();
+        animate();
+    
+</script>
+  <script src="lab-shell.js"></script>
+</body>
+</html>

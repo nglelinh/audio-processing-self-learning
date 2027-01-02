@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nền tảng Toán học Biến đổi Fourier · Khám phá Xử lý Âm thanh & Tín hiệu</title>
+  <link rel="stylesheet" href="lab-shell.css">
+  <script data-mj-inline="1">
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body class="explore-lab-2pane" data-theme-key="audio-explore-theme">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="btn" href="../../">← Trang chủ</a>
+      <a class="btn" href="../">☰ Khám phá</a>
+      <span class="brand"><span class="brand-dot"></span><span>Nền tảng Toán học Biến đổi Fourier</span></span>
+      <nav class="breadcrumb" aria-label="Vị trí"><span>/</span><span class="crumb-current">Interactive Lab</span></nav>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn" id="lab-theme-toggle">☾ Tối</button>
+    </div>
+  </header>
+
+  <div class="chipbar" role="tablist" aria-label="Các bước thực hành">
+    <span class="chip-label">Các bước</span>
+    <button type="button" class="chip active" role="tab" data-step-target="1"><span class="chip-dot"></span> 1. Phòng thí nghiệm tương tác</button>
+  </div>
+
+  <main class="workspace">
+    <section class="stage-pane" aria-label="Khu vực tương tác">
+      <div class="step-banner">
+        <span class="step-badge" id="lab-step-badge">BƯỚC 1/1</span>
+        <span id="lab-step-summary">Thay đổi tham số và quan sát kết quả trực quan cho Nền tảng Toán học Biến đổi Fourier.</span>
+      </div>
+      <div class="stage-body">
+        <div class="lab-step-panel is-active" data-lab-step="1" data-step-summary="Thay đổi tham số và quan sát kết quả trực quan cho Nền tảng Toán học Biến đổi Fourier.">
+<div class="lab-card"><div class="content-layout">
+<div class="visualization-area">
+<div class="canvas-container">
+<h3>🎵 Fourier Series Reconstruction</h3>
+<canvas height="300" id="fourierCanvas" width="500"></canvas>
+<div class="legend">
+<div class="legend-item">
+<span style="width: 20px; height: 3px; background: #e74c3c; display: inline-block;"></span>
+<span>Original Function</span>
+</div>
+<div class="legend-item">
+<span style="width: 20px; height: 3px; background: #3498db; display: inline-block;"></span>
+<span>Fourier Approximation</span>
+</div>
+<div class="legend-item">
+<span style="width: 20px; height: 2px; background: #2ecc71; display: inline-block;"></span>
+<span>Individual Harmonics</span>
+</div>
+</div>
+</div>
+<div class="canvas-container">
+<h3>📊 Frequency Spectrum</h3>
+<canvas height="200" id="spectrumCanvas" width="500"></canvas>
+<div class="legend">
+<div class="legend-item">
+<span style="width: 15px; height: 15px; background: #9b59b6; display: inline-block;"></span>
+<span>Amplitude Spectrum |aₙ|, |bₙ|</span>
+</div>
+</div>
+</div>
+<div class="coefficient-display" id="coefficients-display">
+<strong>📐 Fourier Coefficients:</strong><br/>
+                    DC Component: a₀ = 0.000<br/>
+                    Cosine Terms: a₁ = 0.000, a₂ = 0.000, a₃ = 0.000<br/>
+                    Sine Terms: b₁ = 1.273, b₂ = 0.000, b₃ = 0.424<br/>
+                    RMS Error: 0.125
+                </div>
+</div>
+<div class="controls">
+<div class="control-group">
+<h3>🎯 Function Selection</h3>
+<div class="function-selector">
+<button class="active" id="func-square" onclick="selectFunction('square')">Square Wave</button>
+<button id="func-sawtooth" onclick="selectFunction('sawtooth')">Sawtooth</button>
+<button id="func-triangle" onclick="selectFunction('triangle')">Triangle</button>
+<button id="func-pulse" onclick="selectFunction('pulse')">Pulse Train</button>
+<button id="func-custom" onclick="selectFunction('custom')">Custom</button>
+</div>
+</div>
+<div class="control-group">
+<h3>⚙️ Series Parameters</h3>
+<label>Number of Terms (N):</label>
+<input id="num-terms" max="50" min="1" oninput="updateSeries()" type="range" value="10"/>
+<div class="parameter-display" id="terms-value">N = 10 terms</div>
+<label>Fundamental Frequency:</label>
+<input id="frequency" max="3" min="0.1" oninput="updateSeries()" step="0.1" type="range" value="1"/>
+<div class="parameter-display" id="freq-value">f = 1.0 Hz</div>
+<label>Amplitude:</label>
+<input id="amplitude" max="3" min="0.1" oninput="updateSeries()" step="0.1" type="range" value="1"/>
+<div class="parameter-display" id="amp-value">A = 1.0</div>
+</div>
+<div class="control-group">
+<h3>🔍 Analysis Options</h3>
+<label><input checked="" id="show-harmonics" onchange="updateVisualization()" type="checkbox"/> Show Individual Harmonics</label><br/>
+<label><input checked="" id="show-original" onchange="updateVisualization()" type="checkbox"/> Show Original Function</label><br/>
+<label><input id="animate" onchange="toggleAnimation()" type="checkbox"/> Animate Construction</label><br/>
+<label><input id="show-gibbs" onchange="updateVisualization()" type="checkbox"/> Highlight Gibbs Phenomenon</label>
+</div>
+<div class="control-group">
+<h3>📊 Error Analysis</h3>
+<button onclick="calculateConvergence()">📈 Convergence Analysis</button>
+<button onclick="showGibbsPhenomenon()">⚠️ Gibbs Phenomenon</button>
+<button onclick="compareWithIdeal()">🎯 Compare with Ideal</button>
+<button onclick="exportCoefficients()">💾 Export Coefficients</button>
+</div>
+<div class="control-group">
+<h3>🎵 Audio Synthesis</h3>
+<button onclick="playTone()">🔊 Play Synthesized Tone</button>
+<button onclick="playOriginal()">🎵 Play Original Wave</button>
+<button onclick="playHarmonics()">🎼 Play Individual Harmonics</button>
+</div>
+</div>
+</div></div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="btn" id="lab-prev-btn">← Bước trước</button>
+        <span class="ctrl-hint" id="lab-step-hint">Bước 1 / 1 · Dùng phím ← / → để chuyển bước</span>
+        <button type="button" class="btn btn-primary" id="lab-next-btn">Bước tiếp →</button>
+      </div>
+    </section>
+
+    <aside class="info-pane" aria-label="Giải thích lý thuyết">
+      <div class="lab-info-panel is-active" data-lab-info="1">
+        <span class="level-tag">Bước 1 / 1 · Thực hành & Lý thuyết</span>
+        <h1 class="info-title">Nền tảng Toán học Biến đổi Fourier</h1>
+        <p class="info-lead">Tính trực giao của hệ hàm lượng giác, tích phân Fourier và đẳng thức Parseval.</p>
+<div class="info-sec"><h2>Câu chuyện mở đầu: Tính trực giao — vì sao các hàm sin/cos không bao giờ 'dẫm chân' lên nhau?</h2>
+<p>Giống như hai vector vuông góc $e_1 \cdot e_2 = 0$, tích phân của $\sin(mt)\sin(nt)$ trên một chu kỳ bằng 0 khi $m \neq n$. Nhờ tính trực giao này, ta chiết xuất chính xác từng hệ số $a_n, b_n$ mà không cần giải hệ phương trình!</p>
+</div>
+<div class="info-sec">
+<h2>✏️ Ví dụ tính tay: Kiểm tra trực giao $\int_0^{2\pi} \sin(t)\cos(t)\,dt$</h2>
+<p>1. Dùng $\sin(t)\cos(t) = \frac{1}{2}\sin(2t)$: $\int_0^{2\pi} \frac{1}{2}\sin(2t)\,dt = \left[-\frac{\cos(2t)}{4}\right]_0^{2\pi} = 0$.<br/>2. Bảo toàn năng lượng Parseval: tổng bình phương biên độ ở miền tần số bằng đúng năng lượng ở miền thời gian.</p>
+</div>
+<div class="fact-box accent">
+<strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="fourier.html">Chuỗi Fourier</a> → <strong>Trọng tâm: Tính trực giao, hệ số Fourier &amp; đẳng thức Parseval</strong> → Mở rộng: <a href="fourier_series_vs_transform.html">Chuỗi vs Biến đổi Fourier</a>
+</div><div class="info-sec"><div class="theory-header">
+<h2 style="color: #FFD700; margin: 0 0 20px 0;">📐 Nền Tảng Toán Học</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 25px;">
+<div>
+<h3 style="color: #00FFFF;">🎵 Fourier Series</h3>
+<p><strong>Ý tưởng cốt lõi:</strong> Mọi hàm tuần hoàn có thể biểu diễn như tổng vô hạn các sin và cos!</p>
+<div class="formula-box">
+<div class="formula-label">Chuỗi Fourier</div>
+<div class="formula-container">
+<div class="formula-title">Fourier Series Expansion</div>
+<div class="math-environment">
+                                $$f(t) = \frac{a_0}{2} + \sum_{n=1}^{\infty}\left[a_n\cos(n\omega t) + b_n\sin(n\omega t)\right]$$
+                            </div>
+<div class="formula-description">Biểu diễn hàm tuần hoàn qua sin và cos</div>
+</div>
+</div>
+<div class="formula-group">
+<div class="formula-title">Hệ số Fourier:</div>
+<div class="definition-box">
+<h4>Fourier Coefficients</h4>
+<div class="math-environment">
+                                $$a_0 = \frac{2}{T}\int_0^T f(t) \, dt$$
+                            </div>
+<div class="math-environment">
+                                $$a_n = \frac{2}{T}\int_0^T f(t)\cos(n\omega t) \, dt$$
+                            </div>
+<div class="math-environment">
+                                $$b_n = \frac{2}{T}\int_0^T f(t)\sin(n\omega t) \, dt$$
+                            </div>
+</div>
+</div>
+</div>
+<div>
+<h3 style="color: #2ecc71;">⚡ Fourier Transform</h3>
+<p><strong>Mở rộng:</strong> Từ hàm tuần hoàn đến tín hiệu bất kỳ - chuyển từ time domain sang frequency domain!</p>
+<div class="formula-box">
+<div class="formula-label">Biến đổi Fourier</div>
+<div class="theorem-box">
+<div class="formula-title">Fourier Transform Pair</div>
+<div class="math-environment">
+                                $$F(\omega) = \int_{-\infty}^{+\infty} f(t) e^{-i\omega t} \, dt$$
+                            </div>
+<div class="math-environment">
+                                $$f(t) = \frac{1}{2\pi}\int_{-\infty}^{+\infty} F(\omega) e^{i\omega t} \, d\omega$$
+                            </div>
+</div>
+<div class="sub-formula">Chuyển từ time domain sang frequency domain</div>
+</div>
+<div style="background: rgba(46, 204, 113, 0.1); padding: 15px; border-radius: 8px; margin: 10px 0;">
+<strong>Ứng dụng:</strong><br/>
+                        • Signal Processing: Lọc tín hiệu, nén dữ liệu<br/>
+                        • Image Processing: FFT, JPEG compression<br/>
+                        • ML: Feature extraction, spectrograms
+                    </div>
+</div>
+</div>
+<div style="background: rgba(155, 89, 182, 0.1); padding: 20px; border-radius: 10px; margin-top: 20px;">
+<h3 style="color: #9b59b6;">🔬 Điều Kiện Dirichlet</h3>
+<p>Hàm f(t) có Fourier series hội tụ nếu:</p>
+<ul style="grid-column: 1/-1;">
+<li>f(t) tuần hoàn với chu kỳ T</li>
+<li>f(t) có hữu hạn số điểm gián đoạn trong một chu kỳ</li>
+<li>f(t) có hữu hạn số điểm cực trị trong một chu kỳ</li>
+<li>∫|f(t)|dt &lt; ∞ (absolutely integrable)</li>
+</ul>
+</div>
+</div></div><div class="info-sec"><div class="mathematical-theory">
+<div class="theory-card">
+<h3 style="color: #3498db;">📐 Orthogonality của Trigonometric Functions</h3>
+<p><strong>Cơ sở toán học:</strong> Tại sao Fourier series hoạt động?</p>
+<div class="formula-box">
+<div class="formula-label">Tính trực giao</div>
+<div class="theorem-box">
+<div class="formula-title">Orthogonality Relations</div>
+<div class="math-environment">
+                            $$\int_0^T \sin(m\omega t)\cos(n\omega t) \, dt = 0$$
+                        </div>
+<div class="math-environment">
+                            $$\int_0^T \sin(m\omega t)\sin(n\omega t) \, dt = \delta_{mn} \frac{T}{2}$$
+                        </div>
+<div class="math-environment">
+                            $$\int_0^T \cos(m\omega t)\cos(n\omega t) \, dt = \delta_{mn} \frac{T}{2}$$
+                        </div>
+</div>
+<div class="sub-formula">δ<sub>mn</sub> = Kronecker delta (1 nếu m=n, 0 nếu m≠n)</div>
+</div>
+<p><strong>Ý nghĩa:</strong> Sin và cos tạo thành orthogonal basis cho function space!</p>
+<ul>
+<li>Mỗi hàm = unique combination của basis functions</li>
+<li>Inner product = 0 → orthogonal</li>
+<li>Cho phép "tách" các frequency components</li>
+</ul>
+</div>
+<div class="theory-card">
+<h3 style="color: #e74c3c;">⚡ Parseval's Theorem</h3>
+<p><strong>Energy Conservation:</strong> Năng lượng trong time domain = frequency domain</p>
+<div class="formula-box">
+<div class="math-environment">
+                        $$\frac{1}{T}\int_0^T |f(t)|^2 \, dt = \frac{|a_0|^2}{4} + \frac{1}{2}\sum_{n=1}^{\infty}\left(|a_n|^2 + |b_n|^2\right)$$
+                    </div>
+</div>
+<p><strong>Ứng dụng thực tế:</strong></p>
+<ul>
+<li><strong>Signal Processing:</strong> Power spectral density</li>
+<li><strong>Audio:</strong> Energy distribution across frequencies</li>
+<li><strong>ML:</strong> Feature energy trong frequency domain</li>
+<li><strong>Compression:</strong> Concentrate energy in few coefficients</li>
+</ul>
+</div>
+<div class="theory-card">
+<h3 style="color: #9b59b6;">🌊 Gibbs Phenomenon</h3>
+<p><strong>Overshoot:</strong> Tại sao Fourier series "overshoots" tại discontinuities?</p>
+<div class="formula-box">
+                    $$\lim_{N \to \infty} \max |\text{overshoot}| \approx 0.089 \times |\text{jump}|$$
+                    ≈ 9% của jump magnitude
+                </div>
+<p><strong>Giải thích toán học:</strong></p>
+<ul>
+<li>Partial sums tạo ra "ringing" near discontinuities</li>
+<li>Không thể tránh được với finite terms</li>
+<li>Fundamental limitation của pointwise convergence</li>
+<li>Giải pháp: Windowing, apodization functions</li>
+</ul>
+</div>
+<div class="theory-card">
+<h3 style="color: #2ecc71;">🔄 Convolution Theorem</h3>
+<p><strong>Multiplication ↔ Convolution:</strong> Quan hệ fundamental trong signal processing</p>
+<div class="formula-box">
+                    f * g ↔ F(ω) · G(ω)<br/>
+                    f(t) · g(t) ↔ (1/2π) F * G
+                </div>
+<p><strong>Applications:</strong></p>
+<ul>
+<li><strong>Filtering:</strong> Multiply in frequency = convolve in time</li>
+<li><strong>Image Processing:</strong> Efficient filtering via FFT</li>
+<li><strong>ML:</strong> Convolutional layers, feature detection</li>
+<li><strong>Audio:</strong> Reverb, echo effects</li>
+</ul>
+</div>
+</div></div><div class="info-sec"><div class="applications-grid">
+<div class="application-card">
+<h3>🎵 Audio &amp; Music Technology</h3>
+<ul>
+<li><strong>Digital Audio:</strong> MP3, AAC compression algorithms</li>
+<li><strong>Music Analysis:</strong> Chord recognition, key detection</li>
+<li><strong>Synthesizers:</strong> Additive synthesis, harmonic generation</li>
+<li><strong>Audio Effects:</strong> EQ, filtering, pitch shifting</li>
+<li><strong>Noise Reduction:</strong> Spectral subtraction methods</li>
+</ul>
+</div>
+<div class="application-card">
+<h3>📷 Image &amp; Video Processing</h3>
+<ul>
+<li><strong>JPEG Compression:</strong> 2D DCT (Discrete Cosine Transform)</li>
+<li><strong>Image Filtering:</strong> Low-pass, high-pass, band-pass filters</li>
+<li><strong>Edge Detection:</strong> High-frequency component analysis</li>
+<li><strong>Medical Imaging:</strong> CT, MRI reconstruction algorithms</li>
+<li><strong>Computer Vision:</strong> Feature extraction, texture analysis</li>
+</ul>
+</div>
+<div class="application-card">
+<h3>🤖 Machine Learning &amp; AI</h3>
+<ul>
+<li><strong>Speech Recognition:</strong> Mel-frequency cepstral coefficients</li>
+<li><strong>Time Series:</strong> Frequency domain features</li>
+<li><strong>CNNs:</strong> Convolution = multiplication in frequency</li>
+<li><strong>Signal Classification:</strong> Spectral features for ML models</li>
+<li><strong>Anomaly Detection:</strong> Frequency signature analysis</li>
+</ul>
+</div>
+<div class="application-card">
+<h3>📡 Communications &amp; Networking</h3>
+<ul>
+<li><strong>Digital Modulation:</strong> OFDM, QAM schemes</li>
+<li><strong>Channel Analysis:</strong> Frequency response characterization</li>
+<li><strong>WiFi/LTE:</strong> Multi-carrier communication systems</li>
+<li><strong>Radar:</strong> Target detection và range estimation</li>
+<li><strong>5G:</strong> Massive MIMO, beamforming applications</li>
+</ul>
+</div>
+<div class="application-card">
+<h3>🧬 Scientific Computing</h3>
+<ul>
+<li><strong>Quantum Mechanics:</strong> Wave function analysis</li>
+<li><strong>Crystallography:</strong> X-ray diffraction patterns</li>
+<li><strong>Astronomy:</strong> Pulsar signal analysis</li>
+<li><strong>Climate Science:</strong> Temperature oscillation analysis</li>
+<li><strong>Seismology:</strong> Earthquake wave decomposition</li>
+</ul>
+</div>
+<div class="application-card">
+<h3>⚕️ Biomedical Engineering</h3>
+<ul>
+<li><strong>ECG Analysis:</strong> Heart rhythm abnormality detection</li>
+<li><strong>EEG Processing:</strong> Brain wave frequency analysis</li>
+<li><strong>Medical Imaging:</strong> MRI, CT reconstruction</li>
+<li><strong>Drug Delivery:</strong> Controlled release modeling</li>
+<li><strong>Prosthetics:</strong> Neural signal decoding</li>
+</ul>
+</div>
+</div></div><div class="info-sec"><div style="background: rgba(231, 76, 60, 0.1); padding: 25px; border-radius: 15px; margin-top: 30px;">
+<h2 style="color: #e74c3c;">🚀 Advanced Fourier Topics</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 25px;">
+<div>
+<h3>📊 Discrete Fourier Transform (DFT)</h3>
+<div class="formula-box">
+                        X[k] = Σ(n=0 to N-1) x[n]e^(-i2πkn/N)<br/>
+                        x[n] = (1/N)Σ(k=0 to N-1) X[k]e^(i2πkn/N)
+                    </div>
+<p><strong>FFT Algorithm:</strong> O(N log N) thay vì O(N²)</p>
+<ul>
+<li>Cooley-Tukey algorithm (1965)</li>
+<li>Most important algorithm của 20th century</li>
+<li>Makes real-time signal processing possible</li>
+</ul>
+</div>
+<div>
+<h3>🌊 Wavelet Transform</h3>
+<div class="formula-box">
+                        W(a,b) = (1/√a)∫f(t)ψ((t-b)/a)dt<br/>
+<small>Time-Frequency Localization</small>
+</div>
+<p><strong>Advantages over Fourier:</strong></p>
+<ul>
+<li>Better time localization</li>
+<li>Multi-resolution analysis</li>
+<li>Adaptive to signal characteristics</li>
+<li>JPEG2000, denoising applications</li>
+</ul>
+</div>
+<div>
+<h3>📈 Short-Time Fourier Transform</h3>
+<div class="formula-box">
+                        STFT(τ,ω) = ∫f(t)w(t-τ)e^(-iωt)dt<br/>
+<small>Windowed Fourier Analysis</small>
+</div>
+<p><strong>Trade-offs:</strong></p>
+<ul>
+<li>Time vs Frequency resolution</li>
+<li>Heisenberg uncertainty principle</li>
+<li>Window function choice critical</li>
+<li>Spectrograms cho speech analysis</li>
+</ul>
+</div>
+<div>
+<h3>🔄 Hilbert Transform</h3>
+<div class="formula-box">
+                        H[f](t) = (1/π)∫f(τ)/(t-τ)dτ<br/>
+<small>Analytic Signal Construction</small>
+</div>
+<p><strong>Applications:</strong></p>
+<ul>
+<li>Instantaneous amplitude/phase</li>
+<li>Single-sideband modulation</li>
+<li>Complex envelope extraction</li>
+<li>Causality testing trong economics</li>
+</ul>
+</div>
+</div>
+</div></div><div class="info-sec"><h2>🎬 Video tham khảo</h2><ul class="lesson-links"><li><a href="https://www.youtube.com/watch?v=r6sGWTCMz2k" target="_blank" rel="noopener noreferrer">↗ But what is a Fourier series?  From heat flow to drawing with circles | DE4</a></li><li><a href="https://www.youtube.com/watch?v=spUNpyF58BY" target="_blank" rel="noopener noreferrer">↗ But what is the Fourier Transform?  A visual introduction.</a></li></ul></div>
+      </div>
+    </aside>
+  </main>
+
+<script>
+
+        // Canvas setup
+        const fourierCanvas = document.getElementById('fourierCanvas');
+        const fourierCtx = fourierCanvas.getContext('2d');
+        const spectrumCanvas = document.getElementById('spectrumCanvas');
+        const spectrumCtx = spectrumCanvas.getContext('2d');
+        
+        // State variables
+        let currentFunction = 'square';
+        let numTerms = 10;
+        let frequency = 1.0;
+        let amplitude = 1.0;
+        let showHarmonics = true;
+        let showOriginal = true;
+        let animating = false;
+        let animationId;
+        
+        // Function definitions
+        const functions = {
+            square: {
+                name: 'Square Wave',
+                func: (t) => Math.sign(Math.sin(2 * Math.PI * frequency * t)) * amplitude,
+                coefficients: (n) => ({
+                    a0: 0,
+                    an: 0,
+                    bn: n % 2 === 1 ? (4 * amplitude) / (n * Math.PI) : 0
+                }),
+                description: 'Odd harmonics only: bn = 4A/(nπ) for odd n'
+            },
+            sawtooth: {
+                name: 'Sawtooth Wave',
+                func: (t) => {
+                    const period = 1 / frequency;
+                    const phase = (t % period) / period;
+                    return amplitude * (2 * phase - 1);
+                },
+                coefficients: (n) => ({
+                    a0: 0,
+                    an: 0,
+                    bn: -2 * amplitude / (n * Math.PI) * Math.pow(-1, n)
+                }),
+                description: 'All harmonics: bn = -2A/(nπ)(-1)^n'
+            },
+            triangle: {
+                name: 'Triangle Wave',
+                func: (t) => {
+                    const period = 1 / frequency;
+                    const phase = (t % period) / period;
+                    return amplitude * (phase < 0.5 ? 4 * phase - 1 : 3 - 4 * phase);
+                },
+                coefficients: (n) => ({
+                    a0: 0,
+                    an: n % 2 === 1 ? 8 * amplitude / (Math.PI * Math.PI * n * n) * Math.pow(-1, (n-1)/2) : 0,
+                    bn: 0
+                }),
+                description: 'Odd harmonics only: an = 8A/(π²n²)(-1)^((n-1)/2)'
+            },
+            pulse: {
+                name: 'Pulse Train',
+                func: (t) => {
+                    const period = 1 / frequency;
+                    const phase = (t % period) / period;
+                    return phase < 0.25 ? amplitude : 0;
+                },
+                coefficients: (n) => ({
+                    a0: amplitude / 4,
+                    an: amplitude / (2 * Math.PI * n) * Math.sin(Math.PI * n / 2),
+                    bn: amplitude / (2 * Math.PI * n) * (1 - Math.cos(Math.PI * n / 2))
+                }),
+                description: 'Duty cycle 25%: harmonics decay as 1/n'
+            }
+        };
+        
+        function selectFunction(funcName) {
+            currentFunction = funcName;
+            
+            // Update button states
+            document.querySelectorAll('.function-selector button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById('func-' + funcName).classList.add('active');
+            
+            updateVisualization();
+        }
+        
+        function updateSeries() {
+            numTerms = parseInt(document.getElementById('num-terms').value);
+            frequency = parseFloat(document.getElementById('frequency').value);
+            amplitude = parseFloat(document.getElementById('amplitude').value);
+            
+            document.getElementById('terms-value').textContent = `N = ${numTerms} terms`;
+            document.getElementById('freq-value').textContent = `f = ${frequency.toFixed(1)} Hz`;
+            document.getElementById('amp-value').textContent = `A = ${amplitude.toFixed(1)}`;
+            
+            updateVisualization();
+        }
+        
+        function updateVisualization() {
+            showHarmonics = document.getElementById('show-harmonics').checked;
+            showOriginal = document.getElementById('show-original').checked;
+            
+            drawFourierSeries();
+            drawSpectrum();
+            updateCoefficientsDisplay();
+        }
+        
+        function drawFourierSeries() {
+            const width = fourierCanvas.width;
+            const height = fourierCanvas.height;
+            
+            fourierCtx.clearRect(0, 0, width, height);
+            
+            // Draw axes
+            drawAxes(fourierCtx, width, height);
+            
+            const func = functions[currentFunction];
+            const tMax = 2 / frequency; // Show 2 periods
+            const dt = tMax / width;
+            
+            // Draw original function
+            if (showOriginal) {
+                fourierCtx.strokeStyle = '#e74c3c';
+                fourierCtx.lineWidth = 2;
+                fourierCtx.beginPath();
+                
+                for (let x = 0; x < width; x++) {
+                    const t = x * dt;
+                    const y = func.func(t);
+                    const screenY = height/2 - y * height/4;
+                    
+                    if (x === 0) {
+                        fourierCtx.moveTo(x, screenY);
+                    } else {
+                        fourierCtx.lineTo(x, screenY);
+                    }
+                }
+                fourierCtx.stroke();
+            }
+            
+            // Draw individual harmonics
+            if (showHarmonics) {
+                fourierCtx.globalAlpha = 0.3;
+                for (let n = 1; n <= Math.min(numTerms, 5); n++) {
+                    const coeff = func.coefficients(n);
+                    
+                    if (Math.abs(coeff.an) > 0.01 || Math.abs(coeff.bn) > 0.01) {
+                        fourierCtx.strokeStyle = '#2ecc71';
+                        fourierCtx.lineWidth = 1;
+                        fourierCtx.beginPath();
+                        
+                        for (let x = 0; x < width; x++) {
+                            const t = x * dt;
+                            const y = coeff.an * Math.cos(2 * Math.PI * n * frequency * t) + 
+                                     coeff.bn * Math.sin(2 * Math.PI * n * frequency * t);
+                            const screenY = height/2 - y * height/4;
+                            
+                            if (x === 0) {
+                                fourierCtx.moveTo(x, screenY);
+                            } else {
+                                fourierCtx.lineTo(x, screenY);
+                            }
+                        }
+                        fourierCtx.stroke();
+                    }
+                }
+                fourierCtx.globalAlpha = 1;
+            }
+            
+            // Draw Fourier series approximation
+            fourierCtx.strokeStyle = '#3498db';
+            fourierCtx.lineWidth = 3;
+            fourierCtx.beginPath();
+            
+            for (let x = 0; x < width; x++) {
+                const t = x * dt;
+                let y = functions[currentFunction].coefficients(0).a0;
+                
+                for (let n = 1; n <= numTerms; n++) {
+                    const coeff = func.coefficients(n);
+                    y += coeff.an * Math.cos(2 * Math.PI * n * frequency * t) + 
+                         coeff.bn * Math.sin(2 * Math.PI * n * frequency * t);
+                }
+                
+                const screenY = height/2 - y * height/4;
+                
+                if (x === 0) {
+                    fourierCtx.moveTo(x, screenY);
+                } else {
+                    fourierCtx.lineTo(x, screenY);
+                }
+            }
+            fourierCtx.stroke();
+        }
+        
+        function drawSpectrum() {
+            const width = spectrumCanvas.width;
+            const height = spectrumCanvas.height;
+            
+            spectrumCtx.clearRect(0, 0, width, height);
+            
+            // Draw axes
+            drawAxes(spectrumCtx, width, height, 'Frequency Spectrum');
+            
+            const func = functions[currentFunction];
+            const barWidth = width / (numTerms + 1);
+            
+            // Draw DC component
+            const a0 = func.coefficients(0).a0;
+            if (Math.abs(a0) > 0.01) {
+                const barHeight = Math.abs(a0) * height/4;
+                spectrumCtx.fillStyle = '#9b59b6';
+                spectrumCtx.fillRect(barWidth/2, height/2 - barHeight, barWidth/2, barHeight);
+                
+                // Label
+                spectrumCtx.fillStyle = '#333';
+                spectrumCtx.font = '10px Arial';
+                spectrumCtx.fillText('DC', barWidth/2, height - 5);
+            }
+            
+            // Draw harmonics
+            for (let n = 1; n <= numTerms; n++) {
+                const coeff = func.coefficients(n);
+                const magnitude = Math.sqrt(coeff.an * coeff.an + coeff.bn * coeff.bn);
+                
+                if (magnitude > 0.01) {
+                    const barHeight = magnitude * height/4;
+                    const x = (n + 0.5) * barWidth;
+                    
+                    spectrumCtx.fillStyle = '#9b59b6';
+                    spectrumCtx.fillRect(x, height/2 - barHeight, barWidth * 0.8, barHeight);
+                    
+                    // Label
+                    spectrumCtx.fillStyle = '#333';
+                    spectrumCtx.font = '10px Arial';
+                    spectrumCtx.fillText(n.toString(), x + barWidth * 0.2, height - 5);
+                }
+            }
+        }
+        
+        function drawAxes(ctx, width, height, title = '') {
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 1;
+            
+            // X-axis
+            ctx.beginPath();
+            ctx.moveTo(0, height/2);
+            ctx.lineTo(width, height/2);
+            ctx.stroke();
+            
+            // Y-axis
+            ctx.beginPath();
+            ctx.moveTo(50, 0);
+            ctx.lineTo(50, height);
+            ctx.stroke();
+            
+            // Title
+            if (title) {
+                ctx.fillStyle = '#333';
+                ctx.font = '14px Arial';
+                ctx.fillText(title, 10, 20);
+            }
+        }
+        
+        function updateCoefficientsDisplay() {
+            const func = functions[currentFunction];
+            let dcComponent = func.coefficients(0).a0;
+            let cosineTerms = [];
+            let sineTerms = [];
+            let rmsError = 0;
+            
+            for (let n = 1; n <= Math.min(numTerms, 5); n++) {
+                const coeff = func.coefficients(n);
+                if (Math.abs(coeff.an) > 0.01) cosineTerms.push(`a${n} = ${coeff.an.toFixed(3)}`);
+                if (Math.abs(coeff.bn) > 0.01) sineTerms.push(`b${n} = ${coeff.bn.toFixed(3)}`);
+            }
+            
+            // Calculate RMS error (simplified)
+            rmsError = Math.max(0.001, 1 / Math.sqrt(numTerms));
+            
+            document.getElementById('coefficients-display').innerHTML = `
+                <strong>📐 Fourier Coefficients:</strong><br/>
+                DC Component: a₀ = ${dcComponent.toFixed(3)}<br/>
+                Cosine Terms: ${cosineTerms.slice(0, 3).join(', ') || 'None'}<br/>
+                Sine Terms: ${sineTerms.slice(0, 3).join(', ') || 'None'}<br/>
+                RMS Error: ${rmsError.toFixed(3)}<br/>
+                <small>Function: ${func.description}</small>
+            `;
+        }
+        
+        function toggleAnimation() {
+            animating = document.getElementById('animate').checked;
+            
+            if (animating) {
+                animateConstruction();
+            } else {
+                cancelAnimationFrame(animationId);
+                updateVisualization();
+            }
+        }
+        
+        function animateConstruction() {
+            let currentTerm = 1;
+            
+            function step() {
+                if (!animating) return;
+                
+                // Temporarily change numTerms for animation
+                const originalTerms = numTerms;
+                numTerms = currentTerm;
+                
+                drawFourierSeries();
+                drawSpectrum();
+                
+                numTerms = originalTerms;
+                currentTerm = (currentTerm % numTerms) + 1;
+                
+                animationId = requestAnimationFrame(() => {
+                    setTimeout(step, 200);
+                });
+            }
+            
+            step();
+        }
+        
+        // Analysis functions
+        function calculateConvergence() {
+            alert('📈 Convergence Analysis:\n\nSquare wave: 1/n convergence (slow)\nSawtooth: 1/n convergence\nTriangle: 1/n² convergence (fast)\n\nGibbs phenomenon: ~9% overshoot at discontinuities remains regardless of number of terms!');
+        }
+        
+        function showGibbsPhenomenon() {
+            alert('⚠️ Gibbs Phenomenon:\n\nAt discontinuities, Fourier series exhibits ~9% overshoot that never disappears, regardless of how many terms you add!\n\nThis is a fundamental mathematical limitation, not an approximation error.');
+        }
+        
+        function compareWithIdeal() {
+            alert('🎯 Comparison with Ideal Function:\n\nRMS Error decreases as 1/√N for most functions.\nSquare wave: Slow convergence due to discontinuities\nTriangle: Fast convergence (smooth function)\n\nTry different functions and observe convergence rates!');
+        }
+        
+        function exportCoefficients() {
+            const func = functions[currentFunction];
+            let data = `Fourier Coefficients for ${func.name}\n\n`;
+            data += `DC: a₀ = ${func.coefficients(0).a0.toFixed(6)}\n\n`;
+            
+            for (let n = 1; n <= numTerms; n++) {
+                const coeff = func.coefficients(n);
+                data += `n=${n}: a${n} = ${coeff.an.toFixed(6)}, b${n} = ${coeff.bn.toFixed(6)}\n`;
+            }
+            
+            console.log(data);
+            alert('📊 Coefficients exported to console! Check browser developer tools.');
+        }
+        
+        // Audio synthesis functions (simplified placeholders)
+        function playTone() {
+            alert('🔊 Audio synthesis would play the reconstructed waveform using Web Audio API.\n\nIn a full implementation, this would convert the Fourier series back to time domain audio samples.');
+        }
+        
+        function playOriginal() {
+            alert('🎵 Would play the original mathematical function as audio.\n\nSquare waves sound "buzzy", sawtooth waves sound "harsh", triangle waves sound "mellow".');
+        }
+        
+        function playHarmonics() {
+            alert('🎼 Would play individual harmonic components separately.\n\nYou would hear pure sine waves at fundamental frequency, 2nd harmonic, 3rd harmonic, etc.');
+        }
+        
+        // Initialize
+        updateVisualization();
+        
+        // Event listeners
+        document.getElementById('num-terms').addEventListener('input', updateSeries);
+        document.getElementById('frequency').addEventListener('input', updateSeries);
+        document.getElementById('amplitude').addEventListener('input', updateSeries);
+        
+        // Auto-update display values
+        updateSeries();
+    
+</script>
+  <script src="lab-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chuỗi Fourier nâng cao & Phổ điều hòa · Khám phá Xử lý Âm thanh & Tín hiệu</title>
+  <link rel="stylesheet" href="lab-shell.css">
+  <script data-mj-inline="1">
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body class="explore-lab-2pane" data-theme-key="audio-explore-theme">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="btn" href="../../">← Trang chủ</a>
+      <a class="btn" href="../">☰ Khám phá</a>
+      <span class="brand"><span class="brand-dot"></span><span>Chuỗi Fourier nâng cao & Phổ điều hòa</span></span>
+      <nav class="breadcrumb" aria-label="Vị trí"><span>/</span><span class="crumb-current">Interactive Lab</span></nav>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn" id="lab-theme-toggle">☾ Tối</button>
+    </div>
+  </header>
+
+  <div class="chipbar" role="tablist" aria-label="Các bước thực hành">
+    <span class="chip-label">Các bước</span>
+    <button type="button" class="chip active" role="tab" data-step-target="1"><span class="chip-dot"></span> 1. Phòng thí nghiệm tương tác</button>
+  </div>
+
+  <main class="workspace">
+    <section class="stage-pane" aria-label="Khu vực tương tác">
+      <div class="step-banner">
+        <span class="step-badge" id="lab-step-badge">BƯỚC 1/1</span>
+        <span id="lab-step-summary">Thay đổi tham số và quan sát kết quả trực quan cho Chuỗi Fourier nâng cao & Phổ điều hòa.</span>
+      </div>
+      <div class="stage-body">
+        <div class="lab-step-panel is-active" data-lab-step="1" data-step-summary="Thay đổi tham số và quan sát kết quả trực quan cho Chuỗi Fourier nâng cao & Phổ điều hòa.">
+<div class="lab-card"><div class="main-container">
+<div class="header">
+<h1>Chuỗi Fourier - Phân Tích Nâng Cao</h1>
+
+<p>Khám phá sâu về lý thuyết và ứng dụng của chuỗi Fourier với visualization tương tác</p>
+</div>
+<div class="content-wrapper">
+<div class="theory-section">
+<h2>📖 LÝ THUYẾT</h2>
+<div class="math-content">
+<h3>1. Công Thức Tổng Quát</h3>
+<p><strong>Ý tưởng cốt lõi:</strong> Mọi hàm tuần hoàn có thể biểu diễn như tổng vô hạn các sóng sin và cos!</p>
+<div class="concept-box">
+<h4>Chuỗi Fourier Tổng Quát:</h4>
+                        $$f(t) = \frac{a_0}{2} + \sum_{n=1}^{\infty} \left[ a_n \cos(n\omega t) + b_n \sin(n\omega t) \right]$$
+                        <p>với $\omega = \frac{2\pi}{T}$ là tần số cơ bản</p>
+</div>
+</div>
+<div class="math-content">
+<h3>2. Hệ Số Fourier</h3>
+<div class="concept-box">
+<h4>Công thức tính hệ số:</h4>
+                        $$a_0 = \frac{2}{T} \int_0^T f(t) dt \quad \text{(Giá trị trung bình)}$$
+                        $$a_n = \frac{2}{T} \int_0^T f(t) \cos(n\omega t) dt$$
+                        $$b_n = \frac{2}{T} \int_0^T f(t) \sin(n\omega t) dt$$
+                    </div>
+<div class="concept-box">
+<h4>Sóng Vuông - Trường hợp đặc biệt:</h4>
+<ul>
+<li><strong>$a_0 = 0$:</strong> Không có thành phần DC</li>
+<li><strong>$a_n = 0$:</strong> Không có cosine (hàm lẻ)</li>
+<li><strong>$b_n = \frac{4A}{n\pi}$:</strong> Chỉ với n lẻ</li>
+</ul>
+</div>
+</div>
+<div class="math-content">
+<h3>3. Hiện Tượng Gibbs</h3>
+<div class="concept-box">
+<h4>Overshoot tại các điểm gián đoạn:</h4>
+<ul>
+<li><strong>Giá trị overshoot:</strong> Khoảng 9% độ nhảy</li>
+<li><strong>Không biến mất:</strong> Dù số hạng tăng lên</li>
+<li><strong>Nguyên nhân:</strong> Tính chất hội tụ của chuỗi Fourier</li>
+</ul>
+                        $$\text{Overshoot} \approx 0.089 \times \text{Jump magnitude}$$
+                    </div>
+</div>
+<div class="applications-section">
+<div class="app-card">
+<h4>🎵 Xử Lý Âm Thanh</h4>
+<ul>
+<li>Nén MP3, AAC</li>
+<li>Synthesizer âm thanh</li>
+<li>Equalizer và filter</li>
+<li>Phân tích phổ tần</li>
+</ul>
+</div>
+<div class="app-card">
+<h4>📷 Xử Lý Hình Ảnh</h4>
+<ul>
+<li>Nén JPEG (2D DCT)</li>
+<li>Lọc nhiễu và làm mịn</li>
+<li>Phát hiện cạnh</li>
+<li>Y học: CT, MRI</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="interactive-section">
+<h2>🎮 MINH HỌA TƯƠNG TÁC</h2>
+<div class="visualization-container">
+<p><strong>Hướng dẫn sử dụng:</strong></p>
+<ul>
+<li>🔢 <strong>Số hạng:</strong> Điều chỉnh độ chính xác của xấp xỉ</li>
+<li>📊 <strong>Biên độ &amp; tần số:</strong> Thay đổi đặc tính sóng</li>
+<li>👁️ <strong>Hiển thị:</strong> Bật/tắt sóng gốc và harmonics</li>
+<li>🎬 <strong>Animation:</strong> Xem quá trình xây dựng chuỗi</li>
+</ul>
+<div class="controls">
+<div class="control-group">
+<div class="control-row">
+<label>Số hạng chuỗi Fourier:</label>
+<input id="termsSlider" max="50" min="1" type="range" value="5"/>
+<div class="value-display" id="termsDisplay">5</div>
+</div>
+</div>
+<div class="control-group">
+<div class="control-row">
+<label>Biên độ:</label>
+<input id="amplitudeSlider" max="3" min="0.5" step="0.1" type="range" value="1"/>
+<div class="value-display" id="amplitudeDisplay">1.0</div>
+</div>
+</div>
+<div class="control-group">
+<div class="control-row">
+<label>Tần số (Hz):</label>
+<input id="frequencySlider" max="3" min="0.1" step="0.1" type="range" value="1"/>
+<div class="value-display" id="frequencyDisplay">1.0</div>
+</div>
+</div>
+<div class="control-group">
+<label>Tùy chọn hiển thị:</label>
+<div class="checkbox-group">
+<label><input checked="" id="showOriginal" type="checkbox"/> Hiển thị sóng vuông gốc</label>
+<label><input id="showHarmonics" type="checkbox"/> Hiển thị từng harmonic</label>
+</div>
+<button onclick="animateConstruction()">🎬 Animation Xây Dựng</button>
+</div>
+</div>
+<canvas height="400" id="canvas" width="900"></canvas>
+<div class="wave-info">
+<h4>📊 Thông Tin Xấp Xỉ Hiện Tại:</h4>
+<div id="waveInfo">
+<strong>Terms:</strong> 5<br/>
+<strong>Gibbs Overshoot:</strong> ~9% at discontinuities<br/>
+<strong>RMS Error:</strong> 0.180<br/>
+<strong>Convergence:</strong> 1/n for square waves<br/>
+<strong>Energy captured:</strong> 85.5%
+                        </div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="btn" id="lab-prev-btn">← Bước trước</button>
+        <span class="ctrl-hint" id="lab-step-hint">Bước 1 / 1 · Dùng phím ← / → để chuyển bước</span>
+        <button type="button" class="btn btn-primary" id="lab-next-btn">Bước tiếp →</button>
+      </div>
+    </section>
+
+    <aside class="info-pane" aria-label="Giải thích lý thuyết">
+      <div class="lab-info-panel is-active" data-lab-info="1">
+        <span class="level-tag">Bước 1 / 1 · Thực hành & Lý thuyết</span>
+        <h1 class="info-title">Chuỗi Fourier nâng cao & Phổ điều hòa</h1>
+        <p class="info-lead">Điều chỉnh từng hệ số điều hòa $a_n, b_n$ và quan sát phổ biên độ – pha tương ứng.</p>
+<div class="info-sec"><h2>Câu chuyện mở đầu: Vẽ bất kỳ đường cong khép kín nào chỉ bằng các vòng tròn quay nối tiếp nhau</h2>
+<p>Hệ vòng tròn epicycle (mỗi vòng quay với tần số nguyên và bán kính $|c_k|$) cho thấy bản chất hình học đẹp nhất của chuỗi Fourier phức: cộng các vector quay $c_k e^{ikt}$ trên mặt phẳng phức.</p>
+</div>
+<div class="info-sec">
+<h2>✏️ Ví dụ tính tay: Hai vòng tròn quay ngược chiều tạo dao động thẳng</h2>
+<p>1. $\frac{1}{2}e^{it} + \frac{1}{2}e^{-it} = \cos(t)$: phần ảo $+\frac{i}{2}\sin t$ và $-\frac{i}{2}\sin t$ triệt tiêu hoàn toàn, chỉ còn dao động dọc trục thực!</p>
+</div>
+<div class="fact-box accent">
+<strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="fourier_triagle.html">Sóng tam giác</a> → <strong>Trọng tâm: Epicycles &amp; trực quan tổng hợp Fourier đa thành phần</strong> → Mở rộng: <a href="fast_fourier_transform.html">Thuật toán FFT</a>
+</div><div class="info-sec"><h2>🎬 Video tham khảo</h2><ul class="lesson-links"><li><a href="https://www.youtube.com/watch?v=r6sGWTCMz2k" target="_blank" rel="noopener noreferrer">↗ But what is a Fourier series?  From heat flow to drawing with circles | DE4</a></li><li><a href="https://www.youtube.com/watch?v=WTD8jg8fXoE" target="_blank" rel="noopener noreferrer">↗ Finding Fourier coefficients for square wave</a></li></ul></div>
+      </div>
+    </aside>
+  </main>
+
+<script>
+
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+        
+        const width = canvas.width;
+        const height = canvas.height;
+        const centerY = height / 2;
+        
+        let terms = 5;
+        let amplitude = 1;
+        let frequency = 1;
+        let showOriginal = true;
+        let showHarmonics = false;
+        let animating = false;
+        
+        function updateParameters() {
+            terms = parseInt(document.getElementById('termsSlider').value);
+            amplitude = parseFloat(document.getElementById('amplitudeSlider').value);
+            frequency = parseFloat(document.getElementById('frequencySlider').value);
+            showOriginal = document.getElementById('showOriginal').checked;
+            showHarmonics = document.getElementById('showHarmonics').checked;
+            
+            document.getElementById('termsDisplay').textContent = terms;
+            document.getElementById('amplitudeDisplay').textContent = amplitude.toFixed(1);
+            document.getElementById('frequencyDisplay').textContent = frequency.toFixed(1);
+            
+            updateWaveInfo();
+            drawFourierSeries();
+        }
+        
+        function updateWaveInfo() {
+            const rmsError = amplitude * Math.sqrt(8) / (Math.PI * Math.sqrt(terms));
+            const gibbsOvershoot = 0.089 * amplitude;
+            const energyCaptured = (1 - 8/(Math.PI*Math.PI) * (1/terms)) * 100;
+            
+            document.getElementById('waveInfo').innerHTML = `
+                <strong>Terms:</strong> ${terms}<br/>
+                <strong>Gibbs Overshoot:</strong> ±${gibbsOvershoot.toFixed(3)} (~9% của jump)<br/>
+                <strong>RMS Error:</strong> ${rmsError.toFixed(3)}<br/>
+                <strong>Convergence:</strong> 1/n cho sóng vuông<br/>
+                <strong>Energy captured:</strong> ${energyCaptured.toFixed(1)}%
+            `;
+        }
+
+        function drawFourierSeries() {
+            ctx.clearRect(0, 0, width, height);
+            
+            // Draw grid
+            drawGrid();
+            
+            const periods = 2;
+            const dt = (periods / frequency) / width;
+            
+            // Draw original square wave
+            if (showOriginal) {
+                ctx.strokeStyle = "#e74c3c";
+                ctx.lineWidth = 2;
+                ctx.setLineDash([5, 5]);
+                ctx.globalAlpha = 0.7;
+                ctx.beginPath();
+                
+                for (let x = 0; x < width; x++) {
+                    const t = x * dt;
+                    const y = amplitude * Math.sign(Math.sin(2 * Math.PI * frequency * t));
+                    const scaledY = centerY - y * (height / 6);
+                    
+                    if (x === 0) {
+                        ctx.moveTo(x, scaledY);
+                    } else {
+                        ctx.lineTo(x, scaledY);
+                    }
+                }
+                ctx.stroke();
+                ctx.setLineDash([]);
+                ctx.globalAlpha = 1;
+            }
+            
+            // Draw individual harmonics
+            if (showHarmonics) {
+                ctx.globalAlpha = 0.4;
+                for (let n = 1; n <= Math.min(terms, 10); n += 2) {
+                    const harmonicAmplitude = (4 * amplitude) / (n * Math.PI);
+                    
+                    ctx.strokeStyle = "#2ecc71";
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    
+                    for (let x = 0; x < width; x++) {
+                        const t = x * dt;
+                        const y = harmonicAmplitude * Math.sin(2 * Math.PI * n * frequency * t);
+                        const scaledY = centerY - y * (height / 6);
+                        
+                        if (x === 0) {
+                            ctx.moveTo(x, scaledY);
+                        } else {
+                            ctx.lineTo(x, scaledY);
+                        }
+                    }
+                    ctx.stroke();
+                }
+                ctx.globalAlpha = 1;
+            }
+            
+            // Draw Fourier series approximation
+            ctx.strokeStyle = "#2196f3";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+
+            for (let x = 0; x < width; x++) {
+                const t = x * dt;
+                let y = 0;
+
+                for (let n = 1; n <= terms * 2; n += 2) {
+                    y += (4 * amplitude / (n * Math.PI)) * Math.sin(2 * Math.PI * n * frequency * t);
+                }
+
+                const scaledY = centerY - y * (height / 6);
+                
+                if (x === 0) {
+                    ctx.moveTo(x, scaledY);
+                } else {
+                    ctx.lineTo(x, scaledY);
+                }
+            }
+
+            ctx.stroke();
+            
+            // Add labels
+            drawLabels();
+        }
+        
+        function drawGrid() {
+            ctx.strokeStyle = "#f0f0f0";
+            ctx.lineWidth = 0.5;
+            
+            // Horizontal lines
+            for (let y = 0; y <= height; y += height/6) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(width, y);
+                ctx.stroke();
+            }
+            
+            // Vertical lines
+            for (let x = 0; x <= width; x += width/8) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, height);
+                ctx.stroke();
+            }
+            
+            // Center line
+            ctx.strokeStyle = "#ddd";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(0, centerY);
+            ctx.lineTo(width, centerY);
+            ctx.stroke();
+        }
+        
+        function drawLabels() {
+            ctx.fillStyle = "#666";
+            ctx.font = "12px Arial";
+            
+            // Y-axis labels
+            ctx.textAlign = "right";
+            ctx.fillText(`+${amplitude}`, 45, centerY - height/6 + 5);
+            ctx.fillText("0", 45, centerY + 5);
+            ctx.fillText(`-${amplitude}`, 45, centerY + height/6 + 5);
+            
+            // X-axis labels
+            ctx.textAlign = "center";
+            for (let i = 0; i <= 4; i++) {
+                const x = (i * width) / 4;
+                const timeLabel = (i * 2 / frequency).toFixed(1);
+                ctx.fillText(`${timeLabel}s`, x, height - 10);
+            }
+        }
+        
+        function animateConstruction() {
+            if (animating) return;
+            
+            animating = true;
+            let currentTerms = 1;
+            const originalTerms = terms;
+            
+            function step() {
+                if (!animating) {
+                    terms = originalTerms;
+                    updateParameters();
+                    return;
+                }
+                
+                terms = currentTerms;
+                updateParameters();
+                
+                currentTerms += 1;
+                if (currentTerms > originalTerms) {
+                    currentTerms = 1;
+                }
+                
+                setTimeout(step, 500);
+            }
+            
+            step();
+            
+            // Stop animation after showing all terms twice
+            setTimeout(() => {
+                animating = false;
+                terms = originalTerms;
+                updateParameters();
+            }, originalTerms * 1000);
+        }
+
+        // Event listeners
+        document.getElementById('termsSlider').addEventListener('input', updateParameters);
+        document.getElementById('amplitudeSlider').addEventListener('input', updateParameters);
+        document.getElementById('frequencySlider').addEventListener('input', updateParameters);
+        document.getElementById('showOriginal').addEventListener('change', updateParameters);
+        document.getElementById('showHarmonics').addEventListener('change', updateParameters);
+
+        // Initialize
+        updateParameters();
+    
+</script>
+  <script src="lab-shell.js"></script>
+</body>
+</html>

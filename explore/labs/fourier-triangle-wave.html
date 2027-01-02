@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sóng tam giác (Triangle Wave) · Khám phá Xử lý Âm thanh & Tín hiệu</title>
+  <link rel="stylesheet" href="lab-shell.css">
+  <script data-mj-inline="1">
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body class="explore-lab-2pane" data-theme-key="audio-explore-theme">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="btn" href="../../">← Trang chủ</a>
+      <a class="btn" href="../">☰ Khám phá</a>
+      <span class="brand"><span class="brand-dot"></span><span>Sóng tam giác (Triangle Wave)</span></span>
+      <nav class="breadcrumb" aria-label="Vị trí"><span>/</span><span class="crumb-current">Interactive Lab</span></nav>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn" id="lab-theme-toggle">☾ Tối</button>
+    </div>
+  </header>
+
+  <div class="chipbar" role="tablist" aria-label="Các bước thực hành">
+    <span class="chip-label">Các bước</span>
+    <button type="button" class="chip active" role="tab" data-step-target="1"><span class="chip-dot"></span> 1. Phòng thí nghiệm tương tác</button>
+  </div>
+
+  <main class="workspace">
+    <section class="stage-pane" aria-label="Khu vực tương tác">
+      <div class="step-banner">
+        <span class="step-badge" id="lab-step-badge">BƯỚC 1/1</span>
+        <span id="lab-step-summary">Thay đổi tham số và quan sát kết quả trực quan cho Sóng tam giác (Triangle Wave).</span>
+      </div>
+      <div class="stage-body">
+        <div class="lab-step-panel is-active" data-lab-step="1" data-step-summary="Thay đổi tham số và quan sát kết quả trực quan cho Sóng tam giác (Triangle Wave).">
+<div class="lab-card"><div class="main-container">
+<div class="header">
+<h1>Sóng Tam Giác - Chuỗi Fourier</h1>
+
+<p>Minh họa tương tác về biểu diễn sóng tam giác bằng epicycles Fourier</p>
+</div>
+<div class="content-wrapper">
+<div class="theory-section">
+<h2>📖 LÝ THUYẾT</h2>
+<div class="math-content">
+<h3>1. Sóng Tam Giác</h3>
+<p><strong>Định nghĩa:</strong> Sóng tam giác là hàm tuần hoàn tăng và giảm tuyến tính:</p>
+                    $$f(x) = \begin{cases}
+                    \frac{2x}{\pi} &amp; \text{nếu } 0 \leq x \leq \frac{\pi}{2} \\
+                    2 - \frac{2x}{\pi} &amp; \text{nếu } \frac{\pi}{2} \leq x \leq \pi
+                    \end{cases}$$
+                    
+                    <div class="concept-box">
+<h4>Chuỗi Fourier của Sóng Tam Giác:</h4>
+                        $$f(x) = \frac{8}{\pi^2} \sum_{n=1,3,5,...}^{\infty} \frac{(-1)^{(n-1)/2}}{n^2} \cos(nx)$$
+                        $$= \frac{8}{\pi^2} \left[ \cos(x) - \frac{\cos(3x)}{9} + \frac{\cos(5x)}{25} - \frac{\cos(7x)}{49} + \ldots \right]$$
+                    </div>
+</div>
+<div class="math-content">
+<h3>2. Đặc Điểm Quan Trọng</h3>
+<div class="concept-box">
+<h4>Chỉ có Harmonics Lẻ và Cosine:</h4>
+<p>Sóng tam giác có các đặc điểm:</p>
+<ul>
+<li><strong>Hàm chẵn:</strong> $f(-x) = f(x)$ → chỉ có cosine</li>
+<li><strong>Harmonics lẻ:</strong> n = 1, 3, 5, 7, ...</li>
+<li><strong>Biên độ giảm theo $\frac{1}{n^2}$:</strong> Hội tụ nhanh hơn sóng vuông</li>
+</ul>
+</div>
+<div class="concept-box">
+<h4>Hệ số Fourier:</h4>
+                        $$a_n = \begin{cases}
+                        \frac{8(-1)^{(n-1)/2}}{n^2\pi^2} &amp; \text{nếu } n \text{ lẻ} \\
+                        0 &amp; \text{nếu } n \text{ chẵn}
+                        \end{cases}$$
+                        $$b_n = 0 \text{ (do tính chẵn)}$$
+                    </div>
+</div>
+<div class="math-content">
+<h3>3. So Sánh với Sóng Vuông</h3>
+<div class="concept-box">
+<h4>Ưu điểm của Sóng Tam Giác:</h4>
+<ul>
+<li><strong>Hội tụ nhanh hơn:</strong> $\frac{1}{n^2}$ vs $\frac{1}{n}$</li>
+<li><strong>Ít hiện tượng Gibbs:</strong> Do hàm liên tục</li>
+<li><strong>Phổ tần số sạch hơn:</strong> Harmonics giảm nhanh</li>
+<li><strong>Dùng cosine:</strong> Thay vì sine như sóng vuông</li>
+</ul>
+</div>
+</div>
+<div class="math-content">
+<h3>4. Ứng Dụng Thực Tế</h3>
+<div class="concept-box">
+<h4>Trong Công Nghệ:</h4>
+<ul>
+<li><strong>Synthesizer âm thanh:</strong> Âm thanh mượt mà hơn</li>
+<li><strong>Test Signal:</strong> Kiểm tra đáp ứng tần số</li>
+<li><strong>Modulation:</strong> FM và AM với ít méo</li>
+<li><strong>Filter Design:</strong> Tín hiệu thử nghiệm</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="interactive-section">
+<h2>🎮 MINH HỌA TƯƠNG TÁC</h2>
+<div class="visualization-container">
+<p><strong>Hướng dẫn sử dụng:</strong></p>
+<ul>
+<li>🔄 <strong>Epicycles:</strong> Quan sát các vòng tròn cosine harmonic lẻ</li>
+<li>📊 <strong>Hội tụ nhanh:</strong> Ít hạng hơn để có xấp xỉ tốt</li>
+<li>🎯 <strong>Dấu xen kẽ:</strong> +, -, +, -, ... theo công thức</li>
+<li>⚡ <strong>Smooth convergence:</strong> Không có overshoot như sóng vuông</li>
+</ul>
+<div class="controls">
+<div class="control-group">
+<div class="control-row">
+<label>Số hạng chuỗi Fourier (chỉ harmonics lẻ):</label>
+<input id="slider" max="25" min="1" type="range" value="10"/>
+<div class="value-display" id="termLabel">10</div>
+</div>
+</div>
+</div>
+<canvas height="500" id="canvas" width="900"></canvas>
+<div class="wave-info">
+<div class="info-card">
+<h4>Loại Sóng</h4>
+<p>Sóng Tam Giác (Triangle)</p>
+</div>
+<div class="info-card">
+<h4>Công Thức</h4>
+<p>f(x) = (8/π²)∑[(-1)^((n-1)/2)/n²]cos(nx)</p>
+</div>
+<div class="info-card">
+<h4>Harmonics Hiện Tại</h4>
+<p id="currentTerms">N = 10 (lẻ)</p>
+</div>
+<div class="info-card">
+<h4>Đặc Điểm</h4>
+<p>Chỉ cosine, hội tụ nhanh (1/n²)</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="btn" id="lab-prev-btn">← Bước trước</button>
+        <span class="ctrl-hint" id="lab-step-hint">Bước 1 / 1 · Dùng phím ← / → để chuyển bước</span>
+        <button type="button" class="btn btn-primary" id="lab-next-btn">Bước tiếp →</button>
+      </div>
+    </section>
+
+    <aside class="info-pane" aria-label="Giải thích lý thuyết">
+      <div class="lab-info-panel is-active" data-lab-info="1">
+        <span class="level-tag">Bước 1 / 1 · Thực hành & Lý thuyết</span>
+        <h1 class="info-title">Sóng tam giác (Triangle Wave)</h1>
+        <p class="info-lead">Quan sát tốc độ hội tụ nhanh $1/n^2$ của sóng tam giác liên tục.</p>
+<div class="info-sec"><h2>Câu chuyện mở đầu: Chỉ cần liên tục ở góc gấp khúc, chuỗi Fourier đã hội tụ nhanh gấp bội!</h2>
+<p>Khác với sóng vuông và răng cưa bị đứt đoạn, sóng tam giác liên tục khắp nơi (chỉ gãy đạo hàm tại đỉnh). Nhờ đó biên độ họa âm giảm theo $1/k^2$ — chỉ cần 3 số hạng đầu mắt thường gần như không phân biệt được với tam giác thật!</p>
+</div>
+<div class="info-sec">
+<h2>✏️ Ví dụ tính tay: So sánh suy giảm biên độ tại $k = 5$</h2>
+<p>1. Sóng vuông ($1/k$): họa âm bậc 5 còn $20\%$ biên độ gốc.<br/>2. Sóng tam giác ($1/k^2$): họa âm bậc 5 chỉ còn $1/25 = 4\%$ biên độ gốc ⇒ hầu như không có hiện tượng Gibbs!</p>
+</div>
+<div class="fact-box accent">
+<strong>🗺️ Bản đồ kiến thức:</strong> Nền tảng: <a href="fourier_sawtooth.html">Sóng răng cưa</a> → <strong>Trọng tâm: Sóng tam giác &amp; tốc độ hội tụ $1/k^2$</strong> → Mở rộng: <a href="fourier_enhanced.html">Trực quan Fourier Nâng cao</a>
+</div><div class="info-sec"><h2>🎬 Video tham khảo</h2><ul class="lesson-links"><li><a href="https://www.youtube.com/watch?v=r6sGWTCMz2k" target="_blank" rel="noopener noreferrer">↗ But what is a Fourier series?  From heat flow to drawing with circles | DE4</a></li><li><a href="https://www.youtube.com/watch?v=WTD8jg8fXoE" target="_blank" rel="noopener noreferrer">↗ Finding Fourier coefficients for square wave</a></li></ul></div>
+      </div>
+    </aside>
+  </main>
+
+<script>
+
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+        const slider = document.getElementById("slider");
+        const termLabel = document.getElementById("termLabel");
+
+        let time = 0;
+        let path = [];
+
+        function drawCircle(x, y, r) {
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, 2 * Math.PI);
+            ctx.stroke();
+        }
+
+        function drawLine(x1, y1, x2, y2) {
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+        }
+
+        function triangleEpicycles(x, y, time, terms) {
+            for (let k = 0; k < terms; k++) {
+                const n = 2 * k + 1; // odd harmonics
+                const sign = (k % 2 === 0) ? 1 : -1;
+                const amplitude = (8 / (Math.PI * Math.PI)) * (1 / (n * n));
+                const radius = 150 * amplitude * sign;
+
+                const prevX = x;
+                const prevY = y;
+
+                x += radius * Math.cos(n * time);
+                y += radius * Math.sin(n * time);
+
+                ctx.strokeStyle = "rgba(255,255,255,0.4)";
+                drawCircle(prevX, prevY, Math.abs(radius));
+
+                ctx.strokeStyle = "#ff0";
+                drawLine(prevX, prevY, x, y);
+            }
+
+            return { x, y };
+        }
+
+        function updateInfo() {
+            const terms = parseInt(slider.value);
+            termLabel.textContent = terms;
+            document.getElementById('currentTerms').textContent = `N = ${terms} (lẻ)`;
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            const terms = parseInt(slider.value);
+            updateInfo();
+
+            ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            let originX = 200;
+            let originY = canvas.height / 2;
+
+            const { x, y } = triangleEpicycles(originX, originY, time, terms);
+
+            path.unshift({ x: 400, y: y });
+            drawLine(x, y, 400, y);
+
+            ctx.beginPath();
+            ctx.moveTo(path[0].x, path[0].y);
+            for (let i = 1; i < path.length; i++) {
+                ctx.lineTo(path[i].x + i, path[i].y);
+            }
+            ctx.strokeStyle = "#ff0";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            time += 0.02;
+
+            if (path.length > 600) path.pop();
+        }
+
+        // Event listeners
+        slider.addEventListener('input', updateInfo);
+        
+        // Initialize
+        updateInfo();
+        animate();
+    
+</script>
+  <script src="lab-shell.js"></script>
+</body>
+</html>

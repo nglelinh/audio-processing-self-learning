@@ -2,6 +2,80 @@
   "use strict";
   const STORAGE_KEY = "audio-explore-lang";
   const GROUPS = [
+{
+  "title": {
+    "vi": "Phòng thí nghiệm tích hợp (13)",
+    "en": "Built-in Interactive Labs (13)"
+  },
+  "items": [
+    {
+      "vi": "Số phức trong Âm thanh: Biên độ & Pha",
+      "en": "Complex Numbers in Audio: Basics",
+      "url": "./labs/complex-numbers-audio-fundamentals.html"
+    },
+    {
+      "vi": "Phổ phức, Bộ lọc & Xử lý Âm thanh nâng cao",
+      "en": "Advanced Complex Audio Processing",
+      "url": "./labs/complex-numbers-audio-advanced.html"
+    },
+    {
+      "vi": "Phòng thí nghiệm Tín hiệu Âm thanh Phức",
+      "en": "Complex Audio Signal Lab",
+      "url": "./labs/complex-numbers-audio-processing.html"
+    },
+    {
+      "vi": "Chuỗi Fourier cơ bản & Vòng tròn Epicycle",
+      "en": "Fourier Series Basics",
+      "url": "./labs/fourier-series-basics.html"
+    },
+    {
+      "vi": "Chuỗi Fourier nâng cao & Phổ điều hòa",
+      "en": "Enhanced Fourier Series Lab",
+      "url": "./labs/fourier-series-enhanced.html"
+    },
+    {
+      "vi": "Nền tảng Toán học Biến đổi Fourier",
+      "en": "Fourier Mathematical Foundation",
+      "url": "./labs/fourier-math-foundation.html"
+    },
+    {
+      "vi": "Chuỗi Fourier vs Biến đổi Fourier",
+      "en": "Fourier Series vs Transform",
+      "url": "./labs/fourier-series-vs-transform.html"
+    },
+    {
+      "vi": "Bài giảng tương tác Biến đổi Fourier",
+      "en": "Interactive Fourier Transform Lesson",
+      "url": "./labs/fourier-transform-lesson.html"
+    },
+    {
+      "vi": "Thuật toán Biến đổi Fourier nhanh (FFT)",
+      "en": "Fast Fourier Transform (FFT)",
+      "url": "./labs/fast-fourier-transform.html"
+    },
+    {
+      "vi": "Sóng vuông & Hiện tượng Gibbs",
+      "en": "Square Wave & Gibbs Phenomenon",
+      "url": "./labs/fourier-square-wave.html"
+    },
+    {
+      "vi": "Sóng răng cưa (Sawtooth Wave)",
+      "en": "Sawtooth Wave Synthesis",
+      "url": "./labs/fourier-sawtooth.html"
+    },
+    {
+      "vi": "Sóng tam giác (Triangle Wave)",
+      "en": "Triangle Wave Synthesis",
+      "url": "./labs/fourier-triangle-wave.html"
+    },
+    {
+      "vi": "Khử nhiễu bằng Trừ phổ (Spectral Subtraction)",
+      "en": "Spectral Subtraction Noise Cancellation",
+      "url": "./labs/spectral-subtraction-noise-cancellation.html"
+    }
+  ]
+},
+
   {
     "title": {
       "vi": "iDSP & Fourier Labs",
