@@ -86,11 +86,6 @@
         "vi": "iDSP — Interactive DSP Lab",
         "en": "iDSP — Interactive DSP Lab",
         "url": "https://thierrydutoit.github.io/iDSP/"
-      },
-      {
-        "vi": "Interactive Math — Fourier Analysis",
-        "en": "Interactive Math — Fourier Analysis",
-        "url": "https://github.com/nglelinh/interactive_math/tree/main/fourier-analysis"
       }
     ]
   }
